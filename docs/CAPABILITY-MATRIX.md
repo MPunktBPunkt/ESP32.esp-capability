@@ -4,7 +4,7 @@ Traceability only: audit claim → evidence → firmware test → this repositor
 
 This file is not a second knowledge base. Statements live in [technology-audit](https://github.com/MPunktBPunkt/technology-audit). A row here does not promote a claim.
 
-Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. Gate 0 (`0.2.0` / `7e563344876d`), Gate 1 (`0.3.0` / `79a400f053ad`), Gate 2 (`0.4.0` / `2a7addaa3ff2`), Gate 3 (`0.5.0` / `bbc4849a7233`), Gate 4 (`0.6.0` / `b81156ea1fa8`), and Gate 5 (`0.7.0` / `78555a291280`) each ran on `.88` and the board was restored to ESP32.esp-iq `0.3.4` afterwards. An I2S row is not a CAP16, IQ, or RF row. A memory-throughput row is not one either.
+Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. Gate 0 (`0.2.0` / `7e563344876d`), Gate 1 (`0.3.0` / `79a400f053ad`), Gate 2 (`0.4.0` / `2a7addaa3ff2`), Gate 3 (`0.5.0` / `bbc4849a7233`), Gate 4 (`0.6.0` / `b81156ea1fa8`), Gate 5 (`0.7.0` / `78555a291280`), and Gate 6 (`0.8.0` / `30cdfa6e08fc`) each ran on `.88` and the board was restored to ESP32.esp-iq `0.3.4` afterwards. An I2S row is not a CAP16, IQ, or RF row. A memory-throughput row is not one either.
 
 | Capability | Audit status | Evidence | Firmware test | Target | This repo |
 |------------|--------------|----------|---------------|--------|-----------|
@@ -74,3 +74,7 @@ Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status
 | TCP of the synthetic stream | NOT_TESTED | same directory | — | — | no socket was opened |
 | CPU percent during the copy | NOT_TESTED | same directory | — | `.88` | core 1 recorded. Idle percent not sampled |
 | CAP16 or RF from these byte rates | UNKNOWN | — | — | — | a memory copy is not an MS/s sample rate |
+| Sustained RAM to PSRAM AHB-GDMA, full block check, 5 s | MEASURED | `docs/evidence/2026-12-04-gate6-psram-stream-88` | `PERIPHERAL.MEM.STREAM` | `.88` | 11.77 MB/s at 64 KiB, mismatch 0. Below 32 MB/s |
+| Same DMA path with an end check every block | MEASURED | same directory | `PERIPHERAL.MEM.STREAM` | `.88` | 18.10 MB/s at 64 KiB, mismatch 0. Below 32 MB/s |
+| 32, 80, and 160 MB/s on that stream | MEASURED | same directory | `PERIPHERAL.MEM.STREAM` | `.88` | the 5 s stream is below each of those byte rates. Full-check ladder passes 8 MB/s and fails 12 MB/s. Not a PSRAM maximum |
+| CAP16 or RF from this stream | UNKNOWN | — | — | — | a RAM-to-PSRAM copy is not an MS/s sample rate |

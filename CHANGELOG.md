@@ -8,6 +8,7 @@ Sustained synthetic int8 IQ stream from internal RAM to PSRAM by AHB-GDMA. Not a
 - A short back-to-back series is separate from the 5 s stream. The 5 s stream does not sleep between blocks.
 - 32 MB/s is a pass only when the delivered bytes, the block interval, and the IQ check all hold for those 5 s.
 - The DMA destination is the PSRAM buffer. There is no internal bounce buffer.
+- Image `30cdfa6e08fc` ran `PERIPHERAL.MEM.STREAM` twice on `.88`. The board was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate6-psram-stream-88`.
 
 ## 0.7.0
 

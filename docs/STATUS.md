@@ -1,4 +1,4 @@
-# Status — 0.7.0 gate 5
+# Status — 0.8.0 gate 6
 
 Checked 2026-12-04. A compiled binary is a software path. Hardware rows below cite the captured run, not the build.
 
@@ -21,10 +21,11 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | `PERIPHERAL.I2S.LOOPBACK` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate3-i2s-loopback-88`. GPIO4 dout and din. Pattern matched. Not an external wire |
 | `PERIPHERAL.I2S.WIDTH` / `PERIPHERAL.I2S.RATE` | PASS / MEASURED on `.88`, two runs each, evidence `docs/evidence/2026-12-04-gate4-i2s-characterization-88`. 16/24/32-bit and mono matched at 48 kHz. 16-bit stereo matched through 288 kHz. 336 and 384 kHz were rejected by the driver |
 | `PERIPHERAL.MEM.BURST` / `HOLD` / `DMA` | PASS / MEASURED on `.88`, two runs each, same boot, evidence `docs/evidence/2026-12-04-gate5-memory-dma-88`. Synthetic int8 IQ. Internal 64 KiB memcpy held about 374 MB/s for 3 s. Large PSRAM copies held about 9.4 MB/s. AHB-GDMA internal 16 KiB held about 47.8 MB/s. Not CAP16 and not RF |
+| `PERIPHERAL.MEM.STREAM` | FAIL / MEASURED for 32 MB/s on `.88`, two runs, same boot, evidence `docs/evidence/2026-12-04-gate6-psram-stream-88`. Direct AHB-GDMA RAM to PSRAM. Full check held 11.77 MB/s. Transport check held 18.10 MB/s. Mismatch 0. Not CAP16 and not RF |
 | RF RX, RF TX, PLL, BLE, Zigbee tests | not implemented |
 | Negative tests | host cases, plus device `NO.SUCH` → UNKNOWN |
-| New audit in technology-audit | A-2026-142 from Gate 5. A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
-| `.88` after Gate 5 | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, `sysState` ready |
+| New audit in technology-audit | A-2026-143 from Gate 6. A-2026-142 from Gate 5. A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
+| `.88` after Gate 6 | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, `sysState` ready |
 
 ## Gate 0
 
@@ -105,4 +106,17 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | AHB-GDMA | internal 16 KiB held 47.87 and 47.83 MB/s for 3 s. PSRAM-to-PSRAM 16 KiB held 9.23 and 9.22 MB/s. Direct PSRAM buffers, not a bounce copy |
 | 256 KiB internal | NOT_TESTED. The two buffers were not allocated |
 | TCP and CPU percent | NOT_TESTED. Core 1 was recorded. No socket was opened |
+| CAP16, IQ, RF | not claimed from these byte rates |
+
+## Gate 6
+
+| Check | State |
+|-------|--------|
+| Same IDF v5.5.5, no upgrade | AHB-GDMA direct to PSRAM. No bounce buffer. No CAP16, RF, PLL, BLE, Zigbee, I2S, or TCP |
+| HTTP stream on `.88` | two runs, image `30cdfa6e08fc`, same boot, then iq `0.3.4` restored |
+| 32 MB/s for 5 s | FAIL. Full check 11.77 MB/s. Transport check 18.10 MB/s. Both clean |
+| 80 MB/s and 160 MB/s | FAIL. The stream did not reach 12 MB/s on the full-check ladder |
+| Block sizes | 4, 16, 32, and 64 KiB. Two PSRAM destinations, 8192 to 131072 bytes |
+| Mismatches, drops, DMA errors, timeouts | 0 |
+| 128 KiB pair | not run |
 | CAP16, IQ, RF | not claimed from these byte rates |
