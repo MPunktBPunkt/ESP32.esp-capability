@@ -5,6 +5,7 @@
 #include "../hw/I2sDma.h"
 #include "../hw/MemCopy.h"
 #include "../hw/OnChip.h"
+#include "../hw/LabRadio.h"
 #include "../hw/RfCsi.h"
 #include "../hw/RoutePin.h"
 #include "../hw/StreamCopy.h"
@@ -13,6 +14,7 @@
 #include <esp_chip_info.h>
 #include <esp_idf_version.h>
 #include <esp_system.h>
+#include <stdlib.h>
 #include <string.h>
 
 namespace {
@@ -438,6 +440,27 @@ void CapabilityModule::handleSerialLine(char* line) {
     while (*line == ' ') {
         ++line;
     }
+    char* end = line + strlen(line);
+    while (end > line && (end[-1] == ' ' || end[-1] == '\r')) {
+        --end;
+    }
+    *end = 0;
+    if (strncmp(line, "APCH ", 5) == 0) {
+        caphw::labSetChannel(atoi(line + 5));
+        return;
+    }
+    if (strncmp(line, "AP ", 3) == 0) {
+        caphw::labStartAp(atoi(line + 3));
+        return;
+    }
+    if (strcmp(line, "JOIN") == 0) {
+        caphw::labJoinSweep();
+        return;
+    }
+    if (strcmp(line, "WIFI") == 0) {
+        caphw::labPrintWifi();
+        return;
+    }
     if (!(strncmp(line, "RUN", 3) == 0 && (line[3] == 0 || line[3] == ' '))) {
         return;
     }
@@ -445,11 +468,6 @@ void CapabilityModule::handleSerialLine(char* line) {
     while (*arg == ' ') {
         ++arg;
     }
-    char* end = arg + strlen(arg);
-    while (end > arg && (end[-1] == ' ' || end[-1] == '\r')) {
-        --end;
-    }
-    *end = 0;
 
     cap::Identity identity;
     fillIdentity(identity);

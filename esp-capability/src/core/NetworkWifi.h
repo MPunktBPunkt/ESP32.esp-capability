@@ -25,6 +25,8 @@ public:
     void checkResetButton();
     void begin(String& deviceName, String& hubHost, int& hubPort);
     void maintain();  // reconnect helper (WiFiMulti when extra network set)
+    /** @brief Stop reconnect attempts while a lab AP or STA owns the radio. */
+    void holdRadio(bool hold);
 
     WiFiManager& manager() { return wifiManager_; }
 
@@ -43,5 +45,9 @@ private:
     String extraSsid_;
     String extraPass_;
     bool multiReady_ = false;
+    bool holdRadio_ = false;
     uint32_t lastMultiAttemptMs_ = 0;
 };
+
+/** @brief Hold the active NetworkWifi reconnect loop. No effect before begin(). */
+void networkHoldRadio(bool hold);

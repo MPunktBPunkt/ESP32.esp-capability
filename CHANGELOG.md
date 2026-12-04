@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0
+
+Serial `AP`, `APCH`, `JOIN`, and `WIFI` run a private SoftAP sweep. The Wi-Fi configuration for that sweep is stored in RAM. The saved access-point credentials in NVS are not replaced. `APCH` uses the public channel call on the SoftAP.
+
 ## 0.11.0
 
 `RF.SNAP` reads the associated station and the known register bytes. It does not call `esp_wifi_set_channel` or `esp_wifi_set_bandwidth`. During the CSI window it sends HTTP requests to the STA gateway so the capture is not only background beacons.

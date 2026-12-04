@@ -75,7 +75,22 @@ bool NetworkWifi::setExtraNetwork(const String& ssid, const String& password) {
     return true;
 }
 
+namespace {
+NetworkWifi* gActiveWifi = nullptr;
+}
+
+void networkHoldRadio(bool hold) {
+    if (gActiveWifi != nullptr) {
+        gActiveWifi->holdRadio(hold);
+    }
+}
+
+void NetworkWifi::holdRadio(bool hold) {
+    holdRadio_ = hold;
+}
+
 void NetworkWifi::begin(String& deviceName, String& hubHost, int& hubPort) {
+    gActiveWifi = this;
     prefs_.begin("esphub", false);
     String sName = prefs_.getString("name", deviceName);
     String sHost = prefs_.getString("hub_host", hubHost);
@@ -117,6 +132,9 @@ void NetworkWifi::begin(String& deviceName, String& hubHost, int& hubPort) {
 }
 
 void NetworkWifi::maintain() {
+    if (holdRadio_) {
+        return;
+    }
     if (EventCounters::pollWifi() == EventCounters::WifiEdge::Lost) {
         PanicTail::breadcrumb(PanicTail::WifiLost);
     }
