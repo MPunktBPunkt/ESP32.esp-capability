@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+
+Pin-free I2S RX with an IRAM `on_recv` count. Not an IQ or RF result.
+
+- `PERIPHERAL.I2S.RX` uses the same `i2s_channel` driver on I2S0. GPIOs stay unused. There is no external wire, so loopback and integrity stay `NOT_TESTED`.
+- The 16-bit stereo ladder is 48 kHz, then 96 kHz, then 192 kHz. It stops when a step is not paced or `on_recv` stays silent. 24-bit, 32-bit, and 16-bit mono run at 48 kHz only after the first step is stable.
+- `meas_Bps` is `bytes_read` over the read duration. `dma_ev` is the `on_recv` count. A paced read with that count at 0 is not a DMA result.
+- Gate 1 left `dma_sent` at 0 because this core builds with `CONFIG_I2S_ISR_IRAM_SAFE` and a callback in flash reboots the chip. The RX callback is in IRAM and only increments DRAM counters.
+
 ## 0.3.0
 
 Pin-free I2S DMA write. Not an IQ or RF result.

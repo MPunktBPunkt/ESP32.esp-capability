@@ -16,7 +16,7 @@ Technische Source of Truth: [technology-audit](https://github.com/MPunktBPunkt/t
 | Bereich | Status |
 |---------|--------|
 | esp-hub-base **1.12.0** @ `8201975`, Define-Gate | im Scaffold |
-| Capability Engine, unabhängig vom Hub | `SYSTEM.INFO`, `SYSTEM.CLOCK`, `SYSTEM.TIMER`, `PERIPHERAL.I2S` |
+| Capability Engine, unabhängig vom Hub | `SYSTEM.INFO`, `SYSTEM.CLOCK`, `SYSTEM.TIMER`, `PERIPHERAL.I2S`, `PERIPHERAL.I2S.RX` |
 | I2S/DMA | Pin-frei, siehe `docs/I2S-DMA.md`. Kein IQ, kein RF |
 | RX / TX / Loopback / PLL / BLE / 802.15.4 | nicht implementiert, nicht gemessen |
 | Boot auf `.88` | Gate 0: `docs/evidence/2026-12-04-gate0-88`. Gate 1: `docs/evidence/2026-12-04-gate1-i2s-88`. Danach jeweils iq `0.3.4` |
@@ -46,7 +46,7 @@ CAPABILITY=0 ./scripts/build.sh esp32s3
 
 FQBN wie bei ESP32.esp-iq: `esp32:esp32:esp32s3:PSRAM=enabled,FlashSize=8M,PartitionScheme=min_spiffs`.
 
-Seriell oder `GET /api/capability/run?test=SYSTEM.INFO`. Dieselben Pfade gelten für `SYSTEM.CLOCK`, `SYSTEM.TIMER` und `PERIPHERAL.I2S`. Unbekannte Test-IDs sind `UNKNOWN` mit `test_not_registered`, nicht `REJECTED`.
+Seriell oder `GET /api/capability/run?test=SYSTEM.INFO`. Dieselben Pfade gelten für `SYSTEM.CLOCK`, `SYSTEM.TIMER`, `PERIPHERAL.I2S` und `PERIPHERAL.I2S.RX`. Unbekannte Test-IDs sind `UNKNOWN` mit `test_not_registered`, nicht `REJECTED`.
 
 ## License & Support
 

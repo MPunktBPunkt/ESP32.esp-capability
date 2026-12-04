@@ -25,7 +25,47 @@ Checked against Arduino-ESP32 3.3.11, the core this sketch builds with. Gate 0 r
 
 Each call writes one DMA buffer and waits at most 80 ms. A single write of the whole transfer is not used: a missed completion would otherwise repeat that timeout once per buffer. The step also stops after 800 ms.
 
-`dma_sent` stays 0. The DMA ISR is not hooked, so a run does not count completions. `dma_bytes` is the pool `i2s_channel_get_info` reported after init. The recorded observation is the write duration against the configured byte rate, plus that allocated pool. It is not a capture of the pin.
+`dma_sent` stays 0. The DMA ISR is not hooked, so a run does not count completions. `dma_bytes` is the pool `i2s_channel_get_info` reported after init. The recorded observation is the write duration against the configured byte rate, plus that allocated pool. It is not a capture of the pin and it is not an ISR count. A write that blocks at the sample clock is consistent with the driver waiting on its own queue. It does not by itself prove that a DMA completion interrupt ran.
+
+## Why the callback was left off
+
+This core's `sdkconfig` sets `CONFIG_I2S_ISR_IRAM_SAFE`. The header says the callback and anything it calls must be in IRAM, and the variables it touches must be in SRAM. A callback compiled into flash reboots the chip, because the ISR runs with the flash cache off. Gate 1 therefore did not register `on_sent`.
+
+`PERIPHERAL.I2S.RX` registers `on_recv` and `on_recv_q_ovf`. Both functions are `IRAM_ATTR` and only increment a `DRAM_ATTR` counter. They do not log, allocate, or call into flash. `dma_ev` is that counter. If it stays 0, the result is not a DMA-ISR result, even when `i2s_channel_read` returns bytes.
+
+## RX test
+
+`PERIPHERAL.I2S.RX` is an I2S0 standard RX channel, Philips, master, pins `I2S_GPIO_UNUSED`. No pad is routed. There is no external wire on `.88`, and this board's free GPIOs are not identified, so the test does not drive a pin. Loopback and integrity stay `NOT_TESTED`. Bytes read from an unconnected DIN are not a known pattern. `nz` counts nonzero bytes in the read buffer and is not an integrity result.
+
+The 16-bit stereo ladder is 48 kHz, then 96 kHz, then 192 kHz. A step that is not paced, or whose `on_recv` count is 0, stops the ladder. That stop is not a measured hardware maximum. After the 48 kHz 16-bit step is stable, one 48 kHz step each is attempted for 24-bit stereo (`mclk_multiple` 384, because this header says 24-bit needs a multiple of 3), 32-bit stereo, and 16-bit mono (`I2S_SLOT_MODE_MONO`, left slot). `cfg_Bps` is `sample_rate_hz` times the DMA frame size from `i2s_channel_get_info`, not a guessed width. 24-bit data often occupies a 32-bit slot in this driver. `meas_Bps` is `bytes_read / duration`.
+
+## GPIO matrix, not used
+
+The S3 signal map in this core names the I2S0 pads. Nothing in the test connects them.
+
+| Signal | Index |
+|--------|-------|
+| `I2S0O_BCK_OUT` / `I2S0O_BCK_IN` | 22 |
+| `I2S0O_WS_OUT` / `I2S0O_WS_IN` | 24 |
+| `I2S0O_SD_OUT` / `I2S0I_SD_IN` | 25 |
+| `I2S0I_BCK_OUT` / `I2S0I_BCK_IN` | 26 |
+| `I2S0I_WS_OUT` / `I2S0I_WS_IN` | 27 |
+
+Sharing index 25 means the TX data-out and RX data-in signals are the same matrix index on this header. That is not a measured pad loopback. No GPIO number was passed to `i2s_std_gpio_config_t`.
+
+## Other IDF pieces, headers only
+
+Checked in Arduino-ESP32 3.3.11 / the IDF v5.5.5 headers this sketch builds against. None of these are called by a test. Presence is not a runtime result.
+
+| Piece | Header in this core | Called |
+|-------|---------------------|--------|
+| GPTimer | `driver/gptimer.h`, `gptimer_new_timer`. Gate 0 already ran one on-chip window against `esp_timer`. | not again in Gate 2 |
+| RMT | `driver/rmt_tx.h`, `driver/rmt_rx.h`, `rmt_new_tx_channel` / `rmt_new_rx_channel` | no |
+| PCNT | `driver/pulse_cnt.h`, `pcnt_new_unit` | no |
+| Async memcpy | `esp_async_memcpy.h`, `esp_async_memcpy_install_gdma_ahb` | no |
+| GPIO matrix | `soc/gpio_sig_map.h` indices above. The I2S driver routes pads itself when a GPIO is set. | no pin set |
+
+These are candidates for a later clock or external-signal experiment. They are not a better measured path to CAP16. CAP16 in ESP32.esp-iq is the modem dump (`dump_once`, 4096 samples, rate codes for 16/40/80 MS/s), not this I2S standard channel.
 
 Data integrity is `NOT_TESTED`. Nothing reads the buffer back. A counter written into the TX buffer is not a checked sequence.
 

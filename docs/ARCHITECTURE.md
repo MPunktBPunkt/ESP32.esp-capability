@@ -25,7 +25,7 @@ ESP32.esp-capability
 - Test registry and the result names.
 - `SYSTEM.INFO`, which classifies an identity struct the adapter already filled.
 - `SYSTEM.CLOCK` and `SYSTEM.TIMER`, which classify samples the adapter collected. The engine does not touch the clock tree or a timer itself.
-- `PERIPHERAL.I2S`, which classifies an `I2sSample` the adapter already filled. The engine does not call I2S.
+- `PERIPHERAL.I2S` and `PERIPHERAL.I2S.RX`, which classify samples the adapter already filled. The engine does not call I2S.
 - JSON evidence. `audit_refs` points at an existing audit. It does not copy the claim.
 
 ## What is only in the adapter
@@ -34,7 +34,7 @@ ESP32.esp-capability
 - Serial line reader, HTTP routes, and the Capability tab.
 - Reading chip model, Wi-Fi MAC, flash size, and PSRAM through the ESP Arduino API and copying them into `cap::Identity`.
 - `src/hw/OnChip.cpp`: `esp_clk_tree_src_get_freq_hz` and one GPTimer window. Those calls stay out of the engine.
-- `src/hw/I2sDma.cpp`: one pin-free I2S0 TX channel through `i2s_channel`. That call stays out of the engine.
+- `src/hw/I2sDma.cpp`: pin-free I2S0 TX and RX channels through `i2s_channel`. Those calls stay out of the engine. RX counts `on_recv` from an IRAM callback. No GPIO is routed.
 
 ## What is still not implemented
 

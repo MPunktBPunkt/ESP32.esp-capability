@@ -162,6 +162,74 @@ int main() {
     expect(cap::classifyI2s(i2s, evidence) == cap::Result::Unknown, "silent dma callback is unknown");
     expect(strcmp(evidence.reason, "dma_callback_silent") == 0, "silent dma reason");
 
+    cap::I2sRxSample rx = {};
+    snprintf(rx.api_error, sizeof(rx.api_error), "ESP_ERR_NOT_FOUND");
+    expect(cap::classifyI2sRx(rx, evidence) == cap::Result::Unknown, "i2s rx init failure is unknown");
+    expect(strcmp(evidence.test_id, "PERIPHERAL.I2S.RX") == 0, "i2s rx test id");
+    expect(strcmp(evidence.classification, "UNKNOWN") == 0, "i2s rx init classification");
+    expect(cap::writeEvidenceJson(evidence, full, json, sizeof(json)) > 0, "i2s rx init json");
+    expect(strstr(json, "\"integrity\":\"NOT_TESTED\"") != 0, "i2s rx integrity not tested");
+    expect(strstr(json, "\"loopback\":\"NOT_TESTED\"") != 0, "i2s rx loopback not tested");
+
+    rx = {};
+    rx.init_ok = true;
+    rx.stop_ok = true;
+    rx.callback_used = true;
+    rx.dma_desc_num = 6;
+    rx.dma_frame_num = 240;
+    rx.step_count = 1;
+    rx.steps[0].ran = true;
+    rx.steps[0].read_ok = true;
+    rx.steps[0].configured_hz = 48000;
+    rx.steps[0].data_bits = 16;
+    rx.steps[0].slots = 2;
+    rx.steps[0].configured_Bps = 192000;
+    rx.steps[0].bytes_read = 38400;
+    rx.steps[0].dma_bytes = 38400;
+    rx.steps[0].dma_events = 40;
+    rx.steps[0].desc_bytes = 960;
+    rx.steps[0].duration_us = 200000;
+    expect(cap::i2sRxStepStable(rx.steps[0]), "48 kHz rx step stable");
+    expect(cap::classifyI2sRx(rx, evidence) == cap::Result::Pass, "i2s rx paced pass");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "i2s rx paced measured");
+    expect(strstr(evidence.measurement_json, "\"dma_isr\":\"hooked\"") != 0, "dma isr hooked");
+    expect(strstr(evidence.measurement_json, "\"meas_Bps\":192000") != 0, "rx measured byte rate");
+    expect(strstr(evidence.measurement_json, "\"integrity\":\"NOT_TESTED\"") != 0, "rx pass has no integrity");
+
+    rx.steps[0].dma_events = 0;
+    rx.steps[0].dma_bytes = 0;
+    expect(cap::classifyI2sRx(rx, evidence) == cap::Result::Unknown, "silent rx callback is unknown");
+    expect(strcmp(evidence.reason, "dma_callback_silent") == 0, "silent rx dma reason");
+
+    rx.callback_used = false;
+    expect(cap::classifyI2sRx(rx, evidence) == cap::Result::Unknown, "unhooked rx dma is unknown");
+    expect(strcmp(evidence.reason, "dma_not_hooked") == 0, "unhooked rx dma reason");
+
+    rx.callback_used = true;
+    rx.steps[0].dma_events = 40;
+    rx.steps[0].dma_bytes = 38400;
+    rx.steps[0].duration_us = 50000;
+    expect(cap::classifyI2sRx(rx, evidence) == cap::Result::Fail, "fast rx read is not a pass");
+    expect(strcmp(evidence.reason, "rate_mismatch") == 0, "rx rate mismatch reason");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "rx mismatch was measured");
+
+    rx.steps[0].duration_us = 200000;
+    rx.step_count = 2;
+    rx.steps[1].ran = true;
+    rx.steps[1].read_ok = false;
+    rx.steps[1].error_count = 1;
+    rx.steps[1].configured_hz = 96000;
+    rx.steps[1].data_bits = 16;
+    rx.steps[1].slots = 2;
+    rx.steps[1].configured_Bps = 384000;
+    expect(cap::classifyI2sRx(rx, evidence) == cap::Result::Partial, "later rx rate stops the ladder");
+    expect(strcmp(evidence.reason, "later_rate_unstable") == 0, "later rx rate reason");
+
+    rx.steps[1].data_bits = 24;
+    rx.steps[1].configured_hz = 48000;
+    expect(cap::classifyI2sRx(rx, evidence) == cap::Result::Partial, "failed width is partial");
+    expect(strcmp(evidence.reason, "format_step_failed") == 0, "format step reason");
+
     cap::TimerSample timerNone = {};
     expect(cap::classifyTimer(timerNone, evidence) == cap::Result::Unknown, "timer not run");
     expect(strcmp(evidence.classification, "UNKNOWN") == 0, "timer absence is unknown");

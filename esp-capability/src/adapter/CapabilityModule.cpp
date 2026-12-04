@@ -121,13 +121,26 @@ public:
     }
 };
 
+class DeviceI2sRxTest : public cap::Test {
+public:
+    const char* id() const override { return "PERIPHERAL.I2S.RX"; }
+    const char* capability() const override { return "I2S"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        cap::I2sRxSample sample;
+        caphw::measureI2sRx(sample);
+        return cap::classifyI2sRx(sample, evidence);
+    }
+};
+
 DeviceClockTest gDeviceClock;
 DeviceTimerTest gDeviceTimer;
 DeviceI2sTest gDeviceI2s;
+DeviceI2sRxTest gDeviceI2sRx;
 
 cap::Test* deviceClock() { return &gDeviceClock; }
 cap::Test* deviceTimer() { return &gDeviceTimer; }
 cap::Test* deviceI2s() { return &gDeviceI2s; }
+cap::Test* deviceI2sRx() { return &gDeviceI2sRx; }
 
 }  // namespace
 
@@ -136,7 +149,7 @@ static char gEvidenceJson[3072];
 
 static const char PANEL_HTML[] PROGMEM =
     "<div class=\"card\"><h3>Capability</h3>"
-    "<p>Gate 0 and pin-free I2S DMA. No RF test is registered.</p>"
+    "<p>Gate 0, pin-free I2S TX, and pin-free I2S RX. No RF test is registered.</p>"
     "<table><tr><td>Firmware</td><td id=\"cap-fw\">-</td></tr>"
     "<tr><td>Tests</td><td id=\"cap-tests\">-</td></tr></table>"
     "<div class=\"btnrow\">"
@@ -144,6 +157,7 @@ static const char PANEL_HTML[] PROGMEM =
     "<button type=\"button\" class=\"btn row\" id=\"cap-clock\">RUN SYSTEM.CLOCK</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-timer\">RUN SYSTEM.TIMER</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-i2s\">RUN PERIPHERAL.I2S</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-i2s-rx\">RUN PERIPHERAL.I2S.RX</button>"
     "</div>"
     "<pre id=\"cap-out\" class=\"msg\"></pre></div>";
 
@@ -170,6 +184,7 @@ static const char PANEL_JS[] PROGMEM =
     "bind('cap-clock','SYSTEM.CLOCK');"
     "bind('cap-timer','SYSTEM.TIMER');"
     "bind('cap-i2s','PERIPHERAL.I2S');"
+    "bind('cap-i2s-rx','PERIPHERAL.I2S.RX');"
     "})();";
 
 CapabilityModule::CapabilityModule() {
@@ -177,6 +192,7 @@ CapabilityModule::CapabilityModule() {
     registry_.add(deviceClock());
     registry_.add(deviceTimer());
     registry_.add(deviceI2s());
+    registry_.add(deviceI2sRx());
 }
 
 void CapabilityModule::begin() {
@@ -186,6 +202,7 @@ void CapabilityModule::begin() {
     Serial.println("[CAP] RUN SYSTEM.CLOCK");
     Serial.println("[CAP] RUN SYSTEM.TIMER");
     Serial.println("[CAP] RUN PERIPHERAL.I2S");
+    Serial.println("[CAP] RUN PERIPHERAL.I2S.RX");
 }
 
 void CapabilityModule::fillIdentity(cap::Identity& identity) const {

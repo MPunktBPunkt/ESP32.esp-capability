@@ -16,7 +16,7 @@ struct Evidence {
     char audit_refs[80];
     char note[220];
     /** Raw JSON object, including braces. Empty means {}. */
-    char measurement_json[1024];
+    char measurement_json[1280];
 };
 
 inline void evidenceClear(Evidence& ev) {

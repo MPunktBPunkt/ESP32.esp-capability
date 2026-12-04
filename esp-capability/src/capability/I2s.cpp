@@ -12,6 +12,13 @@ int64_t measuredBps(const I2sStep& step, uint32_t) {
     return static_cast<int64_t>(step.bytes_written) * 1000000 / step.duration_us;
 }
 
+int64_t measuredBps(const I2sRxStep& step) {
+    if (step.duration_us <= 0 || step.bytes_read == 0) {
+        return 0;
+    }
+    return static_cast<int64_t>(step.bytes_read) * 1000000 / step.duration_us;
+}
+
 bool rateClose(int64_t measured, uint32_t configured) {
     if (configured == 0 || measured <= 0) {
         return false;
@@ -125,6 +132,116 @@ Result classifyI2s(const I2sSample& sample, Evidence& evidence) {
     }
 
     fillEvidence(evidence, "PERIPHERAL.I2S", "I2S", result, classification,
+                 result == Result::Pass ? "MEDIUM" : "LOW", reason, "", note);
+    copyMeas(evidence, measurement);
+    return result;
+}
+
+bool i2sRxStepStable(const I2sRxStep& step) {
+    if (!step.ran || !step.read_ok || step.error_count != 0 || step.dma_ovf != 0) {
+        return false;
+    }
+    if (step.dma_events == 0 || step.dma_bytes == 0 || step.bytes_read == 0) {
+        return false;
+    }
+    const uint32_t slack = step.desc_bytes > 0 ? step.desc_bytes * 2 : 0;
+    const uint32_t hi = step.dma_bytes > step.bytes_read ? step.dma_bytes : step.bytes_read;
+    const uint32_t lo = step.dma_bytes > step.bytes_read ? step.bytes_read : step.dma_bytes;
+    if (hi - lo > slack) {
+        return false;
+    }
+    return rateClose(measuredBps(step), step.configured_Bps);
+}
+
+Result classifyI2sRx(const I2sRxSample& sample, Evidence& evidence) {
+    evidenceClear(evidence);
+    static char measurement[1200];
+    unsigned n = 0;
+    n += static_cast<unsigned>(snprintf(
+        measurement + n, sizeof(measurement) - n,
+        "{\"api\":\"i2s_channel\",\"port\":0,\"dir\":\"rx\",\"mode\":\"std_philips\","
+        "\"gpio\":\"unused\",\"loopback\":\"NOT_TESTED\",\"integrity\":\"NOT_TESTED\","
+        "\"dma_desc\":%u,\"dma_frame\":%u,\"dma_isr\":\"%s\",\"clk_src\":%u,\"sclk_hz\":%u,"
+        "\"heap_before\":%u,\"heap_after\":%u,\"steps\":[",
+        static_cast<unsigned>(sample.dma_desc_num), static_cast<unsigned>(sample.dma_frame_num),
+        sample.callback_used ? "hooked" : "not_hooked", static_cast<unsigned>(sample.clk_src),
+        static_cast<unsigned>(sample.driver_sclk_hz), static_cast<unsigned>(sample.heap_before),
+        static_cast<unsigned>(sample.heap_after)));
+
+    unsigned stable = 0;
+    for (unsigned i = 0; i < sample.step_count && i < 6; ++i) {
+        const I2sRxStep& step = sample.steps[i];
+        if (i2sRxStepStable(step)) {
+            ++stable;
+        }
+        if (n + 180 >= sizeof(measurement)) {
+            break;
+        }
+        const int64_t meas = measuredBps(step);
+        n += static_cast<unsigned>(snprintf(
+            measurement + n, sizeof(measurement) - n,
+            "%s{\"hz\":%u,\"bits\":%u,\"slots\":%u,\"cfg_Bps\":%u,\"bclk_hz\":%u,"
+            "\"bytes\":%u,\"dma_recv\":%u,\"dma_ev\":%u,\"ovf\":%u,\"nz\":%u,"
+            "\"us\":%lld,\"meas_Bps\":%lld,\"err\":%u}",
+            i == 0 ? "" : ",", static_cast<unsigned>(step.configured_hz),
+            static_cast<unsigned>(step.data_bits), static_cast<unsigned>(step.slots),
+            static_cast<unsigned>(step.configured_Bps), static_cast<unsigned>(step.driver_bclk_hz),
+            static_cast<unsigned>(step.bytes_read), static_cast<unsigned>(step.dma_bytes),
+            static_cast<unsigned>(step.dma_events), static_cast<unsigned>(step.dma_ovf),
+            static_cast<unsigned>(step.nonzero_bytes), static_cast<long long>(step.duration_us),
+            static_cast<long long>(meas), static_cast<unsigned>(step.error_count)));
+    }
+    if (n < sizeof(measurement)) {
+        snprintf(measurement + n, sizeof(measurement) - n, "]}");
+    }
+
+    const char* note =
+        "I2S0 RX, GPIOs unused. on_recv counted. meas_Bps is bytes_read over read time. "
+        "Integrity and loopback NOT_TESTED. Not a pin, IQ, or RF result.";
+
+    Result result = Result::Unknown;
+    const char* classification = "UNKNOWN";
+    const char* reason = sample.api_error[0] ? sample.api_error : "i2s_rx_not_run";
+
+    if (!sample.init_ok) {
+        reason = sample.api_error[0] ? sample.api_error : "i2s_rx_init_failed";
+        note = "I2S RX init failed. Driver or config result, not a silicon limit.";
+    } else if (sample.step_count == 0) {
+        reason = sample.api_error[0] ? sample.api_error : "i2s_rx_not_run";
+    } else if (!sample.callback_used && sample.steps[0].dma_events == 0) {
+        reason = "dma_not_hooked";
+        note = "on_recv was not registered. A paced read would not prove the DMA ISR.";
+    } else if (stable == 0) {
+        if (sample.callback_used && sample.steps[0].dma_events == 0 &&
+            sample.steps[0].error_count == 0) {
+            reason = "dma_callback_silent";
+            note = "on_recv counted no bytes. DMA use was not shown.";
+        } else {
+            result = Result::Fail;
+            classification = "MEASURED";
+            reason = sample.steps[0].error_count ? "i2s_read_error" : "rate_mismatch";
+            note = "Read was not paced by the configured clock. Not a silicon maximum.";
+        }
+    } else if (stable < sample.step_count || !sample.stop_ok) {
+        result = Result::Partial;
+        classification = "PARTIAL";
+        bool format = false;
+        for (unsigned i = 1; i < sample.step_count && i < 6; ++i) {
+            if (!i2sRxStepStable(sample.steps[i]) &&
+                (sample.steps[i].data_bits != sample.steps[0].data_bits ||
+                 sample.steps[i].slots != sample.steps[0].slots)) {
+                format = true;
+            }
+        }
+        reason = !sample.stop_ok ? "stop_failed" : format ? "format_step_failed" : "later_rate_unstable";
+        note = "A lower step was paced. The failure is not a hardware maximum. Integrity NOT_TESTED.";
+    } else {
+        result = Result::Pass;
+        classification = "MEASURED";
+        reason = "";
+    }
+
+    fillEvidence(evidence, "PERIPHERAL.I2S.RX", "I2S", result, classification,
                  result == Result::Pass ? "MEDIUM" : "LOW", reason, "", note);
     copyMeas(evidence, measurement);
     return result;
