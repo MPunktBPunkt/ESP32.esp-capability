@@ -2,6 +2,7 @@
 #include "capability/I2s.h"
 #include "capability/Identity.h"
 #include "capability/Mem.h"
+#include "capability/Stream.h"
 #include "capability/Registry.h"
 #include "capability/SystemInfo.h"
 #include "capability/Timer.h"
@@ -447,6 +448,79 @@ int main() {
     mem.steps[0].sustain = true;
     expect(cap::classifyMemHold(mem, evidence) == cap::Result::Pass, "hold steps pass");
     expect(strstr(evidence.measurement_json, "\"h\":1") != 0, "sustain flag kept");
+
+    cap::StreamSample stream = {};
+    expect(cap::classifyMemStream(stream, evidence) == cap::Result::Unknown, "stream not run");
+    snprintf(stream.api_error, sizeof(stream.api_error), "ESP_ERR_NO_MEM");
+    expect(cap::classifyMemStream(stream, evidence) == cap::Result::Unknown, "stream install failure");
+    expect(strcmp(evidence.reason, "ESP_ERR_NO_MEM") == 0, "stream install reason");
+
+    memset(&stream, 0, sizeof(stream));
+    snprintf(stream.engine, sizeof(stream.engine), "dma");
+    snprintf(stream.api, sizeof(stream.api), "gdma_ahb");
+    stream.core = 1;
+    stream.buffers = 2;
+    stream.psram_total = 2097152;
+    stream.step_count = 1;
+    stream.steps[0].ran = true;
+    stream.steps[0].accepted = true;
+    stream.steps[0].sustain = true;
+    stream.steps[0].block = 16384;
+    stream.steps[0].psram_bytes = 32768;
+    stream.steps[0].copies = 10000;
+    stream.steps[0].duration_us = 5000000;
+    stream.steps[0].last_seq = 10000;
+    stream.steps[0].late80 = 10000;
+    stream.steps[0].late160 = 10000;
+    expect(cap::classifyMemStream(stream, evidence) == cap::Result::Pass, "32 MB/s stream passes");
+    expect(strcmp(evidence.reason, "r32") == 0, "32 MB/s reason");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "stream pass measured");
+    expect(strstr(evidence.measurement_json, "\"r32\":\"p\"") != 0, "r32 pass mark");
+    expect(strstr(evidence.measurement_json, "\"r80\":\"f\"") != 0, "80 stays closed");
+    expect(strstr(evidence.measurement_json, "\"r160\":\"f\"") != 0, "160 stays closed");
+    expect(evidence.measurement_json[strlen(evidence.measurement_json) - 1] == '}', "stream json closed");
+
+    stream.steps[0].late32 = 4;
+    expect(cap::classifyMemStream(stream, evidence) == cap::Result::Fail, "late blocks miss 32 MB/s");
+    expect(strcmp(evidence.reason, "below_32") == 0, "late 32 reason");
+
+    stream.steps[0].late32 = 0;
+    stream.steps[0].mismatches = 2;
+    stream.steps[0].first_off = 40;
+    expect(cap::classifyMemStream(stream, evidence) == cap::Result::Fail, "stream mismatch fails");
+    expect(strcmp(evidence.reason, "integrity") == 0, "stream integrity reason");
+    expect(strstr(evidence.measurement_json, "\"at\":40") != 0, "first mismatch kept");
+
+    stream.steps[0].mismatches = 0;
+    stream.steps[0].copies = 4000;
+    stream.steps[0].late32 = 4000;
+    stream.steps[0].late80 = 4000;
+    stream.steps[0].late160 = 4000;
+    expect(cap::classifyMemStream(stream, evidence) == cap::Result::Fail, "slow stream misses 32");
+    expect(strstr(evidence.measurement_json, "\"up\":12") != 0, "fine ladder stays below 32");
+    expect(strstr(evidence.measurement_json, "\"dn\":16") != 0, "first missed fine step");
+
+    stream.step_count = 10;
+    for (unsigned i = 0; i < 10; ++i) {
+        cap::StreamStep& step = stream.steps[i];
+        memset(&step, 0, sizeof(step));
+        step.ran = true;
+        step.accepted = true;
+        step.sustain = (i % 2) == 1;
+        step.block = (i >= 8) ? 131072u : 65536u;
+        step.psram_bytes = step.block * 2;
+        step.copies = step.sustain ? 4000 : 8;
+        step.duration_us = step.sustain ? 5000000 : 2000;
+        step.last_seq = step.copies;
+        step.dma_wait_us = 1000000;
+        step.verify_us = 2000000;
+        step.late32 = step.sustain ? 4000 : 0;
+        step.late80 = step.late32;
+        step.late160 = step.late32;
+    }
+    expect(cap::classifyMemStream(stream, evidence) == cap::Result::Fail, "full stream table still classifies");
+    expect(evidence.measurement_json[strlen(evidence.measurement_json) - 1] == '}', "full stream json closed");
+    expect(strstr(evidence.measurement_json, "\"b\":131072") != 0, "largest stream block kept");
 
     cap::TimerSample timerNone = {};
     expect(cap::classifyTimer(timerNone, evidence) == cap::Result::Unknown, "timer not run");

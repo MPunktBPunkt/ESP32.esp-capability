@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0
+
+Sustained synthetic int8 IQ stream from internal RAM to PSRAM by AHB-GDMA. Not a CAP16 capture and not an RF result.
+
+- `PERIPHERAL.MEM.STREAM` uses two internal buffers and two PSRAM buffers. DMA writes one PSRAM buffer while the previous block is checked.
+- A short back-to-back series is separate from the 5 s stream. The 5 s stream does not sleep between blocks.
+- 32 MB/s is a pass only when the delivered bytes, the block interval, and the IQ check all hold for those 5 s.
+- The DMA destination is the PSRAM buffer. There is no internal bounce buffer.
+
 ## 0.7.0
 
 Synthetic int8 IQ copies through RAM and PSRAM. Not an IQ capture and not an RF result.

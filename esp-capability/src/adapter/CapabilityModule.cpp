@@ -5,6 +5,7 @@
 #include "../hw/I2sDma.h"
 #include "../hw/MemCopy.h"
 #include "../hw/OnChip.h"
+#include "../hw/StreamCopy.h"
 
 #include <WiFi.h>
 #include <esp_chip_info.h>
@@ -168,6 +169,7 @@ public:
 
 /* Larger than the I2S samples. Kept off the 8192-byte loop stack. */
 cap::MemSample gMemSample;
+cap::StreamSample gStreamSample;
 
 class DeviceMemBurstTest : public cap::Test {
 public:
@@ -199,6 +201,16 @@ public:
     }
 };
 
+class DeviceMemStreamTest : public cap::Test {
+public:
+    const char* id() const override { return "PERIPHERAL.MEM.STREAM"; }
+    const char* capability() const override { return "MEM"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        caphw::measureMemStream(gStreamSample);
+        return cap::classifyMemStream(gStreamSample, evidence);
+    }
+};
+
 DeviceClockTest gDeviceClock;
 DeviceTimerTest gDeviceTimer;
 DeviceI2sTest gDeviceI2s;
@@ -209,6 +221,7 @@ DeviceI2sRateTest gDeviceI2sRate;
 DeviceMemBurstTest gDeviceMemBurst;
 DeviceMemHoldTest gDeviceMemHold;
 DeviceMemDmaTest gDeviceMemDma;
+DeviceMemStreamTest gDeviceMemStream;
 
 cap::Test* deviceClock() { return &gDeviceClock; }
 cap::Test* deviceTimer() { return &gDeviceTimer; }
@@ -240,6 +253,7 @@ static const char PANEL_HTML[] PROGMEM =
     "<button type=\"button\" class=\"btn row\" id=\"cap-mem-burst\">RUN PERIPHERAL.MEM.BURST</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-mem-hold\">RUN PERIPHERAL.MEM.HOLD</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-mem-dma\">RUN PERIPHERAL.MEM.DMA</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-mem-stream\">RUN PERIPHERAL.MEM.STREAM</button>"
     "</div>"
     "<pre id=\"cap-out\" class=\"msg\"></pre></div>";
 
@@ -273,6 +287,7 @@ static const char PANEL_JS[] PROGMEM =
     "bind('cap-mem-burst','PERIPHERAL.MEM.BURST');"
     "bind('cap-mem-hold','PERIPHERAL.MEM.HOLD');"
     "bind('cap-mem-dma','PERIPHERAL.MEM.DMA');"
+    "bind('cap-mem-stream','PERIPHERAL.MEM.STREAM');"
     "})();";
 
 CapabilityModule::CapabilityModule() {
@@ -287,6 +302,7 @@ CapabilityModule::CapabilityModule() {
     registry_.add(&gDeviceMemBurst);
     registry_.add(&gDeviceMemHold);
     registry_.add(&gDeviceMemDma);
+    registry_.add(&gDeviceMemStream);
 }
 
 void CapabilityModule::begin() {
@@ -303,6 +319,7 @@ void CapabilityModule::begin() {
     Serial.println("[CAP] RUN PERIPHERAL.MEM.BURST");
     Serial.println("[CAP] RUN PERIPHERAL.MEM.HOLD");
     Serial.println("[CAP] RUN PERIPHERAL.MEM.DMA");
+    Serial.println("[CAP] RUN PERIPHERAL.MEM.STREAM");
 }
 
 void CapabilityModule::fillIdentity(cap::Identity& identity) const {
