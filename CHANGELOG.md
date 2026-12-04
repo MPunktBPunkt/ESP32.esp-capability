@@ -9,6 +9,7 @@ Synthetic int8 IQ copies through RAM and PSRAM. Not an IQ capture and not an RF 
 - `PERIPHERAL.MEM.DMA` uses AHB-GDMA `esp_async_memcpy`. A call the driver rejects is not repeated through a CPU copy.
 - Each block carries a sequence header. The check covers the start, the end, and the whole last buffer.
 - TCP is not part of these commands.
+- Image `78555a291280` ran burst, hold, and DMA twice on `.88`. The board was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate5-memory-dma-88`.
 
 ## 0.6.0
 

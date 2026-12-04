@@ -4,7 +4,7 @@ Traceability only: audit claim → evidence → firmware test → this repositor
 
 This file is not a second knowledge base. Statements live in [technology-audit](https://github.com/MPunktBPunkt/technology-audit). A row here does not promote a claim.
 
-Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. Gate 0 (`0.2.0` / `7e563344876d`), Gate 1 (`0.3.0` / `79a400f053ad`), Gate 2 (`0.4.0` / `2a7addaa3ff2`), Gate 3 (`0.5.0` / `bbc4849a7233`), and Gate 4 (`0.6.0` / `b81156ea1fa8`) each ran on `.88` and the board was restored to ESP32.esp-iq `0.3.4` afterwards. An I2S row is not a CAP16, IQ, or RF row.
+Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. Gate 0 (`0.2.0` / `7e563344876d`), Gate 1 (`0.3.0` / `79a400f053ad`), Gate 2 (`0.4.0` / `2a7addaa3ff2`), Gate 3 (`0.5.0` / `bbc4849a7233`), Gate 4 (`0.6.0` / `b81156ea1fa8`), and Gate 5 (`0.7.0` / `78555a291280`) each ran on `.88` and the board was restored to ESP32.esp-iq `0.3.4` afterwards. An I2S row is not a CAP16, IQ, or RF row. A memory-throughput row is not one either.
 
 | Capability | Audit status | Evidence | Firmware test | Target | This repo |
 |------------|--------------|----------|---------------|--------|-----------|
@@ -64,3 +64,13 @@ Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status
 | 336 kHz and 384 kHz on that pad | NOT_SUPPORTED | same directory | `PERIPHERAL.I2S.RATE` | `.88` | `ESP_ERR_INVALID_ARG` before any sample. Not an integrity failure |
 | Rates above 384 kHz and the gap 289–335 kHz | NOT_TESTED | same directory | `PERIPHERAL.I2S.RATE` | — | the ladder stopped after the first rejection |
 | IQ or RF sampling from this characterization | UNKNOWN | — | — | — | does not prove CAP16 or 80 MS/s |
+| Synthetic int8 IQ, internal memcpy 64 KiB for 3 s | MEASURED | `docs/evidence/2026-12-04-gate5-memory-dma-88` | `PERIPHERAL.MEM.HOLD` | `.88` | 374.10 and 374.06 MB/s, mismatch 0. Not a CAP16 rate |
+| Synthetic int8 IQ, PSRAM memcpy 64 KiB and 256 KiB for 3 s | MEASURED | same directory | `PERIPHERAL.MEM.HOLD` | `.88` | about 9.4 MB/s, mismatch 0. Below the 32 MB/s byte quantity |
+| Synthetic int8 IQ, RAM to PSRAM and PSRAM to RAM, 64 KiB for 3 s | MEASURED | same directory | `PERIPHERAL.MEM.HOLD` | `.88` | about 14.4 and 26.9 MB/s, mismatch 0 |
+| 16 KiB memcpy on all four paths for 3 s | MEASURED | same directory | `PERIPHERAL.MEM.HOLD` | `.88` | about 98 MB/s on internal RAM and on PSRAM. Not the 64 KiB PSRAM rate |
+| AHB-GDMA internal 16 KiB for 3 s | MEASURED | same directory | `PERIPHERAL.MEM.DMA` | `.88` | 47.87 and 47.83 MB/s, mismatch 0. 64 KiB DMA was a 50 ms burst near 58 MB/s |
+| AHB-GDMA directly on PSRAM | MEASURED | same directory | `PERIPHERAL.MEM.DMA` | `.88` | PSRAM to PSRAM held 9.23 and 9.22 MB/s for 3 s. No internal bounce copy |
+| 256 KiB internal double buffer | NOT_TESTED | same directory | `PERIPHERAL.MEM.BURST` | `.88` | not allocated. `z=s` |
+| TCP of the synthetic stream | NOT_TESTED | same directory | — | — | no socket was opened |
+| CPU percent during the copy | NOT_TESTED | same directory | — | `.88` | core 1 recorded. Idle percent not sampled |
+| CAP16 or RF from these byte rates | UNKNOWN | — | — | — | a memory copy is not an MS/s sample rate |

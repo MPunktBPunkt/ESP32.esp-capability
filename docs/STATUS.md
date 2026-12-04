@@ -1,4 +1,4 @@
-# Status — 0.6.0 gate 4
+# Status — 0.7.0 gate 5
 
 Checked 2026-12-04. A compiled binary is a software path. Hardware rows below cite the captured run, not the build.
 
@@ -20,10 +20,11 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | `PERIPHERAL.I2S.RX` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate2-i2s-88`. Pins unused. `on_recv` matched the read. Integrity and loopback NOT_TESTED on that run |
 | `PERIPHERAL.I2S.LOOPBACK` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate3-i2s-loopback-88`. GPIO4 dout and din. Pattern matched. Not an external wire |
 | `PERIPHERAL.I2S.WIDTH` / `PERIPHERAL.I2S.RATE` | PASS / MEASURED on `.88`, two runs each, evidence `docs/evidence/2026-12-04-gate4-i2s-characterization-88`. 16/24/32-bit and mono matched at 48 kHz. 16-bit stereo matched through 288 kHz. 336 and 384 kHz were rejected by the driver |
+| `PERIPHERAL.MEM.BURST` / `HOLD` / `DMA` | PASS / MEASURED on `.88`, two runs each, same boot, evidence `docs/evidence/2026-12-04-gate5-memory-dma-88`. Synthetic int8 IQ. Internal 64 KiB memcpy held about 374 MB/s for 3 s. Large PSRAM copies held about 9.4 MB/s. AHB-GDMA internal 16 KiB held about 47.8 MB/s. Not CAP16 and not RF |
 | RF RX, RF TX, PLL, BLE, Zigbee tests | not implemented |
 | Negative tests | host cases, plus device `NO.SUCH` → UNKNOWN |
-| New audit in technology-audit | A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
-| `.88` after Gate 4 | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, Wi-Fi connected |
+| New audit in technology-audit | A-2026-142 from Gate 5. A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
+| `.88` after Gate 5 | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, `sysState` ready |
 
 ## Gate 0
 
@@ -89,3 +90,19 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | Rate ladder | 96, 192, and 288 kHz matched. 336 and 384 kHz returned `ESP_ERR_INVALID_ARG` before any sample |
 | Highest tested match | 288 kHz. Not a hardware maximum. 289–335 kHz and everything above 384 kHz were not run |
 | CAP16, IQ, RF, PLL, BLE, Zigbee | not tested and not claimed from this run |
+
+## Gate 5
+
+| Check | State |
+|-------|--------|
+| Same IDF v5.5.5, no upgrade | AHB-GDMA `esp_async_memcpy` only. No CAP16, RF, PLL, BLE, Zigbee, or further I2S |
+| Host engine tests | passed, 2026-12-04 (`scripts/test-engine.sh`) |
+| `arduino-cli` esp32s3 build | passed. Binary not committed. SHA-256 `c56a8b3747e67c1cf59c58dbd768a755fc72e2b03e33c8231fc2316c200e3ab1` |
+| HTTP burst, hold, and DMA on `.88` | two runs each, image `78555a291280`, same boot, then iq `0.3.4` restored |
+| Pattern | int8 I and `~I`, 8-byte sequence header. Start, end, and the last buffer checked. Mismatch 0 where a copy ran |
+| Internal RAM memcpy | 64 KiB held 374.10 and 374.06 MB/s for 3.000 s |
+| PSRAM memcpy | 64 KiB and 256 KiB held about 9.4 MB/s for 3 s. 16 KiB stayed near 98 MB/s on every path, including PSRAM |
+| AHB-GDMA | internal 16 KiB held 47.87 and 47.83 MB/s for 3 s. PSRAM-to-PSRAM 16 KiB held 9.23 and 9.22 MB/s. Direct PSRAM buffers, not a bounce copy |
+| 256 KiB internal | NOT_TESTED. The two buffers were not allocated |
+| TCP and CPU percent | NOT_TESTED. Core 1 was recorded. No socket was opened |
+| CAP16, IQ, RF | not claimed from these byte rates |

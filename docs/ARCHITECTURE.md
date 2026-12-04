@@ -26,6 +26,7 @@ ESP32.esp-capability
 - `SYSTEM.INFO`, which classifies an identity struct the adapter already filled.
 - `SYSTEM.CLOCK` and `SYSTEM.TIMER`, which classify samples the adapter collected. The engine does not touch the clock tree or a timer itself.
 - `PERIPHERAL.I2S` and `PERIPHERAL.I2S.RX`, which classify samples the adapter already filled. The engine does not call I2S.
+- `PERIPHERAL.MEM.BURST`, `PERIPHERAL.MEM.HOLD`, and `PERIPHERAL.MEM.DMA`, which classify copy samples the adapter already filled. The engine does not copy memory.
 - JSON evidence. `audit_refs` points at an existing audit. It does not copy the claim.
 
 ## What is only in the adapter
@@ -35,10 +36,11 @@ ESP32.esp-capability
 - Reading chip model, Wi-Fi MAC, flash size, and PSRAM through the ESP Arduino API and copying them into `cap::Identity`.
 - `src/hw/OnChip.cpp`: `esp_clk_tree_src_get_freq_hz` and one GPTimer window. Those calls stay out of the engine.
 - `src/hw/I2sDma.cpp`: pin-free I2S0 TX and RX channels through `i2s_channel`. Those calls stay out of the engine. RX counts `on_recv` from an IRAM callback. No GPIO is routed.
+- `src/hw/MemCopy.cpp`: `memcpy` and AHB-GDMA `esp_async_memcpy` of a synthetic int8 IQ buffer. Those calls stay out of the engine.
 
 ## What is still not implemented
 
-RF RX, RF TX, IQ, PLL, BLE, and 802.15.4 are not implemented. There is no IQ measurement primitive and no direct register access. The I2S tests do not stand in for those paths. They stay in ESP32.esp-iq and in technology-audit until a later gate ports a proven sequence behind a hardware adapter.
+RF RX, RF TX, IQ, PLL, BLE, and 802.15.4 are not implemented. There is no IQ measurement primitive and no direct register access. The I2S tests do not stand in for those paths. The MEM commands move a synthetic buffer. They do not stand in for CAP16 either. Those paths stay in ESP32.esp-iq and in technology-audit until a later gate ports a proven sequence behind a hardware adapter.
 
 ## Two runtimes, one engine
 
@@ -46,7 +48,7 @@ Standalone is this sketch: USB, serial, the base web UI, and the capability modu
 
 ## Evidence
 
-Firmware writes `esp-capability.evidence.v2`. `original_firmware` in that object stays null; the campaign note names the image that was replaced. technology-audit remains the knowledge base (`claims.yaml`, `evidence.md`, evidence ids `EVID-…`). A firmware record becomes audit evidence only when a later audit cites the captured file. This repository does not store claims. The `.88` gate-0 capture is `docs/evidence/2026-12-04-gate0-88`. The pin-free I2S TX capture is `docs/evidence/2026-12-04-gate1-i2s-88`. The pin-free I2S RX capture is `docs/evidence/2026-12-04-gate2-i2s-88`. The GPIO4 pad loopback is `docs/evidence/2026-12-04-gate3-i2s-loopback-88`. The width and rate characterization of that pad is `docs/evidence/2026-12-04-gate4-i2s-characterization-88`.
+Firmware writes `esp-capability.evidence.v2`. `original_firmware` in that object stays null; the campaign note names the image that was replaced. technology-audit remains the knowledge base (`claims.yaml`, `evidence.md`, evidence ids `EVID-…`). A firmware record becomes audit evidence only when a later audit cites the captured file. This repository does not store claims. The `.88` gate-0 capture is `docs/evidence/2026-12-04-gate0-88`. The pin-free I2S TX capture is `docs/evidence/2026-12-04-gate1-i2s-88`. The pin-free I2S RX capture is `docs/evidence/2026-12-04-gate2-i2s-88`. The GPIO4 pad loopback is `docs/evidence/2026-12-04-gate3-i2s-loopback-88`. The width and rate characterization of that pad is `docs/evidence/2026-12-04-gate4-i2s-characterization-88`. The synthetic memory and AHB-GDMA copies are `docs/evidence/2026-12-04-gate5-memory-dma-88`.
 
 ## Loopback shape already in the audit
 
