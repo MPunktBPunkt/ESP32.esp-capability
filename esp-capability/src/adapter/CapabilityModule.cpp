@@ -215,6 +215,16 @@ public:
     }
 };
 
+class DeviceRfSnapTest : public cap::Test {
+public:
+    const char* id() const override { return "RF.SNAP"; }
+    const char* capability() const override { return "RF"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        caphw::measureRfSnap(gRfSample, 3000);
+        return cap::classifyRfCsi(gRfSample, evidence, id());
+    }
+};
+
 class DeviceRfCsi5Test : public cap::Test {
 public:
     const char* id() const override { return "RF.CSI.5"; }
@@ -270,6 +280,7 @@ DeviceRfCsi5Test gDeviceRfCsi5;
 DeviceRfCsi10Test gDeviceRfCsi10;
 DeviceRfMatrixTest gDeviceRfMatrix;
 DeviceRfRouteTest gDeviceRfRoute;
+DeviceRfSnapTest gDeviceRfSnap;
 
 cap::Test* deviceClock() { return &gDeviceClock; }
 cap::Test* deviceTimer() { return &gDeviceTimer; }
@@ -363,6 +374,7 @@ CapabilityModule::CapabilityModule() {
     registry_.add(&gDeviceRfCsi10);
     registry_.add(&gDeviceRfMatrix);
     registry_.add(&gDeviceRfRoute);
+    registry_.add(&gDeviceRfSnap);
 }
 
 void CapabilityModule::begin() {
@@ -495,6 +507,7 @@ void CapabilityModule::registerRoutes(WebServer& server) {
     server.on("/api/capability/tests", HTTP_GET, [this]() { handleTests(); });
     server.on("/api/capability/run", HTTP_GET, [this]() { handleRun(); });
     server.on("/api/capability/rf", HTTP_GET, [this]() { handleRf(); });
+    server.on("/api/capability/wifi", HTTP_GET, [this]() { handleWifi(); });
 }
 
 void CapabilityModule::handlePanel() {
@@ -545,6 +558,21 @@ void CapabilityModule::handleRun() {
         return;
     }
     server_->send(200, "application/json", gEvidenceJson);
+}
+
+void CapabilityModule::handleWifi() {
+    if (!server_) {
+        return;
+    }
+    cap::RfConfig cfg = {};
+    caphw::readSta(cfg);
+    char body[320];
+    snprintf(body, sizeof(body),
+             "{\"assoc\":%u,\"channel\":%u,\"second\":%u,\"bandwidth\":%u,\"ap_channel\":%u,\"ap_bandwidth\":%u,"
+             "\"rssi\":%d,\"bssid\":\"%s\",\"ssid\":\"%s\"}",
+             cfg.assoc ? 1u : 0u, cfg.primary, cfg.second, cfg.bw, cfg.ap_primary, cfg.ap_bw,
+             cfg.assoc ? cfg.rssi : 0, cfg.bssid, cfg.ssid);
+    server_->send(200, "application/json", body);
 }
 
 void CapabilityModule::handleRf() {

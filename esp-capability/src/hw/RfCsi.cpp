@@ -2,15 +2,20 @@
 
 #include "ProjectConfig.h"
 
+#include <errno.h>
+#include <fcntl.h>
 #include <sdkconfig.h>
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 
 #include <atomic>
 
 #include <esp_heap_caps.h>
 #include <esp_idf_version.h>
 #include <esp_mac.h>
+#include <esp_netif.h>
+#include <lwip/sockets.h>
 #include <esp_private/regi2c_ctrl.h>
 #include <esp_task_wdt.h>
 #include <esp_timer.h>
@@ -67,10 +72,12 @@ struct Spec {
 
 const Spec kSpec[] = {
 #if defined(CONFIG_IDF_TARGET_ESP32S3)
-    {0x62, 1, 0, false},  {0x62, 1, 1, false},  {0x62, 1, 2, false}, {0x62, 1, 7, false},
-    {0x62, 1, 11, false}, {0x62, 1, 12, false}, {0x63, 1, 0, false}, {0x63, 1, 3, false},
-    {0x63, 1, 4, false},  {0x63, 1, 5, false},  {0x65, 1, 0, false}, {0x67, 0, 4, false},
-    {0x67, 0, 5, false},  {0x67, 1, 4, false},  {0x67, 1, 5, false},
+    {0x62, 1, 0, false},  {0x62, 1, 1, false},  {0x62, 1, 2, false},  {0x62, 1, 3, false},
+    {0x62, 1, 4, false},  {0x62, 1, 5, false},  {0x62, 1, 6, false},  {0x62, 1, 7, false},
+    {0x62, 1, 8, false},  {0x62, 1, 9, false},  {0x62, 1, 10, false}, {0x62, 1, 11, false},
+    {0x62, 1, 12, false}, {0x63, 1, 0, false},  {0x63, 1, 1, false},  {0x63, 1, 2, false},
+    {0x63, 1, 3, false},  {0x63, 1, 4, false},  {0x63, 1, 5, false},  {0x65, 1, 0, false},
+    {0x67, 0, 4, false},  {0x67, 0, 5, false},  {0x67, 1, 4, false},  {0x67, 1, 5, false},
 #endif
     {I2C_BBPLL, I2C_BBPLL_HOSTID, 2, true},
     {I2C_BBPLL, I2C_BBPLL_HOSTID, 3, true},
@@ -289,7 +296,53 @@ void verify(cap::RfHold& hold) {
     hold.accepted = true;
 }
 
-void runWindow(cap::RfHold& hold, uint32_t durationMs) {
+void pumpGateway(uint32_t& tx, uint32_t& rx) {
+    esp_netif_t* netif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
+    esp_netif_ip_info_t info = {};
+    if (netif == nullptr || esp_netif_get_ip_info(netif, &info) != ESP_OK || info.gw.addr == 0) {
+        return;
+    }
+    const int fd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+    if (fd < 0) {
+        return;
+    }
+    fcntl(fd, F_SETFL, O_NONBLOCK);
+    sockaddr_in dest = {};
+    dest.sin_family = AF_INET;
+    dest.sin_port = htons(80);
+    dest.sin_addr.s_addr = info.gw.addr;
+    ++tx;
+    const int rc = connect(fd, reinterpret_cast<sockaddr*>(&dest), sizeof(dest));
+    if (rc == 0 || errno == EINPROGRESS) {
+        fd_set wset;
+        FD_ZERO(&wset);
+        FD_SET(fd, &wset);
+        timeval tv = {};
+        tv.tv_usec = 30000;
+        if (select(fd + 1, nullptr, &wset, nullptr, &tv) > 0) {
+            int soerr = 0;
+            socklen_t slen = sizeof(soerr);
+            getsockopt(fd, SOL_SOCKET, SO_ERROR, &soerr, &slen);
+            if (soerr == 0) {
+                const char req[] = "GET / HTTP/1.0\r\nHost: gw\r\nConnection: close\r\n\r\n";
+                if (send(fd, req, sizeof(req) - 1, 0) > 0) {
+                    fd_set rset;
+                    FD_ZERO(&rset);
+                    FD_SET(fd, &rset);
+                    timeval rtv = {};
+                    rtv.tv_usec = 30000;
+                    char buf[32];
+                    if (select(fd + 1, &rset, nullptr, nullptr, &rtv) > 0 && recv(fd, buf, sizeof(buf), 0) > 0) {
+                        ++rx;
+                    }
+                }
+            }
+        }
+    }
+    close(fd);
+}
+
+void runWindow(cap::RfHold& hold, uint32_t durationMs, bool traffic) {
     const uint32_t ask = durationMs;
     memset(&hold, 0, sizeof(hold));
     hold.ask_ms = ask;
@@ -307,8 +360,13 @@ void runWindow(cap::RfHold& hold, uint32_t durationMs) {
     }
     const int64_t t0 = esp_timer_get_time();
     const int64_t limit = t0 + static_cast<int64_t>(ask) * 1000;
+    int64_t nextPump = t0;
     while (esp_timer_get_time() < limit) {
         drain();
+        if (traffic && esp_timer_get_time() >= nextPump) {
+            pumpGateway(hold.traffic_tx, hold.traffic_rx);
+            nextPump = esp_timer_get_time() + 100000;
+        }
         esp_task_wdt_reset();
         vTaskDelay(1);
     }
@@ -522,15 +580,15 @@ bool prepare(cap::RfSample& out) {
     return true;
 }
 
-void finishHome(cap::RfSample& out, cap::RfState& state, uint32_t durationMs) {
+void finishHome(cap::RfSample& out, cap::RfState& state, uint32_t durationMs, bool traffic) {
     state.timestamp_ms = static_cast<uint32_t>(esp_timer_get_time() / 1000);
-    snprintf(state.kind, sizeof(state.kind), "home");
+    snprintf(state.kind, sizeof(state.kind), "%s", traffic ? "snap" : "home");
     state.change_status = -1;
     readConfig(state.cfg);
     state.req_primary = state.cfg.primary;
     state.req_bw = state.cfg.bw;
     state.applied = state.cfg.read;
-    runWindow(state.hold, durationMs);
+    runWindow(state.hold, durationMs, traffic);
     state.reg_reread_diff = reread(state.regs, state.reg_n);
     state.ran = true;
     out.cfg = state.cfg;
@@ -594,12 +652,27 @@ void oneChannel(cap::RfState& state, uint8_t channel, wifi_second_chan_t second)
     readConfig(state.cfg);
     state.req_bw = state.cfg.bw;
     state.applied = err == ESP_OK && state.cfg.primary == channel;
-    runWindow(state.hold, 1500);
+    runWindow(state.hold, 1500, false);
     state.reg_reread_diff = reread(state.regs, state.reg_n);
     state.ran = true;
 }
 
 }  // namespace
+
+void readSta(cap::RfConfig& cfg) {
+    readConfig(cfg);
+}
+
+void measureRfSnap(cap::RfSample& out, uint32_t durationMs) {
+    if (!prepare(out)) {
+        cap::writeRfSnapshot(out);
+        return;
+    }
+    out.states = 1;
+    finishHome(out, out.state[0], durationMs, true);
+    disarm();
+    cap::writeRfSnapshot(out);
+}
 
 void measureRfCsi(cap::RfSample& out, uint32_t durationMs) {
     if (!prepare(out)) {
@@ -607,7 +680,7 @@ void measureRfCsi(cap::RfSample& out, uint32_t durationMs) {
         return;
     }
     out.states = 1;
-    finishHome(out, out.state[0], durationMs);
+    finishHome(out, out.state[0], durationMs, false);
     disarm();
     cap::writeRfSnapshot(out);
 }
@@ -626,7 +699,7 @@ void measureRfMatrix(cap::RfSample& out) {
     bool moved = false;
 
     out.states = 1;
-    finishHome(out, out.state[0], 1500);
+    finishHome(out, out.state[0], 1500, false);
 
     if (out.states < cap::kRfStateMax && home.read && (home.bw == 20 || home.bw == 40)) {
         cap::RfState& state = out.state[out.states];
@@ -655,7 +728,7 @@ void measureRfMatrix(cap::RfSample& out) {
         vTaskDelay(pdMS_TO_TICKS(200));
         readConfig(state.cfg);
         state.applied = state.cfg.primary == homePrimary && state.cfg.bw == want;
-        runWindow(state.hold, 1500);
+        runWindow(state.hold, 1500, false);
         state.reg_reread_diff = reread(state.regs, state.reg_n);
         state.ran = true;
         ++out.states;

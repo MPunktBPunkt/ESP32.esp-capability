@@ -6,7 +6,7 @@ namespace cap {
 
 class Registry {
 public:
-    static const int kMaxTests = 16;
+    static const int kMaxTests = 17;
 
     Registry();
 

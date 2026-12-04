@@ -6,7 +6,7 @@
 
 namespace cap {
 
-static const int kRfRegMax = 20;
+static const int kRfRegMax = 32;
 static const int kRfStateMax = 4;
 
 /** One read-only byte. meaning stays UNKNOWN in the snapshot. */
@@ -36,6 +36,8 @@ struct RfHold {
     uint32_t trunc;
     uint32_t sum_fail;
     uint32_t psram_full;
+    uint32_t traffic_tx;
+    uint32_t traffic_rx;
     uint32_t n_bg;
     uint32_t n_ht;
     uint32_t n_other;

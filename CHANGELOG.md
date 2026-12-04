@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0
+
+`RF.SNAP` reads the associated station and the known register bytes. It does not call `esp_wifi_set_channel` or `esp_wifi_set_bandwidth`. During the CSI window it sends HTTP requests to the STA gateway so the capture is not only background beacons.
+
 ## 0.10.0
 
 Sample named GPIO-matrix indices on GPIO4 and release the pin. No RF register is written. A pad level is not an identified baseband sample.

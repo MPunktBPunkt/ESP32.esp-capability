@@ -10,6 +10,12 @@ namespace caphw {
  */
 void measureRfCsi(cap::RfSample& out, uint32_t durationMs);
 
+/** Associated STA only. Does not call esp_wifi_set_channel or set_bandwidth. */
+void measureRfSnap(cap::RfSample& out, uint32_t durationMs);
+
+/** Current public STA reading. Does not change the channel. */
+void readSta(cap::RfConfig& cfg);
+
 /**
  * Home channel, one bandwidth attempt, then two other 2.4 GHz channels.
  * The original channel and bandwidth are written back with the public

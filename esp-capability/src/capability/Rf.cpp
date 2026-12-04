@@ -176,6 +176,10 @@ void writeHold(Out& out, const RfHold& hold) {
     out.u32(hold.psram_full);
     out.raw(",\"duration_us\":");
     out.u32(static_cast<unsigned long>(hold.duration_us > 0 ? hold.duration_us : 0));
+    out.raw(",\"traffic_tx\":");
+    out.u32(hold.traffic_tx);
+    out.raw(",\"traffic_rx\":");
+    out.u32(hold.traffic_rx);
     out.raw(",\"ask_ms\":");
     out.u32(hold.ask_ms);
     out.ch('}');
@@ -552,8 +556,8 @@ const char* rfSnapshotJson() {
 }
 
 Result classifyRfCsi(const RfSample& sample, Evidence& evidence, const char* testId) {
-    char measurement[1200];
-    char regs[640];
+    char measurement[1400];
+    char regs[800];
     writeRegList(regs, sizeof(regs), sample.regs, sample.reg_n);
     const uint32_t cbs = sample.hold.duration_us > 0
                              ? static_cast<uint32_t>(static_cast<uint64_t>(sample.hold.callbacks) * 1000000ull /
@@ -563,7 +567,8 @@ Result classifyRfCsi(const RfSample& sample, Evidence& evidence, const char* tes
              "{\"eng\":\"%s\",\"api\":\"%s\",\"ask\":%lu,\"us\":%lld,\"ch\":%u,\"sec\":%u,\"bw\":%u,\"mode\":%u,"
              "\"proto\":%u,\"rssi\":%d,\"assoc\":%u,\"cb\":%lu,\"cbs\":%lu,\"bytes\":%lu,\"stored\":%lu,\"sb\":%lu,"
              "\"drop\":%lu,\"ov\":%lu,\"gap\":%lu,\"bad\":%lu,\"trunc\":%lu,\"sum\":%lu,\"full\":%lu,\"len\":%u,"
-             "\"sig\":%u,\"cwb\":%u,\"mcs\":%u,\"inv\":%u,\"ninv\":%lu,\"slots\":%lu,\"unst\":%u,\"reg\":\"%s\"}",
+             "\"sig\":%u,\"cwb\":%u,\"mcs\":%u,\"inv\":%u,\"ninv\":%lu,\"slots\":%lu,\"unst\":%u,\"tx\":%lu,\"rx\":%lu,"
+             "\"reg\":\"%s\"}",
              sample.engine, sample.api, static_cast<unsigned long>(sample.hold.ask_ms),
              static_cast<long long>(sample.hold.duration_us), sample.cfg.primary, sample.cfg.second, sample.cfg.bw,
              sample.cfg.mode, sample.cfg.protocol, sample.cfg.assoc ? sample.cfg.rssi : sample.hold.rssi_last,
@@ -575,7 +580,9 @@ Result classifyRfCsi(const RfSample& sample, Evidence& evidence, const char* tes
              static_cast<unsigned long>(sample.hold.trunc), static_cast<unsigned long>(sample.hold.sum_fail),
              static_cast<unsigned long>(sample.hold.psram_full), sample.hold.len_max, sample.hold.sig_mode,
              sample.hold.cwb, sample.hold.mcs, sample.hold.invalid, static_cast<unsigned long>(sample.hold.invalid_n),
-             static_cast<unsigned long>(sample.psram_slots), sample.reg_reread_diff, regs);
+             static_cast<unsigned long>(sample.psram_slots), sample.reg_reread_diff,
+             static_cast<unsigned long>(sample.hold.traffic_tx), static_cast<unsigned long>(sample.hold.traffic_rx),
+             regs);
 
     Result result = Result::NotTested;
     const char* reason = "csi_api";
