@@ -1,4 +1,4 @@
-# Status — 0.3.0 gate 1
+# Status — 0.4.0 gate 2
 
 Checked 2026-12-04. A compiled binary is a software path. Hardware rows below cite the captured run, not the build.
 
@@ -17,10 +17,11 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | Engine `RUN` / classification / JSON | host tests, plus HTTP on `.88` |
 | `SYSTEM.INFO` / `SYSTEM.CLOCK` / `SYSTEM.TIMER` | PASS / MEASURED on `.88`, evidence `docs/evidence/2026-12-04-gate0-88` |
 | `PERIPHERAL.I2S` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate1-i2s-88`. Pins unused. Integrity and loopback NOT_TESTED |
-| RX, TX, loopback, PLL, BLE, Zigbee tests | not implemented |
+| `PERIPHERAL.I2S.RX` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate2-i2s-88`. Pins unused. `on_recv` matched the read. Integrity and loopback NOT_TESTED |
+| RF RX, RF TX, loopback, PLL, BLE, Zigbee tests | not implemented |
 | Negative tests | host cases, plus device `NO.SUCH` → UNKNOWN |
-| New audit in technology-audit | none from Gate 0 or Gate 1 |
-| `.88` after Gate 1 | iq `0.3.4`, `sketchUsed` 1286064, module `iq`, Wi-Fi connected |
+| New audit in technology-audit | none from Gate 0, Gate 1, or Gate 2 |
+| `.88` after Gate 2 | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, Wi-Fi connected |
 
 ## Gate 0
 
@@ -43,4 +44,18 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | Rates actually run | 8, 16, and 48 kHz, both runs. Measured byte rate within 0.1% of configured. Not a hardware maximum |
 | DMA | pool 5760 bytes reported by the driver. ISR not hooked |
 | Data integrity / external loopback | NOT_TESTED |
+| CAP16, IQ, RF, PLL, BLE, Wi-Fi capability | not tested and not claimed from this run |
+
+## Gate 2
+
+| Check | State |
+|-------|--------|
+| Same IDF v5.5.5, no upgrade | `i2s_channel` RX, IRAM `on_recv`. No new peripheral driver called |
+| Host engine tests | passed, 2026-12-04 (`scripts/test-engine.sh`) |
+| `arduino-cli` esp32s3 build | passed. Binary not committed. SHA-256 `854d65beb29e26f308872463ca1889d6b416bd67424b1ce226bf50fd88aa4a64` |
+| HTTP `SYSTEM.INFO` and `PERIPHERAL.I2S.RX` on `.88` | done, image `2a7addaa3ff2`, then iq `0.3.4` restored |
+| DMA | `on_recv` count equals bytes read on every step. Gate 1 did not show this |
+| Rates actually run | 16-bit stereo at 48, 96, and 192 kHz, then 24-bit, 32-bit, and 16-bit mono at 48 kHz. Both runs. Not a hardware maximum |
+| Data integrity / external loopback | NOT_TESTED. Buffers were zero. No pin was driven |
+| GPTimer, RMT, PCNT, async memcpy, GPIO matrix | GPTimer already ran in Gate 0. The others are headers only. No pin was connected |
 | CAP16, IQ, RF, PLL, BLE, Wi-Fi capability | not tested and not claimed from this run |

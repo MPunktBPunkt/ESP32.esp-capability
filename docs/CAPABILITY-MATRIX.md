@@ -4,7 +4,7 @@ Traceability only: audit claim → evidence → firmware test → this repositor
 
 This file is not a second knowledge base. Statements live in [technology-audit](https://github.com/MPunktBPunkt/technology-audit). A row here does not promote a claim.
 
-Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. Gate 0 (`0.2.0` / `7e563344876d`) and Gate 1 (`0.3.0` / `79a400f053ad`) each ran on `.88` and the board was restored to ESP32.esp-iq `0.3.4` afterwards. An I2S row is not a CAP16, IQ, or RF row.
+Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. Gate 0 (`0.2.0` / `7e563344876d`), Gate 1 (`0.3.0` / `79a400f053ad`), and Gate 2 (`0.4.0` / `2a7addaa3ff2`) each ran on `.88` and the board was restored to ESP32.esp-iq `0.3.4` afterwards. An I2S row is not a CAP16, IQ, or RF row.
 
 | Capability | Audit status | Evidence | Firmware test | Target | This repo |
 |------------|--------------|----------|---------------|--------|-----------|
@@ -39,5 +39,15 @@ Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status
 | I2S data integrity | NOT_TESTED | same directory | `PERIPHERAL.I2S` | `.88` | no readback |
 | External I2S loopback | NOT_TESTED | same directory | `PERIPHERAL.I2S` | — | no wiring |
 | Highest rate this ladder ran | MEASURED | same directory | `PERIPHERAL.I2S` | `.88` | 48000 Hz configured. measured 192045 and 192047 B/s |
-| Maximum hardware I2S rate | UNKNOWN | — | — | S3 | the ladder stopped at its planned 48 kHz step |
-| IQ or RF sampling from this I2S run | UNKNOWN | — | — | — | does not prove CAP16 or 80 MS/s |
+| IQ or RF sampling from the Gate 1 I2S run | UNKNOWN | — | — | — | does not prove CAP16 or 80 MS/s |
+| I2S0 RX init, pins unused | MEASURED | `docs/evidence/2026-12-04-gate2-i2s-88` | `PERIPHERAL.I2S.RX` | `.88` | init, read, and return. Two runs PASS. No pad routed |
+| `on_recv` completions counted | MEASURED | same directory | `PERIPHERAL.I2S.RX` | `.88` | IRAM callback. `dma_recv` equals `bytes` on every step. `ovf` 0 |
+| RX read paced, 16-bit stereo 48 / 96 / 192 kHz | MEASURED | same directory | `PERIPHERAL.I2S.RX` | `.88` | byte rate within 0.03% of configured. Not a pin measurement |
+| 24-bit stereo at 48 kHz | MEASURED | same directory | `PERIPHERAL.I2S.RX` | `.88` | DMA frame 6 bytes. `bclk_hz` 2304000. Not widened to 32-bit slots |
+| 32-bit stereo at 48 kHz | MEASURED | same directory | `PERIPHERAL.I2S.RX` | `.88` | DMA frame 8 bytes. `bclk_hz` 3072000 |
+| 16-bit mono at 48 kHz | MEASURED | same directory | `PERIPHERAL.I2S.RX` | `.88` | DMA frame 2 bytes. Reported `bclk_hz` stayed 1536000, same as stereo |
+| I2S RX data integrity | NOT_TESTED | same directory | `PERIPHERAL.I2S.RX` | `.88` | every buffer was zero. No known pattern |
+| External I2S loopback | NOT_TESTED | same directory | `PERIPHERAL.I2S.RX` | — | no wiring, no pin driven |
+| Highest RX rate this ladder ran | MEASURED | same directory | `PERIPHERAL.I2S.RX` | `.88` | 192000 Hz configured. measured 767811 and 767831 B/s |
+| Maximum hardware I2S rate | UNKNOWN | — | — | S3 | Gate 1 stopped at 48 kHz. Gate 2 stopped at 192 kHz. Neither is a silicon maximum |
+| IQ or RF sampling from this RX run | UNKNOWN | — | — | — | does not prove CAP16 or 80 MS/s |

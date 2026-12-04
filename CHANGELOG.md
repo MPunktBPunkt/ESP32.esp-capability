@@ -8,6 +8,7 @@ Pin-free I2S RX with an IRAM `on_recv` count. Not an IQ or RF result.
 - The 16-bit stereo ladder is 48 kHz, then 96 kHz, then 192 kHz. It stops when a step is not paced or `on_recv` stays silent. 24-bit, 32-bit, and 16-bit mono run at 48 kHz only after the first step is stable.
 - `meas_Bps` is `bytes_read` over the read duration. `dma_ev` is the `on_recv` count. A paced read with that count at 0 is not a DMA result.
 - Gate 1 left `dma_sent` at 0 because this core builds with `CONFIG_I2S_ISR_IRAM_SAFE` and a callback in flash reboots the chip. The RX callback is in IRAM and only increments DRAM counters.
+- Image `2a7addaa3ff2` ran `SYSTEM.INFO` and `PERIPHERAL.I2S.RX` twice on `.88`. The board was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate2-i2s-88`.
 
 ## 0.3.0
 

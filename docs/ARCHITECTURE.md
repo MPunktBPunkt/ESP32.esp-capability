@@ -38,7 +38,7 @@ ESP32.esp-capability
 
 ## What is still not implemented
 
-RX, RF TX, IQ, PLL, BLE, and 802.15.4 are not implemented. There is no IQ measurement primitive and no direct register access. The I2S test does not stand in for those paths. They stay in ESP32.esp-iq and in technology-audit until a later gate ports a proven sequence behind a hardware adapter.
+RF RX, RF TX, IQ, PLL, BLE, and 802.15.4 are not implemented. There is no IQ measurement primitive and no direct register access. The I2S tests do not stand in for those paths. They stay in ESP32.esp-iq and in technology-audit until a later gate ports a proven sequence behind a hardware adapter.
 
 ## Two runtimes, one engine
 
@@ -46,7 +46,7 @@ Standalone is this sketch: USB, serial, the base web UI, and the capability modu
 
 ## Evidence
 
-Firmware writes `esp-capability.evidence.v2`. `original_firmware` in that object stays null; the campaign note names the image that was replaced. technology-audit remains the knowledge base (`claims.yaml`, `evidence.md`, evidence ids `EVID-…`). A firmware record becomes audit evidence only when a later audit cites the captured file. This repository does not store claims. The `.88` gate-0 capture is `docs/evidence/2026-12-04-gate0-88`. The pin-free I2S capture is `docs/evidence/2026-12-04-gate1-i2s-88`.
+Firmware writes `esp-capability.evidence.v2`. `original_firmware` in that object stays null; the campaign note names the image that was replaced. technology-audit remains the knowledge base (`claims.yaml`, `evidence.md`, evidence ids `EVID-…`). A firmware record becomes audit evidence only when a later audit cites the captured file. This repository does not store claims. The `.88` gate-0 capture is `docs/evidence/2026-12-04-gate0-88`. The pin-free I2S TX capture is `docs/evidence/2026-12-04-gate1-i2s-88`. The pin-free I2S RX capture is `docs/evidence/2026-12-04-gate2-i2s-88`.
 
 ## Loopback shape already in the audit
 

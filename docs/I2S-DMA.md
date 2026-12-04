@@ -37,7 +37,7 @@ This core's `sdkconfig` sets `CONFIG_I2S_ISR_IRAM_SAFE`. The header says the cal
 
 `PERIPHERAL.I2S.RX` is an I2S0 standard RX channel, Philips, master, pins `I2S_GPIO_UNUSED`. No pad is routed. There is no external wire on `.88`, and this board's free GPIOs are not identified, so the test does not drive a pin. Loopback and integrity stay `NOT_TESTED`. Bytes read from an unconnected DIN are not a known pattern. `nz` counts nonzero bytes in the read buffer and is not an integrity result.
 
-The 16-bit stereo ladder is 48 kHz, then 96 kHz, then 192 kHz. A step that is not paced, or whose `on_recv` count is 0, stops the ladder. That stop is not a measured hardware maximum. After the 48 kHz 16-bit step is stable, one 48 kHz step each is attempted for 24-bit stereo (`mclk_multiple` 384, because this header says 24-bit needs a multiple of 3), 32-bit stereo, and 16-bit mono (`I2S_SLOT_MODE_MONO`, left slot). `cfg_Bps` is `sample_rate_hz` times the DMA frame size from `i2s_channel_get_info`, not a guessed width. 24-bit data often occupies a 32-bit slot in this driver. `meas_Bps` is `bytes_read / duration`.
+The 16-bit stereo ladder is 48 kHz, then 96 kHz, then 192 kHz. A step that is not paced, or whose `on_recv` count is 0, stops the ladder. That stop is not a measured hardware maximum. After the 48 kHz 16-bit step is stable, one 48 kHz step each is attempted for 24-bit stereo (`mclk_multiple` 384, because this header says 24-bit needs a multiple of 3), 32-bit stereo, and 16-bit mono (`I2S_SLOT_MODE_MONO`, left slot). `cfg_Bps` is `sample_rate_hz` times the DMA frame size from `i2s_channel_get_info`, not a guessed width. `meas_Bps` is `bytes_read / duration`.
 
 ## GPIO matrix, not used
 
@@ -71,6 +71,8 @@ Data integrity is `NOT_TESTED`. Nothing reads the buffer back. A counter written
 
 A failed higher rate stops the ladder. That failure is a driver or configuration result for that setting, not a silicon maximum and not an IQ or RF sample rate.
 
-## Recorded run
+## Recorded runs
 
-`docs/evidence/2026-12-04-gate1-i2s-88`. Image `0.3.0` / `79a400f053ad` on `.88`, then iq `0.3.4` restored. Two HTTP runs, both PASS / MEASURED, at 8, 16, and 48 kHz. 48 kHz is the top of this ladder, not a measured hardware maximum.
+Gate 1: `docs/evidence/2026-12-04-gate1-i2s-88`. Image `0.3.0` / `79a400f053ad` on `.88`, then iq `0.3.4` restored. Two HTTP runs, both PASS / MEASURED, at 8, 16, and 48 kHz. 48 kHz is the top of that ladder, not a measured hardware maximum. `on_sent` was not registered.
+
+Gate 2: `docs/evidence/2026-12-04-gate2-i2s-88`. Image `0.4.0` / `2a7addaa3ff2` on `.88`, then iq `0.3.4` restored. Two HTTP runs of `PERIPHERAL.I2S.RX`, both PASS / MEASURED, same boot. `on_recv` counts matched `bytes_read` on every step. The ladder was 16-bit stereo at 48, 96, and 192 kHz, then 24-bit stereo, 32-bit stereo, and 16-bit mono at 48 kHz. The 24-bit DMA frame was 6 bytes, so the slot was not widened to 32 bits. The mono DMA frame was 2 bytes while the driver still reported the stereo `bclk_hz`. Every buffer was zero. 192 kHz is the top of this ladder, not a measured hardware maximum. Integrity and loopback stay `NOT_TESTED`.
