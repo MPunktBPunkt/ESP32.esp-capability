@@ -1,4 +1,4 @@
-# Status — 0.4.0 gate 2
+# Status — 0.5.0 gate 3
 
 Checked 2026-12-04. A compiled binary is a software path. Hardware rows below cite the captured run, not the build.
 
@@ -17,11 +17,12 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | Engine `RUN` / classification / JSON | host tests, plus HTTP on `.88` |
 | `SYSTEM.INFO` / `SYSTEM.CLOCK` / `SYSTEM.TIMER` | PASS / MEASURED on `.88`, evidence `docs/evidence/2026-12-04-gate0-88` |
 | `PERIPHERAL.I2S` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate1-i2s-88`. Pins unused. Integrity and loopback NOT_TESTED |
-| `PERIPHERAL.I2S.RX` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate2-i2s-88`. Pins unused. `on_recv` matched the read. Integrity and loopback NOT_TESTED |
-| RF RX, RF TX, loopback, PLL, BLE, Zigbee tests | not implemented |
+| `PERIPHERAL.I2S.RX` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate2-i2s-88`. Pins unused. `on_recv` matched the read. Integrity and loopback NOT_TESTED on that run |
+| `PERIPHERAL.I2S.LOOPBACK` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate3-i2s-loopback-88`. GPIO4 dout and din. Pattern matched. Not an external wire |
+| RF RX, RF TX, PLL, BLE, Zigbee tests | not implemented |
 | Negative tests | host cases, plus device `NO.SUCH` → UNKNOWN |
-| New audit in technology-audit | none from Gate 0, Gate 1, or Gate 2 |
-| `.88` after Gate 2 | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, Wi-Fi connected |
+| New audit in technology-audit | A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
+| `.88` after Gate 3 | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, Wi-Fi connected |
 
 ## Gate 0
 
@@ -59,3 +60,17 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | Data integrity / external loopback | NOT_TESTED. Buffers were zero. No pin was driven |
 | GPTimer, RMT, PCNT, async memcpy, GPIO matrix | GPTimer already ran in Gate 0. The others are headers only. No pin was connected |
 | CAP16, IQ, RF, PLL, BLE, Wi-Fi capability | not tested and not claimed from this run |
+
+## Gate 3
+
+| Check | State |
+|-------|--------|
+| Same IDF v5.5.5, no upgrade | `i2s_channel` full duplex. No GPTimer, RMT, PCNT, or CAP16 call |
+| Host engine tests | passed, 2026-12-04 (`scripts/test-engine.sh`) |
+| `arduino-cli` esp32s3 build | passed. Binary not committed. SHA-256 `f2eceaf560f6120a09ad3ebb7d841cb3595867d4ce1ea673364ea92b0932cdd5` |
+| HTTP `SYSTEM.INFO` and `PERIPHERAL.I2S.LOOPBACK` on `.88` | done, image `bbc4849a7233`, then iq `0.3.4` restored |
+| Path | dout and din both GPIO4. BCLK and WS not pinned. No external wire |
+| Pattern | slot 0 is a frame counter, slot 1 is `0000/FFFF/AAAA/5555`. Both runs, mismatch 0 |
+| Rates actually run | 8, 16, and 48 kHz. Both runs. Not a hardware maximum |
+| External two-pin wire | NOT_TESTED. No jumper was installed |
+| CAP16, IQ, RF, PLL, BLE, Zigbee | not tested and not claimed from this run |

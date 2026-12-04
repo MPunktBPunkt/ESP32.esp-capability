@@ -63,11 +63,11 @@ Checked in Arduino-ESP32 3.3.11 / the IDF v5.5.5 headers this sketch builds agai
 | RMT | `driver/rmt_tx.h`, `driver/rmt_rx.h`, `rmt_new_tx_channel` / `rmt_new_rx_channel` | no |
 | PCNT | `driver/pulse_cnt.h`, `pcnt_new_unit` | no |
 | Async memcpy | `esp_async_memcpy.h`, `esp_async_memcpy_install_gdma_ahb` | no |
-| GPIO matrix | `soc/gpio_sig_map.h` indices above. The I2S driver routes pads itself when a GPIO is set. | no pin set |
+| GPIO matrix | `soc/gpio_sig_map.h` indices above. The I2S driver routes pads itself when a GPIO is set. | Gate 3 sets GPIO4 as dout and din. This sketch does not write the matrix indices |
 
 These are candidates for a later clock or external-signal experiment. They are not a better measured path to CAP16. CAP16 in ESP32.esp-iq is the modem dump (`dump_once`, 4096 samples, rate codes for 16/40/80 MS/s), not this I2S standard channel.
 
-Data integrity is `NOT_TESTED`. Nothing reads the buffer back. A counter written into the TX buffer is not a checked sequence.
+The pin-free TX and RX commands do not compare a buffer. A counter written by those commands is not a checked sequence. `PERIPHERAL.I2S.LOOPBACK` does compare. See Gate 3.
 
 A failed higher rate stops the ladder. That failure is a driver or configuration result for that setting, not a silicon maximum and not an IQ or RF sample rate.
 
@@ -75,4 +75,6 @@ A failed higher rate stops the ladder. That failure is a driver or configuration
 
 Gate 1: `docs/evidence/2026-12-04-gate1-i2s-88`. Image `0.3.0` / `79a400f053ad` on `.88`, then iq `0.3.4` restored. Two HTTP runs, both PASS / MEASURED, at 8, 16, and 48 kHz. 48 kHz is the top of that ladder, not a measured hardware maximum. `on_sent` was not registered.
 
-Gate 2: `docs/evidence/2026-12-04-gate2-i2s-88`. Image `0.4.0` / `2a7addaa3ff2` on `.88`, then iq `0.3.4` restored. Two HTTP runs of `PERIPHERAL.I2S.RX`, both PASS / MEASURED, same boot. `on_recv` counts matched `bytes_read` on every step. The ladder was 16-bit stereo at 48, 96, and 192 kHz, then 24-bit stereo, 32-bit stereo, and 16-bit mono at 48 kHz. The 24-bit DMA frame was 6 bytes, so the slot was not widened to 32 bits. The mono DMA frame was 2 bytes while the driver still reported the stereo `bclk_hz`. Every buffer was zero. 192 kHz is the top of this ladder, not a measured hardware maximum. Integrity and loopback stay `NOT_TESTED`.
+Gate 2: `docs/evidence/2026-12-04-gate2-i2s-88`. Image `0.4.0` / `2a7addaa3ff2` on `.88`, then iq `0.3.4` restored. Two HTTP runs of `PERIPHERAL.I2S.RX`, both PASS / MEASURED, same boot. `on_recv` counts matched `bytes_read` on every step. The ladder was 16-bit stereo at 48, 96, and 192 kHz, then 24-bit stereo, 32-bit stereo, and 16-bit mono at 48 kHz. The 24-bit DMA frame was 6 bytes, so the slot was not widened to 32 bits. The mono DMA frame was 2 bytes while the driver still reported the stereo `bclk_hz`. Every buffer was zero. 192 kHz is the top of this ladder, not a measured hardware maximum. Integrity and loopback stay `NOT_TESTED` for that pin-free run.
+
+Gate 3: `docs/evidence/2026-12-04-gate3-i2s-loopback-88`. Image `0.5.0` / `bbc4849a7233` on `.88`, then iq `0.3.4` restored. Two HTTP runs of `PERIPHERAL.I2S.LOOPBACK`, both PASS / MEASURED, same boot. Dout and din were both GPIO4. BCLK and WS were not pinned. No external wire. The pattern is a slot-0 counter and slot 1 `0000/FFFF/AAAA/5555`. Each step sent and received 1440 samples, compared 1438, mismatch 0, three `on_recv` events. Rates were 8, 16, and 48 kHz. 48 kHz is the top of this ladder, not a measured hardware maximum, and not an IQ sample rate.

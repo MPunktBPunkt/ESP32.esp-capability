@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+I2S pad loopback with a known stereo pattern. Not an IQ or RF result.
+
+- `PERIPHERAL.I2S.LOOPBACK` puts I2S0 dout and din on GPIO4. BCLK and WS stay off the header. There is no external wire.
+- Slot 0 is a frame counter. Slot 1 cycles `0000`, `FFFF`, `AAAA`, `5555`. A step passes only when that pattern matches, `on_recv` counted events, and the slots are not swapped.
+- The ladder is 8 kHz, then 16 kHz, then 48 kHz. It stops on the first failed compare. 48 kHz is not a hardware maximum.
+- Image `bbc4849a7233` ran `SYSTEM.INFO` and `PERIPHERAL.I2S.LOOPBACK` twice on `.88`. The board was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate3-i2s-loopback-88`.
+
 ## 0.4.0
 
 Pin-free I2S RX with an IRAM `on_recv` count. Not an IQ or RF result.
