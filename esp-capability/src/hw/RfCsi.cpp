@@ -11,6 +11,7 @@
 
 #include <atomic>
 
+#include <Arduino.h>
 #include <esp_heap_caps.h>
 #include <esp_idf_version.h>
 #include <esp_mac.h>
