@@ -5,12 +5,11 @@
 namespace cap {
 namespace {
 
-int64_t measuredBps(const I2sStep& step, uint32_t dma_buf_bytes) {
-    if (step.duration_us <= 0 || step.bytes_written <= dma_buf_bytes) {
+int64_t measuredBps(const I2sStep& step, uint32_t) {
+    if (step.duration_us <= 0 || step.bytes_written == 0) {
         return 0;
     }
-    const int64_t paced = static_cast<int64_t>(step.bytes_written - dma_buf_bytes);
-    return paced * 1000000 / step.duration_us;
+    return static_cast<int64_t>(step.bytes_written) * 1000000 / step.duration_us;
 }
 
 bool rateClose(int64_t measured, uint32_t configured) {
@@ -35,9 +34,6 @@ void copyMeas(Evidence& ev, const char* json) {
 
 bool i2sStepStable(const I2sStep& step, uint32_t dma_buf_bytes, bool callback_used) {
     if (!step.ran || !step.write_ok || step.error_count != 0 || dma_buf_bytes == 0) {
-        return false;
-    }
-    if (step.bytes_written <= dma_buf_bytes) {
         return false;
     }
     if (callback_used) {
@@ -94,8 +90,8 @@ Result classifyI2s(const I2sSample& sample, Evidence& evidence) {
     }
 
     const char* note =
-        "I2S0 TX, GPIOs unused. DMA ISR not hooked. meas_Bps is paced bytes over write time. "
-        "Not a pin or RF result. Integrity NOT_TESTED.";
+        "I2S0 TX, GPIOs unused. meas_Bps is bytes_written over write time. "
+        "DMA pool is driver-allocated. Not a pin or RF result. Integrity NOT_TESTED.";
 
     Result result = Result::Unknown;
     const char* classification = "UNKNOWN";

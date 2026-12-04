@@ -21,7 +21,7 @@ Checked against Arduino-ESP32 3.3.11, the core this sketch builds with. Gate 0 r
 
 ## What one run is allowed to say
 
-`meas_Bps` is `(bytes_written - dma_buf_bytes) / write_duration`. The first pool of DMA buffers returns from `i2s_channel_write` before the peripheral has shifted them out, so those bytes are not counted as paced.
+`meas_Bps` is `bytes_written / write_duration`. On this IDF driver the whole write, including the first DMA pool, blocked at the sample clock. Subtracting the pool made a matching clock look like half rate. `dma_bytes` is still the allocated pool from `i2s_channel_get_info`.
 
 Each call writes one DMA buffer and waits at most 80 ms. A single write of the whole transfer is not used: a missed completion would otherwise repeat that timeout once per buffer. The step also stops after 800 ms.
 

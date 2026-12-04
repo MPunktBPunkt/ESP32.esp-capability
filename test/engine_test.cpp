@@ -131,7 +131,7 @@ int main() {
     i2s.steps[0].configured_Bps = 32000;
     i2s.steps[0].bytes_written = 15360;
     i2s.steps[0].dma_bytes_sent = 9600;
-    i2s.steps[0].duration_us = 300000;
+    i2s.steps[0].duration_us = 480000;
     expect(cap::i2sStepStable(i2s.steps[0], i2s.dma_buf_bytes), "8 kHz step stable");
     expect(cap::classifyI2s(i2s, evidence) == cap::Result::Pass, "i2s paced pass");
     expect(strcmp(evidence.classification, "MEASURED") == 0, "i2s paced measured");
@@ -146,7 +146,7 @@ int main() {
     expect(strcmp(evidence.reason, "rate_mismatch") == 0, "rate mismatch reason");
     expect(strcmp(evidence.classification, "MEASURED") == 0, "mismatch was measured");
 
-    i2s.steps[0].duration_us = 300000;
+    i2s.steps[0].duration_us = 480000;
     i2s.step_count = 2;
     i2s.steps[1].ran = true;
     i2s.steps[1].write_ok = false;
