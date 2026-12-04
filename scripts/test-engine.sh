@@ -12,6 +12,8 @@ g++ -std=c++17 -Wall -Wextra -Werror -I "$SRC" \
   "$ROOT/test/engine_test.cpp" \
   "$SRC/capability/Registry.cpp" \
   "$SRC/capability/SystemInfo.cpp" \
+  "$SRC/capability/Clock.cpp" \
+  "$SRC/capability/Timer.cpp" \
   "$SRC/capability/EvidenceJson.cpp" \
   -o "$ROOT/esp-capability/build/engine-test"
 "$ROOT/esp-capability/build/engine-test"

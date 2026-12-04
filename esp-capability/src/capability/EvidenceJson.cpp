@@ -96,13 +96,14 @@ private:
 
 }  // namespace
 
-void fillHeader(Evidence& ev, const char* testId, const char* capability, Result result,
-                 const char* confidence, const char* reason, const char* auditRefs,
-                 const char* note) {
-    copyText(ev.schema, sizeof(ev.schema), "esp-capability.evidence.v1");
+void fillEvidence(Evidence& ev, const char* testId, const char* capability, Result result,
+                  const char* classification, const char* confidence, const char* reason,
+                  const char* auditRefs, const char* note) {
+    copyText(ev.schema, sizeof(ev.schema), "esp-capability.evidence.v2");
     copyText(ev.test_id, sizeof(ev.test_id), testId);
     copyText(ev.capability, sizeof(ev.capability), capability);
     copyText(ev.result, sizeof(ev.result), resultName(result));
+    copyText(ev.classification, sizeof(ev.classification), classification);
     copyText(ev.confidence, sizeof(ev.confidence), confidence);
     copyText(ev.reason, sizeof(ev.reason), reason);
     copyText(ev.audit_refs, sizeof(ev.audit_refs), auditRefs);
@@ -114,6 +115,8 @@ unsigned writeEvidenceJson(const Evidence& ev, const Identity& id, char* out, un
     b.ch('{');
     b.key("schema");
     b.jsonString(ev.schema);
+    b.raw(",\"test\":");
+    b.jsonString(ev.test_id);
     b.raw(",\"test_id\":");
     b.jsonString(ev.test_id);
     b.raw(",\"capability\":");
@@ -122,25 +125,28 @@ unsigned writeEvidenceJson(const Evidence& ev, const Identity& id, char* out, un
     char num[16];
     snprintf(num, sizeof(num), "%u", static_cast<unsigned>(id.uptime_ms));
     b.raw(num);
+    b.raw(",\"device_mac\":");
+    b.jsonString(id.mac);
     b.raw(",\"device\":{");
     b.key("chip");
     b.jsonString(id.chip);
     b.raw(",\"mac\":");
     b.jsonString(id.mac);
+    b.raw(",\"package\":");
+    b.jsonString(id.package_name);
+    b.raw(",\"module\":");
+    b.jsonString(id.module_name);
     b.raw(",\"cores\":");
     snprintf(num, sizeof(num), "%u", static_cast<unsigned>(id.cores));
     b.raw(num);
     b.raw(",\"chip_revision_raw\":");
     snprintf(num, sizeof(num), "%u", static_cast<unsigned>(id.chip_revision_raw));
     b.raw(num);
-    b.raw(",\"flash_bytes\":");
-    snprintf(num, sizeof(num), "%u", static_cast<unsigned>(id.flash_bytes));
-    b.raw(num);
-    b.raw(",\"psram_bytes\":");
-    snprintf(num, sizeof(num), "%u", static_cast<unsigned>(id.psram_bytes));
-    b.raw(num);
+    b.raw(",\"reset_reason\":");
+    b.jsonString(id.reset_reason);
     b.ch('}');
-    b.raw(",\"firmware\":{");
+    b.raw(",\"original_firmware\":null");
+    b.raw(",\"capability_firmware\":{");
     b.key("project");
     b.jsonString(id.project_version);
     b.raw(",\"git\":");
@@ -149,18 +155,20 @@ unsigned writeEvidenceJson(const Evidence& ev, const Identity& id, char* out, un
     b.jsonString(id.build_utc);
     b.raw(",\"hub_base\":");
     b.jsonString(id.hub_base);
+    b.raw(",\"idf\":");
+    b.jsonString(id.idf_version);
     b.ch('}');
     b.raw(",\"configuration\":{}");
-    b.raw(",\"measurement\":{");
-    b.key("chip_nonempty");
-    b.raw(id.chip[0] ? "true" : "false");
-    b.raw(",\"mac_nonempty\":");
-    b.raw(id.mac[0] ? "true" : "false");
-    b.raw(",\"version_nonempty\":");
-    b.raw(id.project_version[0] ? "true" : "false");
-    b.ch('}');
+    b.raw(",\"measurement\":");
+    if (ev.measurement_json[0] == '{') {
+        b.raw(ev.measurement_json);
+    } else {
+        b.raw("{}");
+    }
     b.raw(",\"result\":");
     b.jsonString(ev.result);
+    b.raw(",\"classification\":");
+    b.jsonString(ev.classification);
     b.raw(",\"confidence\":");
     b.jsonString(ev.confidence);
     b.raw(",\"reason\":");

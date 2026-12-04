@@ -1,8 +1,13 @@
 #include "CapabilityModule.h"
 
 #include "../core/EspHubConfig.h"
+#include "../core/HardwareInfo.h"
+#include "../hw/OnChip.h"
 
 #include <WiFi.h>
+#include <esp_chip_info.h>
+#include <esp_idf_version.h>
+#include <esp_system.h>
 #include <string.h>
 
 namespace {
@@ -22,6 +27,94 @@ void copyField(char* dst, unsigned cap, const char* src) {
     dst[i] = 0;
 }
 
+const char* resetName(esp_reset_reason_t reason) {
+    switch (reason) {
+    case ESP_RST_UNKNOWN:
+        return "unknown";
+    case ESP_RST_POWERON:
+        return "power_on";
+    case ESP_RST_EXT:
+        return "external";
+    case ESP_RST_SW:
+        return "software";
+    case ESP_RST_PANIC:
+        return "panic";
+    case ESP_RST_INT_WDT:
+        return "int_wdt";
+    case ESP_RST_TASK_WDT:
+        return "task_wdt";
+    case ESP_RST_WDT:
+        return "wdt";
+    case ESP_RST_DEEPSLEEP:
+        return "deepsleep";
+    case ESP_RST_BROWNOUT:
+        return "brownout";
+    case ESP_RST_SDIO:
+        return "sdio";
+    case ESP_RST_USB:
+        return "usb";
+    case ESP_RST_JTAG:
+        return "jtag";
+    case ESP_RST_EFUSE:
+        return "efuse";
+    case ESP_RST_PWR_GLITCH:
+        return "power_glitch";
+    case ESP_RST_CPU_LOCKUP:
+        return "cpu_lockup";
+    }
+    return "unknown";
+}
+
+void jsonQuoted(const String& json, const char* key, char* dst, unsigned cap) {
+    if (cap == 0) {
+        return;
+    }
+    dst[0] = 0;
+    String needle = String("\"") + key + "\":\"";
+    const int at = json.indexOf(needle);
+    if (at < 0) {
+        return;
+    }
+    const int start = at + needle.length();
+    unsigned n = 0;
+    for (int i = start; i < json.length() && n + 1 < cap; ++i) {
+        const char c = json.charAt(i);
+        if (c == '"') {
+            break;
+        }
+        dst[n++] = c;
+    }
+    dst[n] = 0;
+}
+
+class DeviceClockTest : public cap::Test {
+public:
+    const char* id() const override { return "SYSTEM.CLOCK"; }
+    const char* capability() const override { return "SYSTEM"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        cap::ClockSample sample;
+        caphw::readClock(sample);
+        return cap::classifyClock(sample, evidence);
+    }
+};
+
+class DeviceTimerTest : public cap::Test {
+public:
+    const char* id() const override { return "SYSTEM.TIMER"; }
+    const char* capability() const override { return "SYSTEM"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        cap::TimerSample sample;
+        caphw::measureTimer(sample);
+        return cap::classifyTimer(sample, evidence);
+    }
+};
+
+DeviceClockTest gDeviceClock;
+DeviceTimerTest gDeviceTimer;
+
+cap::Test* deviceClock() { return &gDeviceClock; }
+cap::Test* deviceTimer() { return &gDeviceTimer; }
+
 }  // namespace
 
 static const char PANEL_HTML[] PROGMEM =
@@ -29,7 +122,11 @@ static const char PANEL_HTML[] PROGMEM =
     "<p>Gate 0 only. No RF test is registered.</p>"
     "<table><tr><td>Firmware</td><td id=\"cap-fw\">-</td></tr>"
     "<tr><td>Tests</td><td id=\"cap-tests\">-</td></tr></table>"
-    "<div class=\"btnrow\"><button type=\"button\" class=\"btn row\" id=\"cap-run\">RUN SYSTEM.INFO</button></div>"
+    "<div class=\"btnrow\">"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-info\">RUN SYSTEM.INFO</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-clock\">RUN SYSTEM.CLOCK</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-timer\">RUN SYSTEM.TIMER</button>"
+    "</div>"
     "<pre id=\"cap-out\" class=\"msg\"></pre></div>";
 
 static const char PANEL_JS[] PROGMEM =
@@ -49,20 +146,25 @@ static const char PANEL_JS[] PROGMEM =
     "if(el && s.capability) el.textContent=s.capability.firmware||'-';"
     "}"
     "};"
-    "var b=document.getElementById('cap-run');"
-    "if(b) b.onclick=function(){"
-    "fetch('/api/capability/run?test=SYSTEM.INFO').then(function(r){return r.text();}).then(show).catch(function(){show('request failed');});"
-    "};"
+    "function bind(id,test){var b=document.getElementById(id); if(!b) return;"
+    "b.onclick=function(){fetch('/api/capability/run?test='+test).then(function(r){return r.text();}).then(show).catch(function(){show('request failed');});};}"
+    "bind('cap-info','SYSTEM.INFO');"
+    "bind('cap-clock','SYSTEM.CLOCK');"
+    "bind('cap-timer','SYSTEM.TIMER');"
     "})();";
 
 CapabilityModule::CapabilityModule() {
     registry_.add(&systemInfo_);
+    registry_.add(deviceClock());
+    registry_.add(deviceTimer());
 }
 
 void CapabilityModule::begin() {
     begun_ = true;
     Serial.println("[CAP] module capability");
     Serial.println("[CAP] RUN SYSTEM.INFO");
+    Serial.println("[CAP] RUN SYSTEM.CLOCK");
+    Serial.println("[CAP] RUN SYSTEM.TIMER");
 }
 
 void CapabilityModule::fillIdentity(cap::Identity& identity) const {
@@ -71,13 +173,34 @@ void CapabilityModule::fillIdentity(cap::Identity& identity) const {
     copyField(identity.git, sizeof(identity.git), FW_GIT);
     copyField(identity.build_utc, sizeof(identity.build_utc), FW_BUILD_UTC);
     copyField(identity.hub_base, sizeof(identity.hub_base), HUB_BASE_VERSION);
+    copyField(identity.idf_version, sizeof(identity.idf_version), esp_get_idf_version());
     copyField(identity.chip, sizeof(identity.chip), ESP.getChipModel());
     copyField(identity.mac, sizeof(identity.mac), WiFi.macAddress().c_str());
+    copyField(identity.reset_reason, sizeof(identity.reset_reason), resetName(esp_reset_reason()));
     identity.uptime_ms = millis();
     identity.chip_revision_raw = ESP.getChipRevision();
     identity.flash_bytes = ESP.getFlashChipSize();
-    identity.psram_bytes = ESP.getPsramSize();
+    identity.psram_bytes = static_cast<uint32_t>(ESP.getPsramSize());
+    identity.heap_free = ESP.getFreeHeap();
+    identity.heap_min = ESP.getMinFreeHeap();
+    identity.heap_max_alloc = ESP.getMaxAllocHeap();
     identity.cores = static_cast<unsigned char>(ESP.getChipCores());
+
+    esp_chip_info_t chip = {};
+    esp_chip_info(&chip);
+    identity.idf_feature_mask = chip.features;
+
+    HardwareInfo hw;
+    hw.probe();
+    String extra;
+    hw.appendStatusFields(extra);
+    jsonQuoted(extra, "module", identity.module_name, sizeof(identity.module_name));
+    jsonQuoted(extra, "flashVendor", identity.flash_vendor, sizeof(identity.flash_vendor));
+    jsonQuoted(extra, "psramVendor", identity.psram_vendor, sizeof(identity.psram_vendor));
+    jsonQuoted(extra, "psramBus", identity.psram_bus, sizeof(identity.psram_bus));
+    if (hw.flashBytesReal() > 0) {
+        identity.flash_bytes = hw.flashBytesReal();
+    }
 }
 
 void CapabilityModule::handleSerialLine(char* line) {
@@ -101,7 +224,7 @@ void CapabilityModule::handleSerialLine(char* line) {
     fillIdentity(identity);
     cap::Evidence evidence;
     registry_.run(arg, identity, evidence);
-    char json[1536];
+    char json[3072];
     if (cap::writeEvidenceJson(evidence, identity, json, sizeof(json)) == 0) {
         Serial.println("{\"result\":\"FAIL\",\"reason\":\"evidence_buffer\"}");
         return;
@@ -198,7 +321,7 @@ void CapabilityModule::handleRun() {
     fillIdentity(identity);
     cap::Evidence evidence;
     registry_.run(testId.c_str(), identity, evidence);
-    char json[1536];
+    char json[3072];
     if (cap::writeEvidenceJson(evidence, identity, json, sizeof(json)) == 0) {
         server_->send(500, "application/json", "{\"result\":\"FAIL\",\"reason\":\"evidence_buffer\"}");
         return;

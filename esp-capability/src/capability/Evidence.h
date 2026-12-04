@@ -11,9 +11,12 @@ struct Evidence {
     char capability[24];
     char result[16];
     char confidence[8];
+    char classification[16];
     char reason[64];
     char audit_refs[80];
-    char note[180];
+    char note[220];
+    /** Raw JSON object, including braces. Empty means {}. */
+    char measurement_json[1024];
 };
 
 inline void evidenceClear(Evidence& ev) {
@@ -22,10 +25,16 @@ inline void evidenceClear(Evidence& ev) {
     ev.capability[0] = 0;
     ev.result[0] = 0;
     ev.confidence[0] = 0;
+    ev.classification[0] = 0;
     ev.reason[0] = 0;
     ev.audit_refs[0] = 0;
     ev.note[0] = 0;
+    ev.measurement_json[0] = 0;
 }
+
+void fillEvidence(Evidence& ev, const char* testId, const char* capability, Result result,
+                  const char* classification, const char* confidence, const char* reason,
+                  const char* auditRefs, const char* note);
 
 /**
  * Write one JSON object, no trailing newline.

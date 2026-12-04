@@ -1,6 +1,8 @@
+#include "capability/Clock.h"
 #include "capability/Identity.h"
 #include "capability/Registry.h"
 #include "capability/SystemInfo.h"
+#include "capability/Timer.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -23,6 +25,7 @@ static void fillComplete(cap::Identity& id) {
     snprintf(id.chip, sizeof(id.chip), "ESP32-S3");
     snprintf(id.mac, sizeof(id.mac), "68:B6:B3:29:33:9C");
     id.cores = 2;
+    id.flash_bytes = 8 * 1024 * 1024;
     id.uptime_ms = 10;
 }
 
@@ -35,7 +38,7 @@ int main() {
     cap::Identity empty;
     cap::identityClear(empty);
     cap::Evidence evidence;
-    char json[1536];
+    char json[3072];
 
     cap::Result missing = registry.run("", empty, evidence);
     expect(missing == cap::Result::Unknown, "empty id is unknown");
@@ -71,11 +74,44 @@ int main() {
     cap::Result pass = registry.run("SYSTEM.INFO", full, evidence);
     expect(pass == cap::Result::Pass, "complete identity passes");
     expect(strcmp(evidence.confidence, "MEDIUM") == 0, "pass confidence is medium");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "pass classification");
     expect(strcmp(evidence.audit_refs, "A-2026-137") == 0, "audit ref");
     expect(cap::writeEvidenceJson(evidence, full, json, sizeof(json)) > 0, "pass json");
-    expect(strstr(json, "\"test_id\":\"SYSTEM.INFO\"") != 0, "json test id");
+    expect(strstr(json, "\"test\":\"SYSTEM.INFO\"") != 0, "json test");
     expect(strstr(json, "\"result\":\"PASS\"") != 0, "json pass");
-    expect(strstr(json, "\"schema\":\"esp-capability.evidence.v1\"") != 0, "json schema");
+    expect(strstr(json, "\"classification\":\"MEASURED\"") != 0, "json classification");
+    expect(strstr(json, "\"original_firmware\":null") != 0, "original firmware is not invented");
+    expect(strstr(json, "\"schema\":\"esp-capability.evidence.v2\"") != 0, "json schema");
+
+    cap::ClockSample clock = {};
+    clock.xtal_ok = clock.apb_ok = clock.cpu_ok = true;
+    clock.xtal_hz = 40000000;
+    clock.apb_hz = 80000000;
+    clock.cpu_hz = 240000000;
+    expect(cap::classifyClock(clock, evidence) == cap::Result::Pass, "clock pass");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "clock measured");
+
+    cap::ClockSample clockBad = {};
+    expect(cap::classifyClock(clockBad, evidence) == cap::Result::Unknown, "clock unread");
+
+    cap::TimerSample timer = {};
+    timer.completed = true;
+    timer.resolution_hz = 1000000;
+    timer.elapsed_us = 100000;
+    timer.expected_counts = 100000;
+    timer.count_delta = 100100;
+    timer.error_counts = 100;
+    expect(cap::classifyTimer(timer, evidence) == cap::Result::Pass, "timer within tolerance");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "timer measured");
+
+    timer.error_counts = 5000;
+    timer.count_delta = 105000;
+    expect(cap::classifyTimer(timer, evidence) == cap::Result::Fail, "timer disagreement fails");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "timer fail is still measured");
+
+    cap::TimerSample timerNone = {};
+    expect(cap::classifyTimer(timerNone, evidence) == cap::Result::Unknown, "timer not run");
+    expect(strcmp(evidence.classification, "UNKNOWN") == 0, "timer absence is unknown");
     expect(json[0] == '{' && json[strlen(json) - 1] == '}', "json object");
 
     snprintf(full.chip, sizeof(full.chip), "ESP\"32");

@@ -14,10 +14,6 @@ bool sameId(const char* a, const char* b) {
 
 }  // namespace
 
-void fillHeader(Evidence& ev, const char* testId, const char* capability, Result result,
-                 const char* confidence, const char* reason, const char* auditRefs,
-                 const char* note);
-
 Registry::Registry() : count_(0) {
     for (int i = 0; i < kMaxTests; ++i) {
         tests_[i] = 0;
@@ -60,14 +56,14 @@ const Test* Registry::at(int index) const {
 Result Registry::run(const char* id, const Identity& identity, Evidence& evidence) const {
     evidenceClear(evidence);
     if (id == 0 || id[0] == 0) {
-        fillHeader(evidence, "", "", Result::Unknown, "NONE", "test_id_missing", "",
-                   "No test id. This is not a hardware rejection.");
+        fillEvidence(evidence, "", "", Result::Unknown, "UNKNOWN", "NONE", "test_id_missing", "",
+                     "No test id. This is not a hardware rejection.");
         return Result::Unknown;
     }
     const Test* test = find(id);
     if (test == 0) {
-        fillHeader(evidence, id, "", Result::Unknown, "NONE", "test_not_registered", "",
-                   "Test is not registered. Absence is not REJECTED.");
+        fillEvidence(evidence, id, "", Result::Unknown, "UNKNOWN", "NONE", "test_not_registered", "",
+                     "Test is not registered. Absence is not a refutation.");
         return Result::Unknown;
     }
     return test->run(identity, evidence);
