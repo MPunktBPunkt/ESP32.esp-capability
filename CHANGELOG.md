@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.0
+
+Serial `CAP1` runs the existing esp-iq capture once: `prepare_rx` path 0, then `dump_once` of 256 words at rate code 0. 256 is the smallest count that function accepts. The lane register is written back to the value read before the cycle. No other dump length, rate, or register sequence is implemented.
+
 ## 0.14.0
 
 Serial `PEEK` reads `0x60033d5c`, `0x60033d90`, `0x600c101c`, four words at `0x3fcd0000`, and the five known channel bytes. It does not write those addresses.

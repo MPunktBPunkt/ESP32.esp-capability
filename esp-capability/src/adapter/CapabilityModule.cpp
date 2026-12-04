@@ -7,6 +7,7 @@
 #include "../hw/OnChip.h"
 #include "../hw/LabRadio.h"
 #include "../hw/RfCsi.h"
+#include "../hw/RfDump.h"
 #include "../hw/RoutePin.h"
 #include "../hw/StreamCopy.h"
 
@@ -471,6 +472,10 @@ void CapabilityModule::handleSerialLine(char* line) {
     }
     if (strcmp(line, "PEEK") == 0) {
         caphw::labPeek();
+        return;
+    }
+    if (strcmp(line, "CAP1") == 0) {
+        caphw::labCap1();
         return;
     }
     if (!(strncmp(line, "RUN", 3) == 0 && (line[3] == 0 || line[3] == ' '))) {
