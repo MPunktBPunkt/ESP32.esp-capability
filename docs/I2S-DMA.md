@@ -1,0 +1,30 @@
+# I2S and DMA in this tree
+
+Checked against Arduino-ESP32 3.3.11, the core this sketch builds with. Gate 0 reported `esp_get_idf_version()` as `v5.5.5` on `.88`. This file does not upgrade the core and does not treat a header as a hardware result.
+
+## What is already in the tree
+
+`esp-capability` and the vendored `esp-hub-base` do not call I2S or GDMA. There is no second driver to wrap. The test talks to the IDF channel driver directly from `src/hw/I2sDma.cpp`. The engine only classifies the sample.
+
+## API that this core actually exports
+
+| Piece | What this core has |
+|-------|--------------------|
+| Controller | `SOC_I2S_NUM` 2, hardware version 2. The test uses `I2S_NUM_0` only. |
+| Driver | `driver/i2s_std.h` and `driver/i2s_common.h`: `i2s_new_channel`, `i2s_channel_init_std_mode`, `i2s_channel_write`, `i2s_channel_enable` / `disable`. |
+| Legacy | `driver/i2s.h` is present and marked deprecated. It is not used. |
+| DMA | Not a separate call. `i2s_chan_config_t.dma_desc_num` and `dma_frame_num` are the DMA buffers. `i2s_channel_get_info` returns `total_dma_buf_size` once they exist. The test asks for 6 descriptors of 240 stereo frames. |
+| Clock | `I2S_CLK_SRC_DEFAULT` on this S3 header is `PLL_F160M`. Helper fields are `sample_rate_hz`, `mclk_multiple` 256, `bclk_div` 8. `sclk_hz` and `bclk_hz` in the channel info are driver-reported, not an external count. |
+| Format | Standard Philips, 16-bit, stereo, both slots. Byte rate used for comparison is `sample_rate_hz * 4`. |
+| Callback | `on_sent` and `on_send_q_ovf`. `sdkconfig` sets `CONFIG_I2S_ISR_IRAM_SAFE`, so those callbacks are `IRAM_ATTR` and only increment counters. |
+| Pins | All five pins are `I2S_GPIO_UNUSED`. No pad is routed. External loopback is not wired. |
+
+## What one run is allowed to say
+
+`meas_Bps` is `(bytes_written - dma_buf_bytes) / write_duration`. The first pool of DMA buffers returns from `i2s_channel_write` before the peripheral has shifted them out, so those bytes are not counted as paced.
+
+`dma_sent` is the `on_sent` byte count during that write. It shows that the DMA ISR ran. It is not a capture of the pin.
+
+Data integrity is `NOT_TESTED`. Nothing reads the buffer back. A counter written into the TX buffer is not a checked sequence.
+
+A failed higher rate stops the ladder. That failure is a driver or configuration result for that setting, not a silicon maximum and not an IQ or RF sample rate.

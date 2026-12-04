@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+Pin-free I2S DMA write. Not an IQ or RF result.
+
+- `PERIPHERAL.I2S` uses the IDF `i2s_channel` driver on I2S0, Philips 16-bit stereo, GPIOs unused.
+- The ladder is 8 kHz, then 16 kHz, then 48 kHz, and it stops when a step is not paced.
+- `meas_Bps` is the byte rate after the DMA pool. `integrity` and `loopback` stay `NOT_TESTED` unless a later run actually checks them.
+
 ## 0.2.0
 
 Gate 0 on-chip checks. A compiled image is still not a hardware result.

@@ -1,4 +1,5 @@
 #include "capability/Clock.h"
+#include "capability/I2s.h"
 #include "capability/Identity.h"
 #include "capability/Registry.h"
 #include "capability/SystemInfo.h"
@@ -108,6 +109,56 @@ int main() {
     timer.count_delta = 105000;
     expect(cap::classifyTimer(timer, evidence) == cap::Result::Fail, "timer disagreement fails");
     expect(strcmp(evidence.classification, "MEASURED") == 0, "timer fail is still measured");
+
+    cap::I2sSample i2s = {};
+    snprintf(i2s.api_error, sizeof(i2s.api_error), "ESP_ERR_NOT_FOUND");
+    expect(cap::classifyI2s(i2s, evidence) == cap::Result::Unknown, "i2s init failure is unknown");
+    expect(strcmp(evidence.classification, "UNKNOWN") == 0, "i2s init classification");
+    expect(cap::writeEvidenceJson(evidence, full, json, sizeof(json)) > 0, "i2s init json");
+    expect(strstr(json, "\"integrity\":\"NOT_TESTED\"") != 0, "i2s integrity not tested");
+    expect(strstr(json, "\"loopback\":\"NOT_TESTED\"") != 0, "i2s loopback not tested");
+
+    i2s = {};
+    i2s.init_ok = true;
+    i2s.stop_ok = true;
+    i2s.dma_desc_num = 6;
+    i2s.dma_frame_num = 240;
+    i2s.dma_buf_bytes = 5760;
+    i2s.step_count = 1;
+    i2s.steps[0].ran = true;
+    i2s.steps[0].write_ok = true;
+    i2s.steps[0].configured_hz = 8000;
+    i2s.steps[0].configured_Bps = 32000;
+    i2s.steps[0].bytes_written = 15360;
+    i2s.steps[0].dma_bytes_sent = 9600;
+    i2s.steps[0].duration_us = 300000;
+    expect(cap::i2sStepStable(i2s.steps[0], i2s.dma_buf_bytes), "8 kHz step stable");
+    expect(cap::classifyI2s(i2s, evidence) == cap::Result::Pass, "i2s paced pass");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "i2s paced measured");
+    expect(cap::writeEvidenceJson(evidence, full, json, sizeof(json)) > 0, "i2s pass json");
+    expect(strstr(json, "\"meas_Bps\":32000") != 0, "measured byte rate");
+    expect(strstr(json, "\"cfg_Bps\":32000") != 0, "configured byte rate");
+    expect(strstr(json, "\"integrity\":\"NOT_TESTED\"") != 0, "pass still has no integrity");
+
+    i2s.steps[0].duration_us = 100000;
+    expect(cap::classifyI2s(i2s, evidence) == cap::Result::Fail, "fast write is not a pass");
+    expect(strcmp(evidence.reason, "rate_mismatch") == 0, "rate mismatch reason");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "mismatch was measured");
+
+    i2s.steps[0].duration_us = 300000;
+    i2s.step_count = 2;
+    i2s.steps[1].ran = true;
+    i2s.steps[1].write_ok = false;
+    i2s.steps[1].error_count = 1;
+    i2s.steps[1].configured_hz = 16000;
+    i2s.steps[1].configured_Bps = 64000;
+    expect(cap::classifyI2s(i2s, evidence) == cap::Result::Partial, "later rate stops the ladder");
+    expect(strcmp(evidence.reason, "later_rate_unstable") == 0, "later rate reason");
+
+    i2s.step_count = 1;
+    i2s.steps[0].dma_bytes_sent = 0;
+    expect(cap::classifyI2s(i2s, evidence) == cap::Result::Unknown, "silent dma callback is unknown");
+    expect(strcmp(evidence.reason, "dma_callback_silent") == 0, "silent dma reason");
 
     cap::TimerSample timerNone = {};
     expect(cap::classifyTimer(timerNone, evidence) == cap::Result::Unknown, "timer not run");
