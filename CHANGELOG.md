@@ -9,6 +9,7 @@ Read-only Wi-Fi CSI capture into PSRAM, plus a public-config and register snapsh
 - Register bytes are raw. A value that follows the channel is a correlation, not a claim about what the register does.
 - Block `0x66` is the digital BBPLL named by the ESP-IDF header. It is not a 2.4 GHz LO measurement.
 - The full snapshot is `GET /api/capability/rf`.
+- Image `965595c5db48` ran `RF.CSI.5` and `RF.CSI.10` twice on `.88`, then `RF.MATRIX`. The timed holds stored every CSI callback. The board was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate-rf-wifi-csi-88`.
 
 ## 0.8.0
 
