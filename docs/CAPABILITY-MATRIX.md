@@ -26,6 +26,7 @@ Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status
 | Named GPIO-matrix index on GPIO4 | FACT as a pad level | A-2026-145 `C-145-002` | `RF.ROUTE` | `.88` | sampled. Not a PHY ADC stream and not IQ |
 | Associated register bytes, including nine further addresses | FACT as bytes | A-2026-146 `C-146-001` | `RF.SNAP` | `.88` | two holds on channel 11, all 28 bytes matched. Meaning UNKNOWN |
 | Register bytes across channels 1–11 at constant association | FACT as bytes | A-2026-147 `C-147-001` | `RF.SNAP` | `.88` STA, `.89` SoftAP | PASS. Five bytes followed the channel. Twenty-three, including digital BBPLL `0x66`, stayed put. Field function UNKNOWN. Channel 12 rejected |
+| Those five bytes against the nominal channel plan | arithmetic match on `0x63`; formula fit on `0x62` | A-2026-148 `C-148-001` `C-148-002` `C-148-003` | desk check of the A-2026-147 JSON | `.88` bytes, no new capture | PARTIAL. `0x63:03/04/05` equals the truncating expression on 11 channels. Role of the bytes stays INFERENCE. `0x62:01` and `0x62:05` stay UNKNOWN |
 | Absolute LO, VCO, PFD, capacitor meaning | UNKNOWN | A-2026-135 `C-S3PLL-014`; A-2026-136 `C-RFPLL-008` `C-RFPLL-009`; A-2026-139 `C-139-005` | — | S3 | do not promote by code |
 | Controlled BLE 1M GFSK to CRC-valid PDU | FACT | A-2026-128 `C-WFM-005`; A-2026-130 `C-AMB-001` | `BLE.TEST` | two-board lab | NOT_TESTED; demod is not this firmware |
 | Ambient BLE as reliable as controlled BLE | REJECTED | A-2026-130 `C-AMB-006` | — | S3 | do not present as proven |

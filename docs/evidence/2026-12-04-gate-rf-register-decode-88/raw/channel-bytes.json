@@ -1,0 +1,335 @@
+[
+  {
+    "channel": 1,
+    "nominal_mhz": 2412,
+    "repeats": [
+      "ch01-a",
+      "ch01-b"
+    ],
+    "n": 2,
+    "b6201": "e3",
+    "b6205": "e3",
+    "b6303": "30",
+    "b6304": "66",
+    "b6305": "66",
+    "bbpll": [
+      "50",
+      "08",
+      "6b",
+      "c3"
+    ],
+    "b6500": "63",
+    "assoc": 1,
+    "bssid": "6a:b6:b3:2b:c5:68",
+    "bw": 20,
+    "w_trunc": "306666",
+    "w_round": "306666",
+    "w_meas": "306666",
+    "trunc_match": true,
+    "round_match": true,
+    "pred_6201": "e3",
+    "pred_6201_match": true
+  },
+  {
+    "channel": 2,
+    "nominal_mhz": 2417,
+    "repeats": [
+      "ch02"
+    ],
+    "n": 1,
+    "b6201": "df",
+    "b6205": "df",
+    "b6303": "30",
+    "b6304": "91",
+    "b6305": "11",
+    "bbpll": [
+      "50",
+      "08",
+      "6b",
+      "c3"
+    ],
+    "b6500": "63",
+    "assoc": 1,
+    "bssid": "6a:b6:b3:2b:c5:68",
+    "bw": 20,
+    "w_trunc": "309111",
+    "w_round": "309111",
+    "w_meas": "309111",
+    "trunc_match": true,
+    "round_match": true,
+    "pred_6201": "df",
+    "pred_6201_match": true
+  },
+  {
+    "channel": 3,
+    "nominal_mhz": 2422,
+    "repeats": [
+      "ch03"
+    ],
+    "n": 1,
+    "b6201": "db",
+    "b6205": "db",
+    "b6303": "30",
+    "b6304": "bb",
+    "b6305": "bb",
+    "bbpll": [
+      "50",
+      "08",
+      "6b",
+      "c3"
+    ],
+    "b6500": "63",
+    "assoc": 1,
+    "bssid": "6a:b6:b3:2b:c5:68",
+    "bw": 20,
+    "w_trunc": "30bbbb",
+    "w_round": "30bbbc",
+    "w_meas": "30bbbb",
+    "trunc_match": true,
+    "round_match": false,
+    "pred_6201": "db",
+    "pred_6201_match": true
+  },
+  {
+    "channel": 4,
+    "nominal_mhz": 2427,
+    "repeats": [
+      "ch04"
+    ],
+    "n": 1,
+    "b6201": "d8",
+    "b6205": "d8",
+    "b6303": "30",
+    "b6304": "e6",
+    "b6305": "66",
+    "bbpll": [
+      "50",
+      "08",
+      "6b",
+      "c3"
+    ],
+    "b6500": "63",
+    "assoc": 1,
+    "bssid": "6a:b6:b3:2b:c5:68",
+    "bw": 20,
+    "w_trunc": "30e666",
+    "w_round": "30e666",
+    "w_meas": "30e666",
+    "trunc_match": true,
+    "round_match": true,
+    "pred_6201": "d8",
+    "pred_6201_match": true
+  },
+  {
+    "channel": 5,
+    "nominal_mhz": 2432,
+    "repeats": [
+      "ch05"
+    ],
+    "n": 1,
+    "b6201": "d4",
+    "b6205": "d4",
+    "b6303": "31",
+    "b6304": "11",
+    "b6305": "11",
+    "bbpll": [
+      "50",
+      "08",
+      "6b",
+      "c3"
+    ],
+    "b6500": "63",
+    "assoc": 1,
+    "bssid": "6a:b6:b3:2b:c5:68",
+    "bw": 20,
+    "w_trunc": "311111",
+    "w_round": "311111",
+    "w_meas": "311111",
+    "trunc_match": true,
+    "round_match": true,
+    "pred_6201": "d4",
+    "pred_6201_match": true
+  },
+  {
+    "channel": 6,
+    "nominal_mhz": 2437,
+    "repeats": [
+      "ch06-a",
+      "ch06-b"
+    ],
+    "n": 2,
+    "b6201": "d0",
+    "b6205": "d0",
+    "b6303": "31",
+    "b6304": "3b",
+    "b6305": "bb",
+    "bbpll": [
+      "50",
+      "08",
+      "6b",
+      "c3"
+    ],
+    "b6500": "63",
+    "assoc": 1,
+    "bssid": "6a:b6:b3:2b:c5:68",
+    "bw": 20,
+    "w_trunc": "313bbb",
+    "w_round": "313bbc",
+    "w_meas": "313bbb",
+    "trunc_match": true,
+    "round_match": false,
+    "pred_6201": "d0",
+    "pred_6201_match": true
+  },
+  {
+    "channel": 7,
+    "nominal_mhz": 2442,
+    "repeats": [
+      "ch07"
+    ],
+    "n": 1,
+    "b6201": "cd",
+    "b6205": "cd",
+    "b6303": "31",
+    "b6304": "66",
+    "b6305": "66",
+    "bbpll": [
+      "50",
+      "08",
+      "6b",
+      "c3"
+    ],
+    "b6500": "63",
+    "assoc": 1,
+    "bssid": "6a:b6:b3:2b:c5:68",
+    "bw": 20,
+    "w_trunc": "316666",
+    "w_round": "316666",
+    "w_meas": "316666",
+    "trunc_match": true,
+    "round_match": true,
+    "pred_6201": "cd",
+    "pred_6201_match": true
+  },
+  {
+    "channel": 8,
+    "nominal_mhz": 2447,
+    "repeats": [
+      "ch08"
+    ],
+    "n": 1,
+    "b6201": "c9",
+    "b6205": "c9",
+    "b6303": "31",
+    "b6304": "91",
+    "b6305": "11",
+    "bbpll": [
+      "50",
+      "08",
+      "6b",
+      "c3"
+    ],
+    "b6500": "63",
+    "assoc": 1,
+    "bssid": "6a:b6:b3:2b:c5:68",
+    "bw": 20,
+    "w_trunc": "319111",
+    "w_round": "319111",
+    "w_meas": "319111",
+    "trunc_match": true,
+    "round_match": true,
+    "pred_6201": "c9",
+    "pred_6201_match": true
+  },
+  {
+    "channel": 9,
+    "nominal_mhz": 2452,
+    "repeats": [
+      "ch09"
+    ],
+    "n": 1,
+    "b6201": "c5",
+    "b6205": "c5",
+    "b6303": "31",
+    "b6304": "bb",
+    "b6305": "bb",
+    "bbpll": [
+      "50",
+      "08",
+      "6b",
+      "c3"
+    ],
+    "b6500": "63",
+    "assoc": 1,
+    "bssid": "6a:b6:b3:2b:c5:68",
+    "bw": 20,
+    "w_trunc": "31bbbb",
+    "w_round": "31bbbc",
+    "w_meas": "31bbbb",
+    "trunc_match": true,
+    "round_match": false,
+    "pred_6201": "c5",
+    "pred_6201_match": true
+  },
+  {
+    "channel": 10,
+    "nominal_mhz": 2457,
+    "repeats": [
+      "ch10"
+    ],
+    "n": 1,
+    "b6201": "c2",
+    "b6205": "c2",
+    "b6303": "31",
+    "b6304": "e6",
+    "b6305": "66",
+    "bbpll": [
+      "50",
+      "08",
+      "6b",
+      "c3"
+    ],
+    "b6500": "63",
+    "assoc": 1,
+    "bssid": "6a:b6:b3:2b:c5:68",
+    "bw": 20,
+    "w_trunc": "31e666",
+    "w_round": "31e666",
+    "w_meas": "31e666",
+    "trunc_match": true,
+    "round_match": true,
+    "pred_6201": "c2",
+    "pred_6201_match": true
+  },
+  {
+    "channel": 11,
+    "nominal_mhz": 2462,
+    "repeats": [
+      "ch11-a",
+      "ch11-b"
+    ],
+    "n": 2,
+    "b6201": "be",
+    "b6205": "be",
+    "b6303": "32",
+    "b6304": "11",
+    "b6305": "11",
+    "bbpll": [
+      "50",
+      "08",
+      "6b",
+      "c3"
+    ],
+    "b6500": "63",
+    "assoc": 1,
+    "bssid": "6a:b6:b3:2b:c5:68",
+    "bw": 20,
+    "w_trunc": "321111",
+    "w_round": "321111",
+    "w_meas": "321111",
+    "trunc_match": true,
+    "round_match": true,
+    "pred_6201": "be",
+    "pred_6201_match": true
+  }
+]

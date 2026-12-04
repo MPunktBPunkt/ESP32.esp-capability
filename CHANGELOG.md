@@ -5,6 +5,7 @@
 Serial `AP`, `APCH`, `JOIN`, and `WIFI` run a private SoftAP sweep. The Wi-Fi configuration for that sweep is stored in RAM. The saved access-point credentials in NVS are not replaced. `APCH` uses the public channel call on the SoftAP.
 
 - Image `8865666ebba0` ran that sweep with `.89` as the SoftAP and `.88` as the station. Channels 1, 6, and 11 were measured twice while the station stayed associated at HT20, and channels 2–5 and 7–10 once. Five register bytes followed the channel. The digital BBPLL bytes did not. Channel 12 was rejected. Both boards were restored, `.88` to ESP32.esp-iq `0.3.4` and `.89` to `0.3.8`. See `docs/evidence/2026-12-04-gate-rf-channel-sweep-88`.
+- A desk decode of those five bytes is `docs/evidence/2026-12-04-gate-rf-register-decode-88`. No new image and no register write. `.89` was not opened for that decode.
 
 ## 0.11.0
 

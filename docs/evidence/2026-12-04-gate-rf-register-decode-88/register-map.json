@@ -1,0 +1,91 @@
+{
+  "idf": "v5.5.5",
+  "package": "Arduino-ESP32 3.3.11 esp32s3-libs",
+  "headers": "/home/martin/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.11/include",
+  "read_symbol_undocumented": {
+    "name": "rom_chip_i2c_readReg",
+    "address": "0x40005cd0",
+    "source": "esp32s3.rom.ld"
+  },
+  "write_candidates_not_executed": [
+    "rom_chip_i2c_writeReg at 0x40005cdc",
+    "ram_chip_i2c_writeReg in libphy.a phy_i2c.o",
+    "set_chanfreq in libphy.a phy_rfpll.o",
+    "set_rf_freq_offset in libphy.a phy_rfpll.o",
+    "set_channel_rfpll_freq in libphy.a phy_rfpll.o",
+    "write_rfpll_sdm in libphy.a phy_rfpll.o",
+    "freq_i2c_data_write in libphy.a phy_hw_freq.o"
+  ],
+  "registers": [
+    {
+      "name": "0x62:01",
+      "block": "0x62",
+      "host": 1,
+      "offset": "0x01",
+      "documented_macro": "",
+      "header": "",
+      "read_function": "rom_chip_i2c_readReg",
+      "bitfields_in_idf": [],
+      "comments_in_idf": "",
+      "values_ch1_to_ch11": ["e3", "df", "db", "d8", "d4", "d0", "cd", "c9", "c5", "c2", "be"],
+      "semantic_status": "UNKNOWN",
+      "note": "No regi2c header defines block 0x62. The byte equals 0x62:05 on every A-2026-147 point and equals 0xE3 - ceil(11*(channel-1)/3). That equality is arithmetic. It does not name the field."
+    },
+    {
+      "name": "0x62:05",
+      "block": "0x62",
+      "host": 1,
+      "offset": "0x05",
+      "documented_macro": "",
+      "header": "",
+      "read_function": "rom_chip_i2c_readReg",
+      "bitfields_in_idf": [],
+      "comments_in_idf": "",
+      "values_ch1_to_ch11": ["e3", "df", "db", "d8", "d4", "d0", "cd", "c9", "c5", "c2", "be"],
+      "semantic_status": "UNKNOWN",
+      "note": "Same bytes as 0x62:01 on this station and this sweep. Whether the two addresses are one field is UNKNOWN."
+    },
+    {
+      "name": "0x63:03",
+      "block": "0x63",
+      "host": 1,
+      "offset": "0x03",
+      "documented_macro": "",
+      "header": "",
+      "read_function": "rom_chip_i2c_readReg",
+      "bitfields_in_idf": [],
+      "comments_in_idf": "",
+      "values_ch1_to_ch11": ["30", "30", "30", "30", "31", "31", "31", "31", "31", "31", "32"],
+      "semantic_status": "UNKNOWN",
+      "note": "High byte of the 24-bit packing with 0x63:04 and 0x63:05. No Espressif header names the byte."
+    },
+    {
+      "name": "0x63:04",
+      "block": "0x63",
+      "host": 1,
+      "offset": "0x04",
+      "documented_macro": "",
+      "header": "",
+      "read_function": "rom_chip_i2c_readReg",
+      "bitfields_in_idf": [],
+      "comments_in_idf": "",
+      "values_ch1_to_ch11": ["66", "91", "bb", "e6", "11", "3b", "66", "91", "bb", "e6", "11"],
+      "semantic_status": "UNKNOWN",
+      "note": "Middle byte of that 24-bit packing. The period-6 pattern is the carry of the truncating expression, not a separate code."
+    },
+    {
+      "name": "0x63:05",
+      "block": "0x63",
+      "host": 1,
+      "offset": "0x05",
+      "documented_macro": "",
+      "header": "",
+      "read_function": "rom_chip_i2c_readReg",
+      "bitfields_in_idf": [],
+      "comments_in_idf": "",
+      "values_ch1_to_ch11": ["66", "11", "bb", "66", "11", "bb", "66", "11", "bb", "66", "11"],
+      "semantic_status": "UNKNOWN",
+      "note": "Low byte of that 24-bit packing. Period 3. A constant integer stride cannot produce this period in one byte. The truncating expression's step alternates 10922 and 10923 and does produce it."
+    }
+  ]
+}

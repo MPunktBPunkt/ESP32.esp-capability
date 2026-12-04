@@ -1,0 +1,12 @@
+channel,nominal_mhz,repeats,0x62:01,0x62:05,0x63:03,0x63:04,0x63:05,w_meas,w_trunc,trunc_match,w_round,round_match,pred_0x62,bbpll_02,bbpll_03,bbpll_04,bbpll_08
+1,2412,ch01-a+ch01-b,e3,e3,30,66,66,306666,306666,true,306666,true,e3,50,08,6b,c3
+2,2417,ch02,df,df,30,91,11,309111,309111,true,309111,true,df,50,08,6b,c3
+3,2422,ch03,db,db,30,bb,bb,30bbbb,30bbbb,true,30bbbc,false,db,50,08,6b,c3
+4,2427,ch04,d8,d8,30,e6,66,30e666,30e666,true,30e666,true,d8,50,08,6b,c3
+5,2432,ch05,d4,d4,31,11,11,311111,311111,true,311111,true,d4,50,08,6b,c3
+6,2437,ch06-a+ch06-b,d0,d0,31,3b,bb,313bbb,313bbb,true,313bbc,false,d0,50,08,6b,c3
+7,2442,ch07,cd,cd,31,66,66,316666,316666,true,316666,true,cd,50,08,6b,c3
+8,2447,ch08,c9,c9,31,91,11,319111,319111,true,319111,true,c9,50,08,6b,c3
+9,2452,ch09,c5,c5,31,bb,bb,31bbbb,31bbbb,true,31bbbc,false,c5,50,08,6b,c3
+10,2457,ch10,c2,c2,31,e6,66,31e666,31e666,true,31e666,true,c2,50,08,6b,c3
+11,2462,ch11-a+ch11-b,be,be,32,11,11,321111,321111,true,321111,true,be,50,08,6b,c3
