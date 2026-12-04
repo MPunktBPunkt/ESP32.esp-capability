@@ -45,6 +45,31 @@ These are symbol names in the archives. The function bodies were not disassemble
 
 No header in this search connects `set_chanfreq`, `write_rfpll_sdm`, or `freq_i2c_data_write` to the five addresses.
 
+## Where the 30 MHz expression comes from
+
+The closed form is not a string in a header and not a comment in `libphy.a`.
+
+`esp-iq` `docs/evidence/phase18-a134-slzb-iq/pll-probe/REPORT.md` (firmware 0.3.2, core 3.3.11) records a disassembly of `rfpll_set_freq` in `libphy.a` `phy_rfpll.o`, address `0x420c6958` in that ELF, and of ROM `rom_chan_to_freq` at `0x40035e3c`. The operations it records are:
+
+- crystal selector 0 selects 40
+- `divisor = crystal * 3000`
+- `numer = (mhz * 1000 + offset_khz) * 4 - divisor * 32`
+- three bytes by truncating division, remainder shifted left by 8, twice
+
+Those four operations reduce, for selector 0 and `offset_khz = 0`, to
+
+```
+W = trunc(f_Hz * 65536 / 30000000) - 32 * 65536
+```
+
+which is the same integer as `trunc(f_MHz * 65536 / 30) - 32 * 65536`. The reduction is algebra on the recorded operations. It was checked again here by running that three-byte division for the eleven nominal centers. It matches `W_expected` on all eleven. The literal `0xbb8` (decimal 3000) is in the literal pool that `rfpll_set_freq` loads in this core's `phy_rfpll.o`. That is the constant. It is not the closed form written out in the object.
+
+`set_chanfreq` does not pass megahertz into that division. The same report says it reduces the argument through the channel map and then reaches `set_rf_freq_offset`. `rom_chan_to_freq` returns `2412 + (n-1)*5` for n in 1..13. That is why a nominal channel center is the input of the expression for a channel tune, and why an off-grid request such as 2405 becomes the 2412 word on the `set_chanfreq` path.
+
+A-2026-139 logged, during one `set_rf_freq_offset(0, 2405, 0)` on `.89`, writes of `0x63:3`, `0x63:4`, `0x63:5` in that order, bytes `30 2a aa`, then `0x63:0 = 0x17`. Those bytes are the expression at 2405 MHz. The log's return address is the hook helper, so naming that sequence `write_rfpll_sdm` stays the INFERENCE already recorded there. This gate did not capture a new write and did not disassemble the stores again.
+
+The 11/11 match is the associated `.88` reads against this expression. It is not an Espressif specification of the register.
+
 ## What was already on record
 
 A-2026-136 records a reverse-engineered expression, quoted from the product pll-probe report and not disassembled again here:

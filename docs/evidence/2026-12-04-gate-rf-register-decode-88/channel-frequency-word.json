@@ -1,0 +1,219 @@
+{
+  "formula": "trunc(f_MHz * 65536 / 30) - 32 * 65536",
+  "difference_all_zero": true,
+  "three_byte_algorithm_matches": true,
+  "points": [
+    {
+      "channel": 1,
+      "f_nominal_MHz": 2412,
+      "b03": "30",
+      "b04": "66",
+      "b05": "66",
+      "W_observed": "306666",
+      "W_observed_dec": 3171942,
+      "W_expected": "306666",
+      "W_expected_dec": 3171942,
+      "difference": 0,
+      "binary": "001100000110011001100110",
+      "repeats": [
+        "ch01-a.json",
+        "ch01-b.json"
+      ],
+      "b6201": "e3",
+      "b6205": "e3",
+      "three_byte_match": true
+    },
+    {
+      "channel": 2,
+      "f_nominal_MHz": 2417,
+      "b03": "30",
+      "b04": "91",
+      "b05": "11",
+      "W_observed": "309111",
+      "W_observed_dec": 3182865,
+      "W_expected": "309111",
+      "W_expected_dec": 3182865,
+      "difference": 0,
+      "binary": "001100001001000100010001",
+      "repeats": [
+        "ch02.json"
+      ],
+      "b6201": "df",
+      "b6205": "df",
+      "three_byte_match": true
+    },
+    {
+      "channel": 3,
+      "f_nominal_MHz": 2422,
+      "b03": "30",
+      "b04": "bb",
+      "b05": "bb",
+      "W_observed": "30bbbb",
+      "W_observed_dec": 3193787,
+      "W_expected": "30bbbb",
+      "W_expected_dec": 3193787,
+      "difference": 0,
+      "binary": "001100001011101110111011",
+      "repeats": [
+        "ch03.json"
+      ],
+      "b6201": "db",
+      "b6205": "db",
+      "three_byte_match": true
+    },
+    {
+      "channel": 4,
+      "f_nominal_MHz": 2427,
+      "b03": "30",
+      "b04": "e6",
+      "b05": "66",
+      "W_observed": "30e666",
+      "W_observed_dec": 3204710,
+      "W_expected": "30e666",
+      "W_expected_dec": 3204710,
+      "difference": 0,
+      "binary": "001100001110011001100110",
+      "repeats": [
+        "ch04.json"
+      ],
+      "b6201": "d8",
+      "b6205": "d8",
+      "three_byte_match": true
+    },
+    {
+      "channel": 5,
+      "f_nominal_MHz": 2432,
+      "b03": "31",
+      "b04": "11",
+      "b05": "11",
+      "W_observed": "311111",
+      "W_observed_dec": 3215633,
+      "W_expected": "311111",
+      "W_expected_dec": 3215633,
+      "difference": 0,
+      "binary": "001100010001000100010001",
+      "repeats": [
+        "ch05.json"
+      ],
+      "b6201": "d4",
+      "b6205": "d4",
+      "three_byte_match": true
+    },
+    {
+      "channel": 6,
+      "f_nominal_MHz": 2437,
+      "b03": "31",
+      "b04": "3b",
+      "b05": "bb",
+      "W_observed": "313bbb",
+      "W_observed_dec": 3226555,
+      "W_expected": "313bbb",
+      "W_expected_dec": 3226555,
+      "difference": 0,
+      "binary": "001100010011101110111011",
+      "repeats": [
+        "ch06-a.json",
+        "ch06-b.json"
+      ],
+      "b6201": "d0",
+      "b6205": "d0",
+      "three_byte_match": true
+    },
+    {
+      "channel": 7,
+      "f_nominal_MHz": 2442,
+      "b03": "31",
+      "b04": "66",
+      "b05": "66",
+      "W_observed": "316666",
+      "W_observed_dec": 3237478,
+      "W_expected": "316666",
+      "W_expected_dec": 3237478,
+      "difference": 0,
+      "binary": "001100010110011001100110",
+      "repeats": [
+        "ch07.json"
+      ],
+      "b6201": "cd",
+      "b6205": "cd",
+      "three_byte_match": true
+    },
+    {
+      "channel": 8,
+      "f_nominal_MHz": 2447,
+      "b03": "31",
+      "b04": "91",
+      "b05": "11",
+      "W_observed": "319111",
+      "W_observed_dec": 3248401,
+      "W_expected": "319111",
+      "W_expected_dec": 3248401,
+      "difference": 0,
+      "binary": "001100011001000100010001",
+      "repeats": [
+        "ch08.json"
+      ],
+      "b6201": "c9",
+      "b6205": "c9",
+      "three_byte_match": true
+    },
+    {
+      "channel": 9,
+      "f_nominal_MHz": 2452,
+      "b03": "31",
+      "b04": "bb",
+      "b05": "bb",
+      "W_observed": "31bbbb",
+      "W_observed_dec": 3259323,
+      "W_expected": "31bbbb",
+      "W_expected_dec": 3259323,
+      "difference": 0,
+      "binary": "001100011011101110111011",
+      "repeats": [
+        "ch09.json"
+      ],
+      "b6201": "c5",
+      "b6205": "c5",
+      "three_byte_match": true
+    },
+    {
+      "channel": 10,
+      "f_nominal_MHz": 2457,
+      "b03": "31",
+      "b04": "e6",
+      "b05": "66",
+      "W_observed": "31e666",
+      "W_observed_dec": 3270246,
+      "W_expected": "31e666",
+      "W_expected_dec": 3270246,
+      "difference": 0,
+      "binary": "001100011110011001100110",
+      "repeats": [
+        "ch10.json"
+      ],
+      "b6201": "c2",
+      "b6205": "c2",
+      "three_byte_match": true
+    },
+    {
+      "channel": 11,
+      "f_nominal_MHz": 2462,
+      "b03": "32",
+      "b04": "11",
+      "b05": "11",
+      "W_observed": "321111",
+      "W_observed_dec": 3281169,
+      "W_expected": "321111",
+      "W_expected_dec": 3281169,
+      "difference": 0,
+      "binary": "001100100001000100010001",
+      "repeats": [
+        "ch11-b.json",
+        "ch11-a.json"
+      ],
+      "b6201": "be",
+      "b6205": "be",
+      "three_byte_match": true
+    }
+  ]
+}

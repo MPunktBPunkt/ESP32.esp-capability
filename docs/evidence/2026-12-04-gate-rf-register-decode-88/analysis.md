@@ -46,7 +46,14 @@ Truncation matches all 11 channels. Residual is 0. The expression was not refit 
 
 Parameters of this check: the expression and the constants 65536, 30000000, and 32 are taken from A-2026-136. The frequencies are the nominal channel plan. Independent points in this check: 11 channels. No held-out channel inside 1–11. Channels 12 and 13 were not measured.
 
-A straight constant stride does not describe `0x63:05` by itself. Its values repeat every three channels (`66`, `11`, `bb`). A constant increment modulo 256 cannot have period 3 in one byte unless the increment is 0 modulo 256. The truncating expression is not a constant increment: 10922 and 10923 modulo 256 are 170 and 171, and those two steps generate `66 → 11 → bb`. So the period-3 byte is the low byte of that 24-bit word, not a second code.
+The observed first differences of `W` are 10923, 10922, 10923, 10923, 10922, 10923, 10923, 10922, 10923, 10923. They are not a constant stride. Their sums are exact:
+
+- every three channels, `W` increases by 32768 (`0x8000`). All eight such gaps in CH1–CH11 are 32768.
+- every six channels, `W` increases by 65536 (`0x10000`). All five such gaps are 65536.
+
+`0x8000` changes bit 15 and no bit below it, so the low byte (`0x63:05`) is unchanged after three channels and the middle byte (`0x63:04`) changes by `0x80` before the within-group steps are counted. That is the period-3 of `66`, `11`, `bb`. `0x10000` adds one to the high byte and leaves the low 16 bits unchanged, so `0x63:04` and `0x63:05` repeat after six channels and `0x63:03` increases by one: `306666` then `316666`, `309111` then `319111`, `311111` then `321111`. The periods are the carries of this word. They are not a separate pattern in either byte.
+
+A constant increment modulo 256 cannot by itself give `0x63:05` a period of 3, because 3 and 256 are coprime. The varying stride above can, and it does.
 
 `0x63:04` repeating every six channels, and `0x63:03` stepping 0x30, 0x31, 0x32, are the upper bytes of the same word. Packing them the other way (low byte first) does not match the expression.
 
