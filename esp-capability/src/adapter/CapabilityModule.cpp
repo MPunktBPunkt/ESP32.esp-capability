@@ -5,6 +5,7 @@
 #include "../hw/I2sDma.h"
 #include "../hw/MemCopy.h"
 #include "../hw/OnChip.h"
+#include "../hw/RfCsi.h"
 #include "../hw/StreamCopy.h"
 
 #include <WiFi.h>
@@ -170,6 +171,7 @@ public:
 /* Larger than the I2S samples. Kept off the 8192-byte loop stack. */
 cap::MemSample gMemSample;
 cap::StreamSample gStreamSample;
+cap::RfSample gRfSample;
 
 class DeviceMemBurstTest : public cap::Test {
 public:
@@ -211,6 +213,36 @@ public:
     }
 };
 
+class DeviceRfCsi5Test : public cap::Test {
+public:
+    const char* id() const override { return "RF.CSI.5"; }
+    const char* capability() const override { return "RF"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        caphw::measureRfCsi(gRfSample, 5000);
+        return cap::classifyRfCsi(gRfSample, evidence, id());
+    }
+};
+
+class DeviceRfCsi10Test : public cap::Test {
+public:
+    const char* id() const override { return "RF.CSI.10"; }
+    const char* capability() const override { return "RF"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        caphw::measureRfCsi(gRfSample, 10000);
+        return cap::classifyRfCsi(gRfSample, evidence, id());
+    }
+};
+
+class DeviceRfMatrixTest : public cap::Test {
+public:
+    const char* id() const override { return "RF.MATRIX"; }
+    const char* capability() const override { return "RF"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        caphw::measureRfMatrix(gRfSample);
+        return cap::classifyRfMatrix(gRfSample, evidence);
+    }
+};
+
 DeviceClockTest gDeviceClock;
 DeviceTimerTest gDeviceTimer;
 DeviceI2sTest gDeviceI2s;
@@ -222,6 +254,9 @@ DeviceMemBurstTest gDeviceMemBurst;
 DeviceMemHoldTest gDeviceMemHold;
 DeviceMemDmaTest gDeviceMemDma;
 DeviceMemStreamTest gDeviceMemStream;
+DeviceRfCsi5Test gDeviceRfCsi5;
+DeviceRfCsi10Test gDeviceRfCsi10;
+DeviceRfMatrixTest gDeviceRfMatrix;
 
 cap::Test* deviceClock() { return &gDeviceClock; }
 cap::Test* deviceTimer() { return &gDeviceTimer; }
@@ -238,7 +273,7 @@ static char gEvidenceJson[3072];
 
 static const char PANEL_HTML[] PROGMEM =
     "<div class=\"card\"><h3>Capability</h3>"
-    "<p>I2S pad loopback uses GPIO4. Memory copies use synthetic bytes. No RF test is registered.</p>"
+    "<p>I2S pad loopback uses GPIO4. Memory copies use synthetic bytes. RF.CSI reads the associated AP. No TX.</p>"
     "<table><tr><td>Firmware</td><td id=\"cap-fw\">-</td></tr>"
     "<tr><td>Tests</td><td id=\"cap-tests\">-</td></tr></table>"
     "<div class=\"btnrow\">"
@@ -254,6 +289,9 @@ static const char PANEL_HTML[] PROGMEM =
     "<button type=\"button\" class=\"btn row\" id=\"cap-mem-hold\">RUN PERIPHERAL.MEM.HOLD</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-mem-dma\">RUN PERIPHERAL.MEM.DMA</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-mem-stream\">RUN PERIPHERAL.MEM.STREAM</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-rf-5\">RUN RF.CSI.5</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-rf-10\">RUN RF.CSI.10</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-rf-matrix\">RUN RF.MATRIX</button>"
     "</div>"
     "<pre id=\"cap-out\" class=\"msg\"></pre></div>";
 
@@ -288,6 +326,9 @@ static const char PANEL_JS[] PROGMEM =
     "bind('cap-mem-hold','PERIPHERAL.MEM.HOLD');"
     "bind('cap-mem-dma','PERIPHERAL.MEM.DMA');"
     "bind('cap-mem-stream','PERIPHERAL.MEM.STREAM');"
+    "bind('cap-rf-5','RF.CSI.5');"
+    "bind('cap-rf-10','RF.CSI.10');"
+    "bind('cap-rf-matrix','RF.MATRIX');"
     "})();";
 
 CapabilityModule::CapabilityModule() {
@@ -303,6 +344,9 @@ CapabilityModule::CapabilityModule() {
     registry_.add(&gDeviceMemHold);
     registry_.add(&gDeviceMemDma);
     registry_.add(&gDeviceMemStream);
+    registry_.add(&gDeviceRfCsi5);
+    registry_.add(&gDeviceRfCsi10);
+    registry_.add(&gDeviceRfMatrix);
 }
 
 void CapabilityModule::begin() {
@@ -320,6 +364,9 @@ void CapabilityModule::begin() {
     Serial.println("[CAP] RUN PERIPHERAL.MEM.HOLD");
     Serial.println("[CAP] RUN PERIPHERAL.MEM.DMA");
     Serial.println("[CAP] RUN PERIPHERAL.MEM.STREAM");
+    Serial.println("[CAP] RUN RF.CSI.5");
+    Serial.println("[CAP] RUN RF.CSI.10");
+    Serial.println("[CAP] RUN RF.MATRIX");
 }
 
 void CapabilityModule::fillIdentity(cap::Identity& identity) const {
@@ -430,6 +477,7 @@ void CapabilityModule::registerRoutes(WebServer& server) {
     server.on("/ui/tab/capability.js", HTTP_GET, [this]() { handleScript(); });
     server.on("/api/capability/tests", HTTP_GET, [this]() { handleTests(); });
     server.on("/api/capability/run", HTTP_GET, [this]() { handleRun(); });
+    server.on("/api/capability/rf", HTTP_GET, [this]() { handleRf(); });
 }
 
 void CapabilityModule::handlePanel() {
@@ -480,4 +528,11 @@ void CapabilityModule::handleRun() {
         return;
     }
     server_->send(200, "application/json", gEvidenceJson);
+}
+
+void CapabilityModule::handleRf() {
+    if (!server_) {
+        return;
+    }
+    server_->send(200, "application/json", cap::rfSnapshotJson());
 }

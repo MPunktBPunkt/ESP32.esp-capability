@@ -34,6 +34,7 @@ private:
     void handleScript();
     void handleTests();
     void handleRun();
+    void handleRf();
     void handleSerialLine(char* line);
 
     cap::Registry registry_;

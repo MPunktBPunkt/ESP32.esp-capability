@@ -1,0 +1,706 @@
+#include "RfCsi.h"
+
+#include "ProjectConfig.h"
+
+#include <sdkconfig.h>
+#include <stdio.h>
+#include <string.h>
+
+#include <atomic>
+
+#include <esp_heap_caps.h>
+#include <esp_idf_version.h>
+#include <esp_mac.h>
+#include <esp_private/regi2c_ctrl.h>
+#include <esp_task_wdt.h>
+#include <esp_timer.h>
+#include <esp_wifi.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+#include <soc/regi2c_bbpll.h>
+
+extern "C" unsigned rom_chip_i2c_readReg(unsigned block, unsigned host, unsigned reg);
+
+namespace caphw {
+namespace {
+
+constexpr unsigned kCopy = 512;
+constexpr unsigned kDepth = 64;
+
+struct Slot {
+    uint32_t seq;
+    uint32_t t_us;
+    uint16_t len;
+    uint16_t stored;
+    uint16_t rx_seq;
+    uint16_t sig_len;
+    uint16_t sum;
+    int8_t rssi;
+    int8_t noise;
+    uint8_t channel;
+    uint8_t secondary;
+    uint8_t sig_mode;
+    uint8_t cwb;
+    uint8_t rate;
+    uint8_t mcs;
+    uint8_t sgi;
+    uint8_t stbc;
+    uint8_t fec;
+    uint8_t smoothing;
+    uint8_t not_sounding;
+    uint8_t aggregation;
+    uint8_t ampdu_cnt;
+    uint8_t invalid;
+    uint8_t ant;
+    uint8_t rx_state;
+    uint8_t mac[6];
+    uint8_t dmac[6];
+    uint8_t buf[kCopy];
+};
+
+struct Spec {
+    uint8_t block;
+    uint8_t host;
+    uint8_t addr;
+    bool documented;
+};
+
+const Spec kSpec[] = {
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+    {0x62, 1, 0, false},  {0x62, 1, 1, false},  {0x62, 1, 2, false}, {0x62, 1, 7, false},
+    {0x62, 1, 11, false}, {0x62, 1, 12, false}, {0x63, 1, 0, false}, {0x63, 1, 3, false},
+    {0x63, 1, 4, false},  {0x63, 1, 5, false},  {0x65, 1, 0, false}, {0x67, 0, 4, false},
+    {0x67, 0, 5, false},  {0x67, 1, 4, false},  {0x67, 1, 5, false},
+#endif
+    {I2C_BBPLL, I2C_BBPLL_HOSTID, 2, true},
+    {I2C_BBPLL, I2C_BBPLL_HOSTID, 3, true},
+    {I2C_BBPLL, I2C_BBPLL_HOSTID, 4, true},
+    {I2C_BBPLL, I2C_BBPLL_HOSTID, 8, true},
+};
+
+static_assert(sizeof(kSpec) / sizeof(kSpec[0]) <= cap::kRfRegMax, "RF register table");
+
+Slot gIn[kDepth];
+Slot* gPsram = nullptr;
+uint32_t gPsramCap = 0;
+uint32_t gPsramN = 0;
+std::atomic<uint32_t> gHead{0};
+std::atomic<uint32_t> gTail{0};
+std::atomic<uint32_t> gAccept{0};
+std::atomic<uint32_t> gSeq{0};
+std::atomic<uint32_t> gCallbacks{0};
+std::atomic<uint32_t> gBytes{0};
+std::atomic<uint32_t> gOver{0};
+std::atomic<uint32_t> gBad{0};
+std::atomic<uint32_t> gTrunc{0};
+std::atomic<uint32_t> gPsramFull{0};
+
+bool gHadPs = false;
+wifi_ps_type_t gPs = WIFI_PS_NONE;
+
+void copyErr(char* dst, unsigned cap, esp_err_t err) {
+    if (cap == 0) {
+        return;
+    }
+    const char* name = esp_err_to_name(err);
+    snprintf(dst, cap, "%s", name != nullptr ? name : "esp_err");
+}
+
+void csiCb(void*, wifi_csi_info_t* info) {
+    if (gAccept.load(std::memory_order_acquire) == 0) {
+        return;
+    }
+    gCallbacks.fetch_add(1, std::memory_order_relaxed);
+    if (info == nullptr || info->buf == nullptr || info->len == 0) {
+        gBad.fetch_add(1, std::memory_order_relaxed);
+        return;
+    }
+    const uint32_t head = gHead.load(std::memory_order_relaxed);
+    const uint32_t tail = gTail.load(std::memory_order_acquire);
+    if (head - tail >= kDepth) {
+        gOver.fetch_add(1, std::memory_order_relaxed);
+        gSeq.fetch_add(1, std::memory_order_relaxed);
+        return;
+    }
+    Slot& slot = gIn[head % kDepth];
+    const uint16_t n = info->len > kCopy ? static_cast<uint16_t>(kCopy) : info->len;
+    if (info->len > kCopy) {
+        gTrunc.fetch_add(1, std::memory_order_relaxed);
+    }
+    slot.seq = gSeq.fetch_add(1, std::memory_order_relaxed) + 1;
+    slot.len = info->len;
+    slot.stored = n;
+    slot.t_us = info->rx_ctrl.timestamp;
+    slot.rssi = static_cast<int8_t>(info->rx_ctrl.rssi);
+    slot.noise = static_cast<int8_t>(info->rx_ctrl.noise_floor);
+    slot.channel = static_cast<uint8_t>(info->rx_ctrl.channel);
+    slot.secondary = static_cast<uint8_t>(info->rx_ctrl.secondary_channel);
+    slot.sig_mode = static_cast<uint8_t>(info->rx_ctrl.sig_mode);
+    slot.cwb = static_cast<uint8_t>(info->rx_ctrl.cwb);
+    slot.rate = static_cast<uint8_t>(info->rx_ctrl.rate);
+    slot.mcs = static_cast<uint8_t>(info->rx_ctrl.mcs);
+    slot.sgi = static_cast<uint8_t>(info->rx_ctrl.sgi);
+    slot.stbc = static_cast<uint8_t>(info->rx_ctrl.stbc);
+    slot.fec = static_cast<uint8_t>(info->rx_ctrl.fec_coding);
+    slot.smoothing = static_cast<uint8_t>(info->rx_ctrl.smoothing);
+    slot.not_sounding = static_cast<uint8_t>(info->rx_ctrl.not_sounding);
+    slot.aggregation = static_cast<uint8_t>(info->rx_ctrl.aggregation);
+    slot.ampdu_cnt = static_cast<uint8_t>(info->rx_ctrl.ampdu_cnt);
+    slot.invalid = info->first_word_invalid ? 1 : 0;
+    slot.ant = static_cast<uint8_t>(info->rx_ctrl.ant);
+    slot.rx_state = static_cast<uint8_t>(info->rx_ctrl.rx_state);
+    slot.rx_seq = info->rx_seq;
+    slot.sig_len = static_cast<uint16_t>(info->rx_ctrl.sig_len);
+    memcpy(slot.mac, info->mac, 6);
+    memcpy(slot.dmac, info->dmac, 6);
+    memcpy(slot.buf, info->buf, n);
+    uint16_t sum = 0;
+    for (uint16_t i = 0; i < n; ++i) {
+        sum = static_cast<uint16_t>(sum + slot.buf[i]);
+    }
+    slot.sum = sum;
+    gBytes.fetch_add(info->len, std::memory_order_relaxed);
+    gHead.store(head + 1, std::memory_order_release);
+}
+
+void drain() {
+    uint32_t tail = gTail.load(std::memory_order_relaxed);
+    const uint32_t head = gHead.load(std::memory_order_acquire);
+    while (tail != head) {
+        if (gPsram != nullptr && gPsramN < gPsramCap) {
+            gPsram[gPsramN] = gIn[tail % kDepth];
+            ++gPsramN;
+        } else {
+            gPsramFull.fetch_add(1, std::memory_order_relaxed);
+        }
+        ++tail;
+    }
+    gTail.store(tail, std::memory_order_release);
+}
+
+void resetRing() {
+    gHead.store(0, std::memory_order_relaxed);
+    gTail.store(0, std::memory_order_relaxed);
+    gSeq.store(0, std::memory_order_relaxed);
+    gCallbacks.store(0, std::memory_order_relaxed);
+    gBytes.store(0, std::memory_order_relaxed);
+    gOver.store(0, std::memory_order_relaxed);
+    gBad.store(0, std::memory_order_relaxed);
+    gTrunc.store(0, std::memory_order_relaxed);
+    gPsramFull.store(0, std::memory_order_relaxed);
+    gPsramN = 0;
+}
+
+void verify(cap::RfHold& hold) {
+    const uint32_t assigned = gSeq.load(std::memory_order_acquire);
+    uint32_t expect = 1;
+    uint32_t gaps = 0;
+    uint32_t sumFail = 0;
+    uint32_t storedBytes = 0;
+    hold.len_min = 0;
+    hold.len_max = 0;
+    hold.rssi_min = 0;
+    hold.rssi_max = 0;
+    for (uint32_t i = 0; i < gPsramN; ++i) {
+        const Slot& slot = gPsram[i];
+        if (slot.seq < expect) {
+            ++gaps;
+        } else {
+            gaps += slot.seq - expect;
+        }
+        expect = slot.seq + 1;
+        uint16_t sum = 0;
+        const uint16_t n = slot.stored > kCopy ? static_cast<uint16_t>(kCopy) : slot.stored;
+        for (uint16_t j = 0; j < n; ++j) {
+            sum = static_cast<uint16_t>(sum + slot.buf[j]);
+        }
+        if (sum != slot.sum) {
+            ++sumFail;
+        }
+        storedBytes += n;
+        if (i == 0 || slot.len < hold.len_min) {
+            hold.len_min = slot.len;
+        }
+        if (slot.len > hold.len_max) {
+            hold.len_max = slot.len;
+        }
+        if (i == 0 || slot.rssi < hold.rssi_min) {
+            hold.rssi_min = slot.rssi;
+        }
+        if (i == 0 || slot.rssi > hold.rssi_max) {
+            hold.rssi_max = slot.rssi;
+        }
+        if (slot.sig_mode == 0) {
+            ++hold.n_bg;
+        } else if (slot.sig_mode == 1) {
+            ++hold.n_ht;
+        } else {
+            ++hold.n_other;
+        }
+        if (slot.cwb == 0) {
+            ++hold.n_cwb20;
+        } else if (slot.cwb == 1) {
+            ++hold.n_cwb40;
+        }
+        if (slot.invalid) {
+            ++hold.invalid_n;
+        }
+        if (i + 1 == gPsramN) {
+            hold.rssi_last = slot.rssi;
+            hold.noise = slot.noise;
+            hold.sig_mode = slot.sig_mode;
+            hold.cwb = slot.cwb;
+            hold.mcs = slot.mcs;
+            hold.rate = slot.rate;
+            hold.sgi = slot.sgi;
+            hold.stbc = slot.stbc;
+            hold.fec = slot.fec;
+            hold.smoothing = slot.smoothing;
+            hold.not_sounding = slot.not_sounding;
+            hold.aggregation = slot.aggregation;
+            hold.ampdu_cnt = slot.ampdu_cnt;
+            hold.channel = slot.channel;
+            hold.secondary = slot.secondary;
+            hold.invalid = slot.invalid;
+            hold.ant = slot.ant;
+            hold.rx_state = slot.rx_state;
+            hold.rx_seq = slot.rx_seq;
+            hold.sig_len = slot.sig_len;
+            hold.rx_time_us = slot.t_us;
+            memcpy(hold.mac, slot.mac, 6);
+            memcpy(hold.dmac, slot.dmac, 6);
+        }
+    }
+    if (assigned + 1 > expect) {
+        gaps += assigned + 1 - expect;
+    }
+    hold.gaps = gaps;
+    hold.sum_fail = sumFail;
+    hold.stored = gPsramN;
+    hold.stored_bytes = storedBytes;
+    hold.callbacks = gCallbacks.load(std::memory_order_acquire);
+    hold.bytes = gBytes.load(std::memory_order_acquire);
+    hold.overruns = gOver.load(std::memory_order_acquire);
+    hold.bad = gBad.load(std::memory_order_acquire);
+    hold.trunc = gTrunc.load(std::memory_order_acquire);
+    hold.psram_full = gPsramFull.load(std::memory_order_acquire);
+    hold.drops = hold.callbacks >= hold.stored ? hold.callbacks - hold.stored : hold.callbacks;
+    hold.ran = true;
+    hold.accepted = true;
+}
+
+void runWindow(cap::RfHold& hold, uint32_t durationMs) {
+    const uint32_t ask = durationMs;
+    memset(&hold, 0, sizeof(hold));
+    hold.ask_ms = ask;
+    gAccept.store(0, std::memory_order_release);
+    esp_wifi_set_csi(false);
+    vTaskDelay(1);
+    resetRing();
+    gAccept.store(1, std::memory_order_release);
+    const esp_err_t on = esp_wifi_set_csi(true);
+    if (on != ESP_OK) {
+        gAccept.store(0, std::memory_order_release);
+        hold.ran = true;
+        snprintf(hold.why, sizeof(hold.why), "csi_on");
+        return;
+    }
+    const int64_t t0 = esp_timer_get_time();
+    const int64_t limit = t0 + static_cast<int64_t>(ask) * 1000;
+    while (esp_timer_get_time() < limit) {
+        drain();
+        esp_task_wdt_reset();
+        vTaskDelay(1);
+    }
+    gAccept.store(0, std::memory_order_release);
+    esp_wifi_set_csi(false);
+    vTaskDelay(1);
+    drain();
+    hold.duration_us = esp_timer_get_time() - t0;
+    hold.ask_ms = ask;
+    verify(hold);
+}
+
+bool ensurePsram(char* err, unsigned cap) {
+    if (gPsram != nullptr) {
+        return true;
+    }
+    const size_t freeBytes = heap_caps_get_free_size(MALLOC_CAP_SPIRAM);
+    const size_t reserve = 256 * 1024;
+    if (freeBytes <= reserve) {
+        snprintf(err, cap, "psram_small");
+        return false;
+    }
+    uint32_t slots = static_cast<uint32_t>((freeBytes - reserve) / sizeof(Slot));
+    if (slots > 3072) {
+        slots = 3072;
+    }
+    if (slots < 64) {
+        snprintf(err, cap, "psram_small");
+        return false;
+    }
+    gPsram = static_cast<Slot*>(heap_caps_malloc(static_cast<size_t>(slots) * sizeof(Slot), MALLOC_CAP_SPIRAM));
+    if (gPsram == nullptr) {
+        snprintf(err, cap, "psram_alloc");
+        return false;
+    }
+    gPsramCap = slots;
+    return true;
+}
+
+bool arm(char* err, unsigned cap) {
+    wifi_ps_type_t ps = WIFI_PS_NONE;
+    if (esp_wifi_get_ps(&ps) == ESP_OK) {
+        gHadPs = true;
+        gPs = ps;
+        esp_wifi_set_ps(WIFI_PS_NONE);
+    }
+    wifi_csi_config_t cfg = {};
+    cfg.lltf_en = true;
+    cfg.htltf_en = true;
+    cfg.stbc_htltf2_en = true;
+    cfg.ltf_merge_en = true;
+    cfg.channel_filter_en = true;
+    cfg.manu_scale = false;
+    cfg.shift = 0;
+    cfg.dump_ack_en = false;
+    esp_err_t errc = esp_wifi_set_csi_config(&cfg);
+    if (errc != ESP_OK) {
+        copyErr(err, cap, errc);
+        return false;
+    }
+    errc = esp_wifi_set_csi_rx_cb(&csiCb, nullptr);
+    if (errc != ESP_OK) {
+        copyErr(err, cap, errc);
+        return false;
+    }
+    return true;
+}
+
+void disarm() {
+    gAccept.store(0, std::memory_order_release);
+    esp_wifi_set_csi(false);
+    esp_wifi_set_csi_rx_cb(nullptr, nullptr);
+    if (gHadPs) {
+        esp_wifi_set_ps(gPs);
+        gHadPs = false;
+    }
+}
+
+void copySsid(char* dst, unsigned cap, const uint8_t* src) {
+    unsigned n = 0;
+    if (cap == 0) {
+        return;
+    }
+    for (; src != nullptr && n + 1 < cap && n < 32 && src[n] != 0; ++n) {
+        char c = static_cast<char>(src[n]);
+        if (c < 0x20 || c > 0x7e || c == '"' || c == '\\') {
+            c = '?';
+        }
+        dst[n] = c;
+    }
+    dst[n] = 0;
+}
+
+uint8_t bwCode(wifi_bandwidth_t bw) {
+    if (bw == WIFI_BW_HT40) {
+        return 40;
+    }
+    if (bw == WIFI_BW_HT20) {
+        return 20;
+    }
+    return 0;
+}
+
+void readConfig(cap::RfConfig& cfg) {
+    memset(&cfg, 0, sizeof(cfg));
+    uint8_t primary = 0;
+    wifi_second_chan_t second = WIFI_SECOND_CHAN_NONE;
+    if (esp_wifi_get_channel(&primary, &second) == ESP_OK) {
+        cfg.read = true;
+        cfg.primary = primary;
+        cfg.second = static_cast<uint8_t>(second);
+    }
+    wifi_bandwidth_t bw = WIFI_BW_HT20;
+    if (esp_wifi_get_bandwidth(WIFI_IF_STA, &bw) == ESP_OK) {
+        cfg.bw = bwCode(bw);
+    }
+    wifi_mode_t mode = WIFI_MODE_NULL;
+    if (esp_wifi_get_mode(&mode) == ESP_OK) {
+        cfg.mode = static_cast<uint8_t>(mode);
+    }
+    uint8_t protocol = 0;
+    if (esp_wifi_get_protocol(WIFI_IF_STA, &protocol) == ESP_OK) {
+        cfg.protocol = protocol;
+    }
+    wifi_country_t country = {};
+    if (esp_wifi_get_country(&country) == ESP_OK) {
+        cfg.country[0] = country.cc[0];
+        cfg.country[1] = country.cc[1];
+        cfg.country[2] = 0;
+    }
+    wifi_ap_record_t ap = {};
+    if (esp_wifi_sta_get_ap_info(&ap) == ESP_OK) {
+        cfg.assoc = true;
+        cfg.rssi = ap.rssi;
+        cfg.ap_primary = ap.primary;
+        cfg.ap_second = static_cast<uint8_t>(ap.second);
+        cfg.ap_bw = bwCode(ap.bandwidth);
+        cfg.phy_b = static_cast<uint8_t>(ap.phy_11b);
+        cfg.phy_g = static_cast<uint8_t>(ap.phy_11g);
+        cfg.phy_n = static_cast<uint8_t>(ap.phy_11n);
+        cfg.phy_lr = static_cast<uint8_t>(ap.phy_lr);
+        snprintf(cfg.bssid, sizeof(cfg.bssid), "%02x:%02x:%02x:%02x:%02x:%02x", ap.bssid[0], ap.bssid[1], ap.bssid[2],
+                 ap.bssid[3], ap.bssid[4], ap.bssid[5]);
+        copySsid(cfg.ssid, sizeof(cfg.ssid), ap.ssid);
+    }
+}
+
+void readRegs(cap::RfReg* regs, int& n) {
+    n = 0;
+    const int count = static_cast<int>(sizeof(kSpec) / sizeof(kSpec[0]));
+    for (int i = 0; i < count && n < cap::kRfRegMax; ++i) {
+        cap::RfReg& reg = regs[n];
+        memset(&reg, 0, sizeof(reg));
+        reg.block = kSpec[i].block;
+        reg.host = kSpec[i].host;
+        reg.addr = kSpec[i].addr;
+        reg.documented = kSpec[i].documented;
+        if (kSpec[i].documented) {
+            reg.value = regi2c_ctrl_read_reg(kSpec[i].block, kSpec[i].host, kSpec[i].addr);
+        } else {
+            reg.value = static_cast<uint8_t>(rom_chip_i2c_readReg(kSpec[i].block, kSpec[i].host, kSpec[i].addr));
+        }
+        reg.read = true;
+        ++n;
+    }
+}
+
+uint8_t reread(cap::RfReg* regs, int& n) {
+    cap::RfReg first[cap::kRfRegMax];
+    int firstN = 0;
+    readRegs(first, firstN);
+    vTaskDelay(1);
+    readRegs(regs, n);
+    uint8_t diff = 0;
+    const int both = firstN < n ? firstN : n;
+    for (int i = 0; i < both; ++i) {
+        if (first[i].read && regs[i].read && first[i].value != regs[i].value) {
+            ++diff;
+        }
+    }
+    return diff;
+}
+
+void fillId(cap::RfSample& out) {
+    snprintf(out.engine, sizeof(out.engine), "rf");
+    snprintf(out.api, sizeof(out.api), "esp_wifi_csi");
+    snprintf(out.firmware, sizeof(out.firmware), "%s", FW_VERSION);
+    snprintf(out.git, sizeof(out.git), "%s", FW_GIT);
+    snprintf(out.build_utc, sizeof(out.build_utc), "%s", FW_BUILD_UTC);
+    snprintf(out.idf, sizeof(out.idf), "%s", esp_get_idf_version());
+    snprintf(out.chip, sizeof(out.chip), "ESP32-S3");
+    uint8_t mac[6] = {};
+    if (esp_read_mac(mac, ESP_MAC_WIFI_STA) == ESP_OK) {
+        snprintf(out.mac, sizeof(out.mac), "%02X:%02X:%02X:%02X:%02X:%02X", mac[0], mac[1], mac[2], mac[3], mac[4],
+                 mac[5]);
+    }
+}
+
+bool prepare(cap::RfSample& out) {
+    memset(&out, 0, sizeof(out));
+    fillId(out);
+    if (!ensurePsram(out.api_error, sizeof(out.api_error))) {
+        return false;
+    }
+    out.psram_slots = gPsramCap;
+    if (!arm(out.api_error, sizeof(out.api_error))) {
+        disarm();
+        return false;
+    }
+    out.csi_on = true;
+    return true;
+}
+
+void finishHome(cap::RfSample& out, cap::RfState& state, uint32_t durationMs) {
+    state.timestamp_ms = static_cast<uint32_t>(esp_timer_get_time() / 1000);
+    snprintf(state.kind, sizeof(state.kind), "home");
+    state.change_status = -1;
+    readConfig(state.cfg);
+    state.req_primary = state.cfg.primary;
+    state.req_bw = state.cfg.bw;
+    state.applied = state.cfg.read;
+    runWindow(state.hold, durationMs);
+    state.reg_reread_diff = reread(state.regs, state.reg_n);
+    state.ran = true;
+    out.cfg = state.cfg;
+    out.hold = state.hold;
+    out.reg_n = state.reg_n;
+    out.reg_reread_diff = state.reg_reread_diff;
+    memcpy(out.regs, state.regs, sizeof(state.regs));
+}
+
+void pickAlts(uint8_t home, wifi_second_chan_t second, uint8_t& a, uint8_t& b) {
+    const uint8_t cands[3] = {1, 6, 11};
+    a = 0;
+    b = 0;
+    for (unsigned i = 0; i < 3; ++i) {
+        const uint8_t c = cands[i];
+        if (c == home) {
+            continue;
+        }
+        if (second == WIFI_SECOND_CHAN_ABOVE && c > 9) {
+            continue;
+        }
+        if (second == WIFI_SECOND_CHAN_BELOW && c < 5) {
+            continue;
+        }
+        if (a == 0) {
+            a = c;
+        } else if (b == 0) {
+            b = c;
+        }
+    }
+    if (a == 0) {
+        a = home == 1 ? 6 : 1;
+    }
+    if (b == 0) {
+        b = a == 6 ? 1 : 6;
+        if (b == home) {
+            b = 3;
+        }
+    }
+}
+
+void waitAssoc() {
+    const int64_t t0 = esp_timer_get_time();
+    while (esp_timer_get_time() - t0 < 8000000) {
+        wifi_ap_record_t ap = {};
+        if (esp_wifi_sta_get_ap_info(&ap) == ESP_OK) {
+            return;
+        }
+        esp_task_wdt_reset();
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+}
+
+void oneChannel(cap::RfState& state, uint8_t channel, wifi_second_chan_t second) {
+    state.timestamp_ms = static_cast<uint32_t>(esp_timer_get_time() / 1000);
+    snprintf(state.kind, sizeof(state.kind), "chan");
+    state.req_primary = channel;
+    const esp_err_t err = esp_wifi_set_channel(channel, second);
+    state.change_status = static_cast<int>(err);
+    vTaskDelay(pdMS_TO_TICKS(200));
+    readConfig(state.cfg);
+    state.req_bw = state.cfg.bw;
+    state.applied = err == ESP_OK && state.cfg.primary == channel;
+    runWindow(state.hold, 1500);
+    state.reg_reread_diff = reread(state.regs, state.reg_n);
+    state.ran = true;
+}
+
+}  // namespace
+
+void measureRfCsi(cap::RfSample& out, uint32_t durationMs) {
+    if (!prepare(out)) {
+        cap::writeRfSnapshot(out);
+        return;
+    }
+    out.states = 1;
+    finishHome(out, out.state[0], durationMs);
+    disarm();
+    cap::writeRfSnapshot(out);
+}
+
+void measureRfMatrix(cap::RfSample& out) {
+    if (!prepare(out)) {
+        cap::writeRfSnapshot(out);
+        return;
+    }
+    cap::RfConfig home = {};
+    readConfig(home);
+    uint8_t homePrimary = home.primary;
+    wifi_second_chan_t homeSecond = static_cast<wifi_second_chan_t>(home.second);
+    wifi_bandwidth_t homeBw = WIFI_BW_HT20;
+    esp_wifi_get_bandwidth(WIFI_IF_STA, &homeBw);
+    bool moved = false;
+
+    out.states = 1;
+    finishHome(out, out.state[0], 1500);
+
+    if (out.states < cap::kRfStateMax && home.read && (home.bw == 20 || home.bw == 40)) {
+        cap::RfState& state = out.state[out.states];
+        state.timestamp_ms = static_cast<uint32_t>(esp_timer_get_time() / 1000);
+        snprintf(state.kind, sizeof(state.kind), "bw");
+        const uint8_t want = home.bw == 40 ? 20 : 40;
+        state.req_primary = homePrimary;
+        state.req_bw = want;
+        wifi_bandwidth_t wantBw = want == 40 ? WIFI_BW_HT40 : WIFI_BW_HT20;
+        esp_err_t err = esp_wifi_set_bandwidth(WIFI_IF_STA, wantBw);
+        if (want == 40) {
+            wifi_second_chan_t sec = homePrimary >= 8 ? WIFI_SECOND_CHAN_BELOW : WIFI_SECOND_CHAN_ABOVE;
+            const esp_err_t err2 = esp_wifi_set_channel(homePrimary, sec);
+            if (err != ESP_OK) {
+                err = err2;
+            }
+            moved = true;
+        } else {
+            const esp_err_t err2 = esp_wifi_set_channel(homePrimary, WIFI_SECOND_CHAN_NONE);
+            if (err != ESP_OK) {
+                err = err2;
+            }
+            moved = true;
+        }
+        state.change_status = static_cast<int>(err);
+        vTaskDelay(pdMS_TO_TICKS(200));
+        readConfig(state.cfg);
+        state.applied = state.cfg.primary == homePrimary && state.cfg.bw == want;
+        runWindow(state.hold, 1500);
+        state.reg_reread_diff = reread(state.regs, state.reg_n);
+        state.ran = true;
+        ++out.states;
+        esp_wifi_set_channel(homePrimary, homeSecond);
+        esp_wifi_set_bandwidth(WIFI_IF_STA, homeBw);
+        vTaskDelay(pdMS_TO_TICKS(200));
+    }
+
+    uint8_t altA = 0;
+    uint8_t altB = 0;
+    pickAlts(homePrimary, homeSecond, altA, altB);
+    if (home.read && out.states < cap::kRfStateMax) {
+        oneChannel(out.state[out.states], altA, homeSecond);
+        ++out.states;
+        moved = true;
+    }
+    if (home.read && out.states < cap::kRfStateMax && altB != altA) {
+        oneChannel(out.state[out.states], altB, homeSecond);
+        ++out.states;
+        moved = true;
+    }
+
+    if (moved) {
+        esp_wifi_set_channel(homePrimary, homeSecond);
+        esp_wifi_set_bandwidth(WIFI_IF_STA, homeBw);
+    }
+    disarm();
+    if (moved || home.read) {
+        waitAssoc();
+    }
+    readConfig(out.cfg);
+    int n = 0;
+    readRegs(out.regs, n);
+    out.reg_n = n;
+    uint8_t diff = 0;
+    if (out.states > 0) {
+        const int both = n < out.state[0].reg_n ? n : out.state[0].reg_n;
+        for (int i = 0; i < both; ++i) {
+            if (out.regs[i].read && out.state[0].regs[i].read && out.regs[i].value != out.state[0].regs[i].value) {
+                ++diff;
+            }
+        }
+    }
+    out.reg_reread_diff = diff;
+    cap::writeRfSnapshot(out);
+}
+
+}  // namespace caphw

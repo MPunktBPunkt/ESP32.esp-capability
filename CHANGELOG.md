@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0
+
+Read-only Wi-Fi CSI capture into PSRAM, plus a public-config and register snapshot. No transmit, no scan, and no register write.
+
+- `RF.CSI.5` and `RF.CSI.10` copy CSI callbacks through a small internal ring into PSRAM on the associated AP.
+- `RF.MATRIX` records the home channel, one bandwidth attempt, and two other 2.4 GHz channels, then restores the original channel and bandwidth.
+- Register bytes are raw. A value that follows the channel is a correlation, not a claim about what the register does.
+- Block `0x66` is the digital BBPLL named by the ESP-IDF header. It is not a 2.4 GHz LO measurement.
+- The full snapshot is `GET /api/capability/rf`.
+
 ## 0.8.0
 
 Sustained synthetic int8 IQ stream from internal RAM to PSRAM by AHB-GDMA. Not a CAP16 capture and not an RF result.

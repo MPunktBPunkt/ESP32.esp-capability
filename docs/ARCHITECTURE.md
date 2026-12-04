@@ -40,7 +40,7 @@ ESP32.esp-capability
 
 ## What is still not implemented
 
-RF RX, RF TX, IQ, PLL, BLE, and 802.15.4 are not implemented. There is no IQ measurement primitive and no direct register access. The I2S tests do not stand in for those paths. The MEM commands move a synthetic buffer. They do not stand in for CAP16 either. Those paths stay in ESP32.esp-iq and in technology-audit until a later gate ports a proven sequence behind a hardware adapter.
+`RF.CSI.5` and `RF.CSI.10` copy Wi-Fi CSI into PSRAM. `RF.MATRIX` reads the public Wi-Fi configuration and a fixed list of registers. Those commands do not transmit, do not write a register, and are not CAP16. A measured run is a lab record only after `docs/evidence/` has the JSON. RF TX, PLL writes, BLE, and 802.15.4 are not implemented. The I2S tests do not stand in for those paths. The MEM commands move a synthetic buffer. They do not stand in for CAP16 either.
 
 ## Two runtimes, one engine
 

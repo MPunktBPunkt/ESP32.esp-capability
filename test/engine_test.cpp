@@ -2,6 +2,7 @@
 #include "capability/I2s.h"
 #include "capability/Identity.h"
 #include "capability/Mem.h"
+#include "capability/Rf.h"
 #include "capability/Stream.h"
 #include "capability/Registry.h"
 #include "capability/SystemInfo.h"
@@ -532,6 +533,105 @@ int main() {
     registry.run("SYSTEM.INFO", full, evidence);
     expect(cap::writeEvidenceJson(evidence, full, json, sizeof(json)) > 0, "escaped json");
     expect(strstr(json, "ESP\\\"32") != 0, "quote escaped");
+
+    cap::RfSample rf = {};
+    snprintf(rf.engine, sizeof(rf.engine), "rf");
+    snprintf(rf.api, sizeof(rf.api), "esp_wifi_csi");
+    snprintf(rf.firmware, sizeof(rf.firmware), "0.9.0");
+    snprintf(rf.chip, sizeof(rf.chip), "ESP32-S3");
+    snprintf(rf.mac, sizeof(rf.mac), "68:B6:B3:29:33:9C");
+    rf.csi_on = true;
+    rf.psram_slots = 1024;
+    rf.cfg.read = true;
+    rf.cfg.assoc = true;
+    rf.cfg.primary = 6;
+    rf.cfg.bw = 20;
+    rf.cfg.rssi = -40;
+    rf.hold.ran = true;
+    rf.hold.accepted = true;
+    rf.hold.ask_ms = 5000;
+    rf.hold.duration_us = 5001000;
+    rf.hold.callbacks = 100;
+    rf.hold.stored = 100;
+    rf.hold.bytes = 12800;
+    rf.hold.stored_bytes = 12800;
+    rf.hold.len_max = 128;
+    rf.reg_n = 1;
+    rf.regs[0].block = 0x62;
+    rf.regs[0].host = 1;
+    rf.regs[0].addr = 0;
+    rf.regs[0].value = 0xa8;
+    rf.regs[0].read = true;
+    expect(cap::classifyRfCsi(rf, evidence, "RF.CSI.5") == cap::Result::Pass, "clean csi passes");
+    expect(strcmp(evidence.reason, "csi") == 0, "csi reason");
+    expect(strstr(evidence.measurement_json, "\"drop\":0") != 0, "csi drops recorded");
+    expect(evidence.measurement_json[strlen(evidence.measurement_json) - 1] == '}', "csi json closed");
+
+    rf.hold.drops = 2;
+    rf.hold.stored = 98;
+    expect(cap::classifyRfCsi(rf, evidence, "RF.CSI.5") == cap::Result::Fail, "csi drops fail");
+    expect(strcmp(evidence.reason, "drops") == 0, "csi drop reason");
+    rf.hold.drops = 0;
+    rf.hold.stored = 100;
+    rf.hold.callbacks = 0;
+    rf.hold.stored = 0;
+    rf.hold.bytes = 0;
+    rf.hold.stored_bytes = 0;
+    expect(cap::classifyRfCsi(rf, evidence, "RF.CSI.10") == cap::Result::Fail, "no csi fails");
+    expect(strcmp(evidence.reason, "no_csi") == 0, "no csi reason");
+
+    cap::RfSample matrix = {};
+    snprintf(matrix.engine, sizeof(matrix.engine), "rf");
+    matrix.csi_on = true;
+    matrix.psram_slots = 1024;
+    matrix.states = 3;
+    const uint8_t channels[3] = {6, 6, 1};
+    const uint8_t bws[3] = {20, 40, 20};
+    const uint8_t values[3] = {0x11, 0x11, 0x22};
+    const char* kinds[3] = {"home", "bw", "chan"};
+    for (int i = 0; i < 3; ++i) {
+        cap::RfState& state = matrix.state[i];
+        state.ran = true;
+        state.applied = true;
+        snprintf(state.kind, sizeof(state.kind), "%s", kinds[i]);
+        state.cfg.read = true;
+        state.cfg.assoc = i == 0;
+        state.cfg.primary = channels[i];
+        state.cfg.bw = bws[i];
+        state.cfg.rssi = -40;
+        state.hold.ran = true;
+        state.hold.accepted = true;
+        state.hold.ask_ms = 1500;
+        state.hold.duration_us = 1501000;
+        state.hold.callbacks = 10;
+        state.hold.stored = 10;
+        state.hold.bytes = 1280;
+        state.hold.stored_bytes = 1280;
+        state.reg_n = 1;
+        state.regs[0].block = 0x62;
+        state.regs[0].host = 1;
+        state.regs[0].addr = 7;
+        state.regs[0].value = values[i];
+        state.regs[0].read = true;
+    }
+    expect(cap::regLink(matrix, 0) == cap::RfLink::Channel, "register follows channel");
+    expect(cap::classifyRfMatrix(matrix, evidence) == cap::Result::Pass, "three states pass");
+    expect(strstr(evidence.measurement_json, "\"chcorr\":1") != 0, "channel correlation counted");
+    cap::writeRfSnapshot(matrix);
+    expect(cap::rfSnapshotJson()[0] == '{', "snapshot starts");
+    expect(strstr(cap::rfSnapshotJson(), "\"writes\":\"NOT_EXECUTED\"") != 0, "writes not executed");
+    expect(strstr(cap::rfSnapshotJson(), "\"meaning\":\"UNKNOWN\"") != 0, "meaning unknown");
+    expect(strstr(cap::rfSnapshotJson(), "correlates with channel configuration") != 0, "correlation is labeled");
+    expect(cap::rfSnapshotJson()[strlen(cap::rfSnapshotJson()) - 1] == '}', "snapshot closed");
+
+    matrix.state[1].regs[0].value = 0x33;
+    matrix.state[2].regs[0].value = 0x11;
+    expect(cap::regLink(matrix, 0) == cap::RfLink::Bandwidth, "register follows bandwidth");
+    matrix.state[1].regs[0].value = 0x11;
+    matrix.state[2].regs[0].value = 0x11;
+    expect(cap::regLink(matrix, 0) == cap::RfLink::Same, "unchanged register");
+    matrix.states = 1;
+    expect(cap::regLink(matrix, 0) == cap::RfLink::NotTested, "one state is not a correlation");
 
     if (failures != 0) {
         fprintf(stderr, "%d failure(s)\n", failures);
