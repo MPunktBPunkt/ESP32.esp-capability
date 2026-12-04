@@ -18,6 +18,7 @@ struct StreamStep {
     bool accepted;
     bool rejected;
     bool sustain;
+    bool full_check;
     uint32_t block;
     uint32_t psram_bytes;
     uint32_t copies;

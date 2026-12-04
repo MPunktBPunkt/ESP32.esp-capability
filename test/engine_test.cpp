@@ -470,6 +470,7 @@ int main() {
     stream.steps[0].copies = 10000;
     stream.steps[0].duration_us = 5000000;
     stream.steps[0].last_seq = 10000;
+    stream.steps[0].full_check = true;
     stream.steps[0].late80 = 10000;
     stream.steps[0].late160 = 10000;
     expect(cap::classifyMemStream(stream, evidence) == cap::Result::Pass, "32 MB/s stream passes");

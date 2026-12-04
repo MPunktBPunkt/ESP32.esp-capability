@@ -16,18 +16,18 @@ void copyMeas(Evidence& ev, const char* json) {
     ev.measurement_json[i] = 0;
 }
 
-bool holdClean(const StreamStep& step) {
-    return step.sustain && step.accepted && !step.rejected && step.copies > 0 && step.duration_us >= 4900000 &&
-           step.mismatches == 0 && step.drops == 0 && step.duplicates == 0 && step.overruns == 0 &&
-           step.timeouts == 0 && step.dma_errors == 0;
+bool holdClean(const StreamStep& step, bool full) {
+    return step.sustain && step.full_check == full && step.accepted && !step.rejected && step.copies > 0 &&
+           step.duration_us >= 4900000 && step.mismatches == 0 && step.drops == 0 && step.duplicates == 0 &&
+           step.overruns == 0 && step.timeouts == 0 && step.dma_errors == 0;
 }
 
 uint64_t stepBytes(const StreamStep& step) {
     return static_cast<uint64_t>(step.copies) * step.block;
 }
 
-bool meets(const StreamStep& step, uint32_t mbps) {
-    if (!holdClean(step) || step.duration_us <= 0) {
+bool meets(const StreamStep& step, uint32_t mbps, bool full) {
+    if (!holdClean(step, full) || step.duration_us <= 0) {
         return false;
     }
     if (stepBytes(step) / static_cast<uint64_t>(step.duration_us) < mbps) {
@@ -45,20 +45,20 @@ bool meets(const StreamStep& step, uint32_t mbps) {
     return true;
 }
 
-bool anyMeets(const StreamSample& sample, uint32_t mbps) {
+bool anyMeets(const StreamSample& sample, uint32_t mbps, bool full) {
     for (unsigned i = 0; i < sample.step_count && i < kStreamSteps; ++i) {
-        if (meets(sample.steps[i], mbps)) {
+        if (meets(sample.steps[i], mbps, full)) {
             return true;
         }
     }
     return false;
 }
 
-uint32_t peakCenti(const StreamSample& sample) {
+uint32_t peakCenti(const StreamSample& sample, bool full) {
     uint32_t best = 0;
     for (unsigned i = 0; i < sample.step_count && i < kStreamSteps; ++i) {
         const StreamStep& step = sample.steps[i];
-        if (!holdClean(step)) {
+        if (!holdClean(step, full)) {
             continue;
         }
         const uint64_t centi = stepBytes(step) * 100 / static_cast<uint64_t>(step.duration_us);
@@ -84,13 +84,13 @@ bool anyIntegrityFail(const StreamSample& sample) {
 }
 
 void writeJson(const StreamSample& sample, char* measurement, unsigned cap) {
-    const bool r32 = anyMeets(sample, 32);
-    const bool r80 = anyMeets(sample, 80);
-    const bool r160 = anyMeets(sample, 160);
+    const bool r32 = anyMeets(sample, 32, true);
+    const bool r80 = anyMeets(sample, 80, true);
+    const bool r160 = anyMeets(sample, 160, true);
     uint32_t up = 0;
     uint32_t down = 0;
     for (unsigned i = 0; i < sizeof(kLadder) / sizeof(kLadder[0]); ++i) {
-        if (anyMeets(sample, kLadder[i])) {
+        if (anyMeets(sample, kLadder[i], true)) {
             up = kLadder[i];
         } else if (down == 0) {
             down = kLadder[i];
@@ -101,12 +101,13 @@ void writeJson(const StreamSample& sample, char* measurement, unsigned cap) {
         measurement + n, cap - n,
         "{\"eng\":\"%s\",\"api\":\"%s\",\"path\":\"rp\",\"core\":%d,\"buf\":%d,\"mid\":0,"
         "\"psram\":%u,\"hi\":[%u,%u],\"ps\":[%u,%u],\"r32\":\"%s\",\"r80\":\"%s\",\"r160\":\"%s\","
-        "\"up\":%u,\"dn\":%u,\"peak100\":%u,\"steps\":[",
+        "\"tr32\":\"%s\",\"up\":%u,\"dn\":%u,\"peak100\":%u,\"tpeak100\":%u,\"steps\":[",
         sample.engine, sample.api, sample.core, sample.buffers, static_cast<unsigned>(sample.psram_total),
         static_cast<unsigned>(sample.heap_internal_before), static_cast<unsigned>(sample.heap_internal_after),
         static_cast<unsigned>(sample.psram_before), static_cast<unsigned>(sample.psram_after), r32 ? "p" : "f",
-        r80 ? "p" : "f", r160 ? "p" : "f", static_cast<unsigned>(up), static_cast<unsigned>(down),
-        static_cast<unsigned>(peakCenti(sample))));
+        r80 ? "p" : "f", r160 ? "p" : "f", anyMeets(sample, 32, false) ? "p" : "f", static_cast<unsigned>(up),
+        static_cast<unsigned>(down), static_cast<unsigned>(peakCenti(sample, true)),
+        static_cast<unsigned>(peakCenti(sample, false))));
     if (n >= cap) {
         n = cap - 1;
     }
@@ -121,7 +122,7 @@ void writeJson(const StreamSample& sample, char* measurement, unsigned cap) {
         } else if (step.accepted) {
             mark = "f";
         }
-        char extra[96];
+        char extra[128];
         extra[0] = 0;
         unsigned e = 0;
         if (step.sustain) {
@@ -150,9 +151,15 @@ void writeJson(const StreamSample& sample, char* measurement, unsigned cap) {
             snprintf(extra + e, sizeof(extra) - e, ",\"why\":\"%s\"", step.why);
         }
         char line[220];
+        const char* kind = "1";
+        if (step.sustain && step.full_check) {
+            kind = "h";
+        } else if (step.sustain) {
+            kind = "t";
+        }
         const int len = snprintf(line, sizeof(line),
                                  "%s{\"k\":\"%s\",\"b\":%u,\"ps\":%u,\"c\":%u,\"us\":%lld,\"m\":%u%s,\"z\":\"%s\"}",
-                                 i == 0 ? "" : ",", step.sustain ? "h" : "1", static_cast<unsigned>(step.block),
+                                 i == 0 ? "" : ",", kind, static_cast<unsigned>(step.block),
                                  static_cast<unsigned>(step.psram_bytes), static_cast<unsigned>(step.copies),
                                  static_cast<long long>(step.duration_us), static_cast<unsigned>(step.mismatches),
                                  extra, mark);
@@ -184,9 +191,9 @@ Result classifyMemStream(const StreamSample& sample, Evidence& evidence) {
         result = Result::Fail;
         reason = "integrity";
         note = "A sustained RAM to PSRAM block missed the sequence or the IQ pattern.";
-    } else if (anyMeets(sample, 32)) {
+    } else if (anyMeets(sample, 32, true)) {
         result = Result::Pass;
-        reason = anyMeets(sample, 160) ? "r160" : anyMeets(sample, 80) ? "r80" : "r32";
+        reason = anyMeets(sample, 160, true) ? "r160" : anyMeets(sample, 80, true) ? "r80" : "r32";
     } else {
         bool anyHold = false;
         for (unsigned i = 0; i < sample.step_count && i < kStreamSteps; ++i) {

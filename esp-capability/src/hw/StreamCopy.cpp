@@ -23,7 +23,7 @@ bool streamIsr(async_memcpy_handle_t, async_memcpy_event_t*, void*) {
     return false;
 }
 
-const uint32_t kSizes[] = {4096, 16384, 32768, 65536, 131072};
+const uint32_t kSizes[] = {65536, 32768, 16384, 4096};
 const int64_t kHoldUs = 5000000;
 const int64_t kDmaTimeoutUs = 500000;
 const unsigned kSingles = 8;
@@ -245,8 +245,36 @@ void runSingles(Engine& engine, Pair& pair, uint32_t n, cap::StreamStep& step) {
     step.duration_us = esp_timer_get_time() - t0;
 }
 
-void runHold(Engine& engine, Pair& pair, uint32_t n, cap::StreamStep& step) {
+void checkBlock(uint8_t* dst, uint8_t* src, uint32_t n, uint32_t seq, int fullEvery, cap::StreamStep& step) {
+    const bool full = fullEvery <= 1 || (seq % static_cast<uint32_t>(fullEvery)) == 0;
+    if (full) {
+        verify(dst, src, n, seq, step);
+        return;
+    }
+    const int64_t t0 = esp_timer_get_time();
+    const uint32_t got = get32(dst);
+    bool bad = got != seq;
+    if (bad) {
+        noteSeq(step, got, seq);
+    } else {
+        const uint32_t last = ((n - 8) / 2) - 1;
+        const uint8_t il = static_cast<uint8_t>(last & 0xFF);
+        bad = dst[8] != 0 || dst[9] != 0xFF || dst[n - 2] != il || dst[n - 1] != static_cast<uint8_t>(~il);
+    }
+    if (bad) {
+        step.mismatches++;
+        if (step.why[0] == 0) {
+            setWhy(step, "ends");
+        }
+    } else {
+        step.last_seq = seq;
+    }
+    step.verify_us += esp_timer_get_time() - t0;
+}
+
+void runHold(Engine& engine, Pair& pair, uint32_t n, cap::StreamStep& step, int fullEvery) {
     step.accepted = true;
+    step.full_check = fullEvery <= 1;
     fillIq(pair.src[0], n);
     memcpy(pair.src[1], pair.src[0], n);
 
@@ -259,7 +287,7 @@ void runHold(Engine& engine, Pair& pair, uint32_t n, cap::StreamStep& step) {
         step.duration_us = 0;
         return;
     }
-    verify(pair.dst[0], pair.src[0], n, 1, step);
+    checkBlock(pair.dst[0], pair.src[0], n, 1, fullEvery, step);
 
     uint32_t seq = 2;
     put32(pair.src[0], seq);
@@ -283,12 +311,12 @@ void runHold(Engine& engine, Pair& pair, uint32_t n, cap::StreamStep& step) {
             break;
         }
         if (!submit(engine, pair.dst[nxt], pair.src[nxt], n, step, before)) {
-            verify(pair.dst[inflight], pair.src[inflight], n, seqInflight, step);
+            checkBlock(pair.dst[inflight], pair.src[inflight], n, seqInflight, fullEvery, step);
             step.copies++;
             needDrain = false;
             break;
         }
-        verify(pair.dst[inflight], pair.src[inflight], n, seqInflight, step);
+        checkBlock(pair.dst[inflight], pair.src[inflight], n, seqInflight, fullEvery, step);
         const int64_t now = esp_timer_get_time();
         if (step.copies > 2) {
             noteLate(step, n, static_cast<uint32_t>(now - prev));
@@ -304,7 +332,7 @@ void runHold(Engine& engine, Pair& pair, uint32_t n, cap::StreamStep& step) {
         }
     }
     if (needDrain && waitDma(pair.dst[inflight], n, before, step)) {
-        verify(pair.dst[inflight], pair.src[inflight], n, seqInflight, step);
+        checkBlock(pair.dst[inflight], pair.src[inflight], n, seqInflight, fullEvery, step);
         step.copies++;
     }
     step.duration_us = esp_timer_get_time() - t0;
@@ -353,7 +381,17 @@ void measureMemStream(cap::StreamSample& out) {
         Pair pair = {};
         cap::StreamStep* single = addStep(out, n, false);
         cap::StreamStep* hold = addStep(out, n, true);
+        cap::StreamStep* transport = addStep(out, n, true);
         if (!allocPair(n, pair)) {
+            if (single != nullptr) {
+                setWhy(*single, "no_mem");
+            }
+            if (hold != nullptr) {
+                setWhy(*hold, "no_mem");
+            }
+            if (transport != nullptr) {
+                setWhy(*transport, "no_mem");
+            }
             freePair(pair);
             continue;
         }
@@ -362,7 +400,10 @@ void measureMemStream(cap::StreamSample& out) {
             runSingles(engine, pair, n, *single);
         }
         if (hold != nullptr) {
-            runHold(engine, pair, n, *hold);
+            runHold(engine, pair, n, *hold, 1);
+        }
+        if (transport != nullptr) {
+            runHold(engine, pair, n, *transport, 8);
         }
         freePair(pair);
     }
