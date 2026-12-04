@@ -127,10 +127,21 @@ void writeJson(const StreamSample& sample, char* measurement, unsigned cap) {
         unsigned e = 0;
         if (step.sustain) {
             e += static_cast<unsigned>(snprintf(
-                extra + e, sizeof(extra) - e, ",\"dw\":%lld,\"vw\":%lld,\"seq\":%u,\"u32\":%u,\"u80\":%u,\"u160\":%u",
+                extra + e, sizeof(extra) - e, ",\"dw\":%lld,\"vw\":%lld,\"u32\":%u",
                 static_cast<long long>(step.dma_wait_us), static_cast<long long>(step.verify_us),
-                static_cast<unsigned>(step.last_seq), static_cast<unsigned>(step.late32),
-                static_cast<unsigned>(step.late80), static_cast<unsigned>(step.late160)));
+                static_cast<unsigned>(step.late32)));
+            if (step.late80 != step.late32) {
+                e += static_cast<unsigned>(
+                    snprintf(extra + e, sizeof(extra) - e, ",\"u80\":%u", static_cast<unsigned>(step.late80)));
+            }
+            if (step.late160 != step.late80) {
+                e += static_cast<unsigned>(
+                    snprintf(extra + e, sizeof(extra) - e, ",\"u160\":%u", static_cast<unsigned>(step.late160)));
+            }
+            if (step.last_seq != step.copies) {
+                e += static_cast<unsigned>(
+                    snprintf(extra + e, sizeof(extra) - e, ",\"seq\":%u", static_cast<unsigned>(step.last_seq)));
+            }
         }
         if (step.drops != 0) {
             e += static_cast<unsigned>(snprintf(extra + e, sizeof(extra) - e, ",\"dr\":%u", step.drops));
@@ -158,9 +169,9 @@ void writeJson(const StreamSample& sample, char* measurement, unsigned cap) {
             kind = "t";
         }
         const int len = snprintf(line, sizeof(line),
-                                 "%s{\"k\":\"%s\",\"b\":%u,\"ps\":%u,\"c\":%u,\"us\":%lld,\"m\":%u%s,\"z\":\"%s\"}",
+                                 "%s{\"k\":\"%s\",\"b\":%u,\"c\":%u,\"us\":%lld,\"m\":%u%s,\"z\":\"%s\"}",
                                  i == 0 ? "" : ",", kind, static_cast<unsigned>(step.block),
-                                 static_cast<unsigned>(step.psram_bytes), static_cast<unsigned>(step.copies),
+                                 static_cast<unsigned>(step.copies),
                                  static_cast<long long>(step.duration_us), static_cast<unsigned>(step.mismatches),
                                  extra, mark);
         if (len < 0 || n + static_cast<unsigned>(len) + 2 >= cap) {
