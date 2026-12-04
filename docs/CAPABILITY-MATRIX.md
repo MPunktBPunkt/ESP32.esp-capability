@@ -4,7 +4,7 @@ Traceability only: audit claim → evidence → firmware test → this repositor
 
 This file is not a second knowledge base. Statements live in [technology-audit](https://github.com/MPunktBPunkt/technology-audit). A row here does not promote a claim.
 
-Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. Gate 0 (`0.2.0` / `7e563344876d`), Gate 1 (`0.3.0` / `79a400f053ad`), Gate 2 (`0.4.0` / `2a7addaa3ff2`), and Gate 3 (`0.5.0` / `bbc4849a7233`) each ran on `.88` and the board was restored to ESP32.esp-iq `0.3.4` afterwards. An I2S row is not a CAP16, IQ, or RF row.
+Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. Gate 0 (`0.2.0` / `7e563344876d`), Gate 1 (`0.3.0` / `79a400f053ad`), Gate 2 (`0.4.0` / `2a7addaa3ff2`), Gate 3 (`0.5.0` / `bbc4849a7233`), and Gate 4 (`0.6.0` / `b81156ea1fa8`) each ran on `.88` and the board was restored to ESP32.esp-iq `0.3.4` afterwards. An I2S row is not a CAP16, IQ, or RF row.
 
 | Capability | Audit status | Evidence | Firmware test | Target | This repo |
 |------------|--------------|----------|---------------|--------|-----------|
@@ -49,7 +49,7 @@ Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status
 | I2S RX data integrity | NOT_TESTED | same directory | `PERIPHERAL.I2S.RX` | `.88` | every buffer was zero. No known pattern |
 | External I2S loopback | NOT_TESTED | same directory | `PERIPHERAL.I2S.RX` | — | no wiring, no pin driven |
 | Highest RX rate this ladder ran | MEASURED | same directory | `PERIPHERAL.I2S.RX` | `.88` | 192000 Hz configured. measured 767811 and 767831 B/s |
-| Maximum hardware I2S rate | UNKNOWN | — | — | S3 | Gate 1 stopped at 48 kHz. Gate 2 stopped at 192 kHz. Gate 3 stopped at 48 kHz. None of these is a silicon maximum |
+| Maximum hardware I2S rate | UNKNOWN | — | — | S3 | Gate 4 matched 288 kHz on the pad and the driver rejected 336 kHz. That is the highest tested match, not a silicon maximum |
 | IQ or RF sampling from this RX run | UNKNOWN | — | — | — | does not prove CAP16 or 80 MS/s |
 | I2S0 pad loopback, GPIO4 dout and din | MEASURED | `docs/evidence/2026-12-04-gate3-i2s-loopback-88` | `PERIPHERAL.I2S.LOOPBACK` | `.88` | Philips 16-bit stereo. BCLK and WS not pinned. No external wire. Two runs PASS |
 | Known pattern compared on that pad | MEASURED | same directory | `PERIPHERAL.I2S.LOOPBACK` | `.88` | 1440 sent, 1440 received, 1438 compared, mismatch 0, at 8, 16, and 48 kHz |
@@ -57,3 +57,10 @@ Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status
 | External two-pin I2S wire | NOT_TESTED | same directory | `PERIPHERAL.I2S.LOOPBACK` | — | no jumper was installed |
 | Highest loopback rate this ladder ran | MEASURED | same directory | `PERIPHERAL.I2S.LOOPBACK` | `.88` | 48000 Hz configured. measured 191795 and 191808 B/s. Not a hardware maximum |
 | IQ or RF sampling from this loopback | UNKNOWN | — | — | — | does not prove CAP16 or 80 MS/s |
+| 24-bit stereo pad compare at 48 kHz | MEASURED | `docs/evidence/2026-12-04-gate4-i2s-characterization-88` | `PERIPHERAL.I2S.WIDTH` | `.88` | mismatch 0, both runs. `bclk_hz` 2304000. mclk multiple 384 |
+| 32-bit stereo pad compare at 48 kHz | MEASURED | same directory | `PERIPHERAL.I2S.WIDTH` | `.88` | mismatch 0, both runs. `bclk_hz` 3072000. mclk multiple stayed 256 |
+| 16-bit mono left pad compare at 48 kHz | MEASURED | same directory | `PERIPHERAL.I2S.WIDTH` | `.88` | stored samples matched. `bclk_hz` stayed 1536000. Not a second-slot measurement |
+| 16-bit stereo pad compare at 96, 192, and 288 kHz | MEASURED | same directory | `PERIPHERAL.I2S.RATE` | `.88` | mismatch 0, both runs. 288 kHz is the highest tested match |
+| 336 kHz and 384 kHz on that pad | NOT_SUPPORTED | same directory | `PERIPHERAL.I2S.RATE` | `.88` | `ESP_ERR_INVALID_ARG` before any sample. Not an integrity failure |
+| Rates above 384 kHz and the gap 289–335 kHz | NOT_TESTED | same directory | `PERIPHERAL.I2S.RATE` | — | the ladder stopped after the first rejection |
+| IQ or RF sampling from this characterization | UNKNOWN | — | — | — | does not prove CAP16 or 80 MS/s |

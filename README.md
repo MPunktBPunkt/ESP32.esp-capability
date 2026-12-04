@@ -16,11 +16,11 @@ Technische Source of Truth: [technology-audit](https://github.com/MPunktBPunkt/t
 | Bereich | Status |
 |---------|--------|
 | esp-hub-base **1.12.0** @ `8201975`, Define-Gate | im Scaffold |
-| Capability Engine, unabhängig vom Hub | `SYSTEM.INFO`, `SYSTEM.CLOCK`, `SYSTEM.TIMER`, `PERIPHERAL.I2S`, `PERIPHERAL.I2S.RX`, `PERIPHERAL.I2S.LOOPBACK` |
+| Capability Engine, unabhängig vom Hub | `SYSTEM.INFO`, `SYSTEM.CLOCK`, `SYSTEM.TIMER`, `PERIPHERAL.I2S`, `PERIPHERAL.I2S.RX`, `PERIPHERAL.I2S.LOOPBACK`, `PERIPHERAL.I2S.WIDTH`, `PERIPHERAL.I2S.RATE` |
 | I2S/DMA | Pin-freier TX/RX und ein GPIO4-Pad-Loopback, siehe `docs/I2S-DMA.md`. Kein IQ, kein RF |
 | RF-RX / RF-TX / PLL / BLE / 802.15.4 | nicht implementiert, nicht gemessen |
-| Boot auf `.88` | Gate 0: `docs/evidence/2026-12-04-gate0-88`. Gate 1: `docs/evidence/2026-12-04-gate1-i2s-88`. Gate 2: `docs/evidence/2026-12-04-gate2-i2s-88`. Gate 3: `docs/evidence/2026-12-04-gate3-i2s-loopback-88`. Danach jeweils iq `0.3.4` |
-| Neuer Audit-Eintrag | A-2026-140 aus Gate 3. Keiner aus Gate 0, Gate 1 oder Gate 2 |
+| Boot auf `.88` | Gate 0 bis Gate 4 unter `docs/evidence/`. Danach jeweils iq `0.3.4` |
+| Neuer Audit-Eintrag | A-2026-141 aus Gate 4. A-2026-140 aus Gate 3. Keiner aus Gate 0, Gate 1 oder Gate 2 |
 
 Ein grüner Build zeigt nur, dass der Softwarepfad übersetzt. Er zeigt nicht, dass eine Hardware-Capability funktioniert.
 

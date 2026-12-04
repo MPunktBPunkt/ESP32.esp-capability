@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+Width, slot, and rate characterization of the GPIO4 I2S pad. Not an IQ or RF result.
+
+- `PERIPHERAL.I2S.WIDTH` repeats the 16-bit stereo 48 kHz reference, then 24-bit, 32-bit, and 16-bit mono left, then the reference again. A failed reference stops the command.
+- `PERIPHERAL.I2S.RATE` repeats that reference, then 96 kHz and up. The first rejected or mismatched rate stops the ladder. One probe is placed between the last match and that rate.
+- A driver reject is `z=r`. It is not recorded as a mismatched pattern.
+- Image `b81156ea1fa8` ran both commands twice on `.88`. The board was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate4-i2s-characterization-88`.
+
 ## 0.5.0
 
 I2S pad loopback with a known stereo pattern. Not an IQ or RF result.

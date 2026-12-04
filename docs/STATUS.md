@@ -1,4 +1,4 @@
-# Status — 0.5.0 gate 3
+# Status — 0.6.0 gate 4
 
 Checked 2026-12-04. A compiled binary is a software path. Hardware rows below cite the captured run, not the build.
 
@@ -19,10 +19,11 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | `PERIPHERAL.I2S` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate1-i2s-88`. Pins unused. Integrity and loopback NOT_TESTED |
 | `PERIPHERAL.I2S.RX` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate2-i2s-88`. Pins unused. `on_recv` matched the read. Integrity and loopback NOT_TESTED on that run |
 | `PERIPHERAL.I2S.LOOPBACK` | PASS / MEASURED on `.88`, two runs, evidence `docs/evidence/2026-12-04-gate3-i2s-loopback-88`. GPIO4 dout and din. Pattern matched. Not an external wire |
+| `PERIPHERAL.I2S.WIDTH` / `PERIPHERAL.I2S.RATE` | PASS / MEASURED on `.88`, two runs each, evidence `docs/evidence/2026-12-04-gate4-i2s-characterization-88`. 16/24/32-bit and mono matched at 48 kHz. 16-bit stereo matched through 288 kHz. 336 and 384 kHz were rejected by the driver |
 | RF RX, RF TX, PLL, BLE, Zigbee tests | not implemented |
 | Negative tests | host cases, plus device `NO.SUCH` → UNKNOWN |
-| New audit in technology-audit | A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
-| `.88` after Gate 3 | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, Wi-Fi connected |
+| New audit in technology-audit | A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
+| `.88` after Gate 4 | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, Wi-Fi connected |
 
 ## Gate 0
 
@@ -73,4 +74,18 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | Pattern | slot 0 is a frame counter, slot 1 is `0000/FFFF/AAAA/5555`. Both runs, mismatch 0 |
 | Rates actually run | 8, 16, and 48 kHz. Both runs. Not a hardware maximum |
 | External two-pin wire | NOT_TESTED. No jumper was installed |
+| CAP16, IQ, RF, PLL, BLE, Zigbee | not tested and not claimed from this run |
+
+## Gate 4
+
+| Check | State |
+|-------|--------|
+| Same IDF v5.5.5, no upgrade | same GPIO4 duplex path. No GPTimer, RMT, PCNT, or CAP16 call |
+| Host engine tests | passed, 2026-12-04 (`scripts/test-engine.sh`) |
+| `arduino-cli` esp32s3 build | passed. Binary not committed. SHA-256 `104a63596ee74ae74e3f9dd1b62aa2b58dbd3bff32aadb420012f6ab7f607087` |
+| HTTP width and rate on `.88` | two runs each, image `b81156ea1fa8`, same boot, then iq `0.3.4` restored |
+| Reference 16-bit stereo 48 kHz | matched at the start of each command and again after the width variants |
+| Widths | 24-bit and 32-bit stereo matched. Mono left matched. `bclk_hz` for mono stayed 1536000 |
+| Rate ladder | 96, 192, and 288 kHz matched. 336 and 384 kHz returned `ESP_ERR_INVALID_ARG` before any sample |
+| Highest tested match | 288 kHz. Not a hardware maximum. 289–335 kHz and everything above 384 kHz were not run |
 | CAP16, IQ, RF, PLL, BLE, Zigbee | not tested and not claimed from this run |
