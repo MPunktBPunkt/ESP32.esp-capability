@@ -1,0 +1,45 @@
+{
+  "decision": "FALL_B",
+  "image": {
+    "version": "0.14.0",
+    "git": "b67f93c20cf3",
+    "build_utc": "2026-12-04T21:01:52Z",
+    "size": 1344080,
+    "sha256": "717eaed0a5601047f5ae38097eaa981c1cb4a29e8142922b99d8757917b1efa2",
+    "idf": "v5.5.5"
+  },
+  "FACT": [
+    {"id": "product-sequence", "text": "esp-iq dump_once and prepare_rx name the three addresses, the ROM PBUS and RX-clock calls, and the CAP16 shifts by 2 and 12.", "source": "EspSdrCaptureAdapter.cpp"},
+    {"id": "prior-rates", "text": "Nominal 80/40/16 MS/s selectors are already C-RX-001.", "source": "A-2026-127"},
+    {"id": "dram-bound", "text": "dram0 ends at 0x3FCDB700. 0x3fcd0000 is inside it. A 64 KiB span ends 0x4900 bytes past it.", "source": "memory.ld"}
+  ],
+  "MEASURED": [
+    {"id": "idle-controls", "text": "While associated on channel 11, 0x60033d5c, 0x60033d90, and 0x600c101c read 0 on two peeks.", "source": "serial PEEK"},
+    {"id": "sram-words", "text": "Four words at 0x3fcd0000 were readable, were not 0xa5a0055a, and matched across the two associated peeks.", "source": "serial PEEK"},
+    {"id": "channel-11-word", "text": "The second associated radio read was be,be,32,11,11. The read before it was five zeros.", "source": "serial PEEK"}
+  ],
+  "INFERENCE": [
+    {"id": "ten-bit", "text": "Discarding bits 1:0 and 11:10 is what a 10-bit field would look like. The packer does not state the ADC width."},
+    {"id": "owner-4", "text": "Writing nibble 4 is the product's way of handing the bank to the dump. The name 'capture engine owns SRAM' is that reading of the write."},
+    {"id": "frequency-word", "text": "0x321111 remains the A-2026-149 channel-11 match. Not a new specification."}
+  ],
+  "UNKNOWN": [
+    {"id": "bits-above-19", "text": "Bits 31:20 of a dump word are not named by pack_iq8."},
+    {"id": "tail", "text": "CPU visibility of 0x3FCDB700..0x3fce0000."}
+  ],
+  "NOT_PROVEN": [
+    {"id": "engine-ran", "text": "No dump was armed, so the four words are not shown to be ADC samples."},
+    {"id": "same-path-as-csi", "text": "CSI and the dump engine were not shown to be one path."},
+    {"id": "normal-wifi-capture", "text": "A capture without prepare_rx was not shown, and was not claimed by the product."}
+  ],
+  "NOT_TESTED": [
+    {"id": "board-89", "text": ".89 was not opened."},
+    {"id": "rates", "text": "No dump was timed."},
+    {"id": "play", "text": "0x60033d64 was not read."},
+    {"id": "level", "text": "No RF on/off or level sweep."}
+  ],
+  "NOT_EXECUTED": [
+    {"id": "dump-once", "text": "Writes to 0x60033d5c, 0x60033d90, and 0x600c101c were not performed."},
+    {"id": "prepare-rx", "text": "set_chanfreq, rom_pbus_xpd_rx_on, and rom_set_rxclk_en were not called."}
+  ]
+}

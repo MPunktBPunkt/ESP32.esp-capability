@@ -4,6 +4,8 @@
 
 Serial `PEEK` reads `0x60033d5c`, `0x60033d90`, `0x600c101c`, four words at `0x3fcd0000`, and the five known channel bytes. It does not write those addresses.
 
+- Image `b67f93c20cf3` read those addresses on `.88` while associated on channel 11. The three control words were 0. The four SRAM words were not a dump marker. The capture sequence was not run. `.89` was not opened. `.88` was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate-rf-adc-capture-88`.
+
 ## 0.13.0
 
 Serial `CSIH` prints one summary of a CSI window: callback counts, payload length, RSSI, signed-byte totals, and the nine known register bytes. It does not write a register and it does not transmit. Serial `BCAST` on the SoftAP sends ordinary UDP datagrams to the associated station so the station can compare idle and data reception.
