@@ -2,7 +2,9 @@
 
 ## 0.13.0
 
-Serial `CSIH` prints one summary of a CSI window: callback counts, payload length, RSSI, signed-byte totals, and the nine known register bytes. It does not write a register and it does not transmit. Serial `BCAST` on the SoftAP sends ordinary UDP datagrams so the station can compare idle and data reception.
+Serial `CSIH` prints one summary of a CSI window: callback counts, payload length, RSSI, signed-byte totals, and the nine known register bytes. It does not write a register and it does not transmit. Serial `BCAST` on the SoftAP sends ordinary UDP datagrams to the associated station so the station can compare idle and data reception.
+
+- Image `fbb3afaddb96` ran that comparison. Beacon-only windows produced no CSI callbacks. Forty unicast datagrams produced the callbacks. The signed CSI sums were not repeatable. No public RX ADC buffer was found. Both boards were restored, `.88` to ESP32.esp-iq `0.3.4` and `.89` to `0.3.8`. See `docs/evidence/2026-12-04-gate-rf-adc-phy-path-88`.
 
 ## 0.12.0
 

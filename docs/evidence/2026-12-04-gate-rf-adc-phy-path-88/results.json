@@ -1,0 +1,47 @@
+{
+  "image": {
+    "version": "0.13.0",
+    "git": "fbb3afaddb96",
+    "build_utc": "2026-12-04T20:49:07Z",
+    "size": 1343648,
+    "sha256": "faff7847eb5ec7012d95727bf12c2510a20c4a13106f66868c7653f76c74c958",
+    "idf": "v5.5.5"
+  },
+  "fact": [
+    {"id": "datasheet-receiver", "text": "The ESP32-S3 datasheet receiver demodulates 2.4 GHz to quadrature baseband and digitizes it, with RF filters, AGC, DC-offset cancellation, and baseband filters.", "source": "A-2026-136, datasheet v2.2 sections 4.3.1.1-4.3.1.3"},
+    {"id": "csi-api", "text": "ESP-IDF 5.5.5 exposes CSI through esp_wifi_set_csi, esp_wifi_set_csi_config, esp_wifi_set_csi_rx_cb, and wifi_csi_info_t.", "source": "esp_wifi.h, esp_wifi_types_native.h"},
+    {"id": "csi-not-adc-doc", "text": "The CSI config selects LTF fields. buf is documented as CSI data. first_word_invalid documents a four-byte hardware caveat.", "source": "esp_wifi_types_native.h"},
+    {"id": "cert-rx-counters", "text": "esp_phy_get_rx_result returns packet counts and an average RSSI.", "source": "esp_phy_cert_test.h"},
+    {"id": "get-iq-two-bytes", "text": "get_iq_value is 0x45 bytes and stores two signed bytes.", "source": "libphy.a phy_debug.o"},
+    {"id": "bbpll-constant", "text": "0x66:02/03/04/08 stayed 50 08 6b c3 on every hold.", "source": "raw/unicast-holds.json"}
+  ],
+  "measured": [
+    {"id": "beacon-zero", "text": "Twelve associated 2-second beacon-only windows on channels 1, 6, and 11 produced 0 CSI callbacks.", "source": "raw/unicast-holds.json"},
+    {"id": "broadcast-zero", "text": "Six windows overlapping 40 subnet-broadcast UDP datagrams also produced 0 CSI callbacks.", "source": "raw/broadcast-holds.json"},
+    {"id": "unicast-counts", "text": "Forty unicast UDP datagrams to 192.168.4.2 produced callback counts 42, 40, 40, 40, 40, 40. Drops, truncation, and first_word_invalid were 0. Five windows were 40 HT frames of 256 bytes.", "source": "raw/unicast-holds.json"},
+    {"id": "payload-not-fixed", "text": "Signed payload sums on the six unicast windows were 5058, -17680, 880, -12599, -12117, 2783. Repeated channels did not repeat the sum.", "source": "raw/unicast-holds.json"},
+    {"id": "registers-repeated", "text": "0x62:01/05 and 0x63:03/04/05 matched the known channel-1, channel-6, and channel-11 images. Reread difference was 0.", "source": "raw/unicast-holds.json"}
+  ],
+  "inference": [
+    {"id": "frequency-word", "text": "0x63:03/04/05 remain the 24-bit candidate from A-2026-149. This run did not add a specification.", "source": "A-2026-149"},
+    {"id": "get-iq-role", "text": "The two bytes from get_iq_value sit next to get_dc_value and the RXIQ strings. That points at a calibration unpack, not a receive stream.", "source": "libphy.a phy_debug.o"},
+    {"id": "one-callback-per-datagram", "text": "Five windows matched 40 datagrams with 40 HT callbacks. The first window had two extra non-HT frames. A strict one-to-one map was not proven from sequence numbers.", "source": "raw/unicast-holds.json"}
+  ],
+  "unknown": [
+    {"id": "adc-parameters", "text": "ADC resolution, sample rate, bandwidth, clock, simultaneous sampling, full scale, format, internal width, and ADC-to-PHY rate."},
+    {"id": "mixer-registers", "text": "Mixer control registers and any internal I/Q scale."},
+    {"id": "agc-registers", "text": "AGC, RF-filter, and DC-cancellation register addresses."},
+    {"id": "0x62-function", "text": "Function of 0x62:01 and 0x62:05. The ramp is measured. The name is not."},
+    {"id": "csi-byte-layout", "text": "Which CSI byte is I, Q, or a subcarrier. The header does not say, and this gate did not assign one."}
+  ],
+  "not_available": [
+    {"id": "raw-phy-adc", "text": "No public or inspected named function returns Wi-Fi RX ADC samples."},
+    {"id": "raw-iq", "text": "No public or inspected named function returns a raw I/Q sample buffer."},
+    {"id": "phy-dma-app", "text": "No application DMA of the receiver ADC is declared. hal_mac_is_dma_enable is a MAC helper name only."}
+  ],
+  "not_tested": [
+    {"id": "rssi-sweep", "text": "No controlled attenuator and no gain write. Channel-to-channel RSSI differences are not a level sweep."},
+    {"id": "phy-test-rx", "text": "esp_phy_wifi_rx and esp_phy_rftest_config were not called."},
+    {"id": "named-symbols", "text": "get_iq_value, phy_get_adc_rand, and the calibration entry points were not called."}
+  ]
+}

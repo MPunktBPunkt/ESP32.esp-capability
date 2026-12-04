@@ -1,4 +1,4 @@
-# Status — 0.12.0 RF channel-sweep gate
+# Status — 0.13.0 RF path gate
 
 Checked 2026-12-04. A compiled binary is a software path. Hardware rows below cite the captured run, not the build.
 
@@ -27,9 +27,10 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | `RF.ROUTE` | PASS / MEASURED on `.88`, two windows, evidence `docs/evidence/2026-12-04-gate-rf-observability-88`. GPIO4 read a driven low and a driven high. Six matrix indices were sampled and the pin was released. A pad level is not a PHY sample |
 | `RF.SNAP` | PASS / MEASURED on `.88`, evidence `docs/evidence/2026-12-04-gate-rf-channel-sweep-88`. Image `0.11.0` read channel 11 twice. Image `0.12.0` then swept channels 1–11 while associated to a SoftAP on `.89`, HT20, with traffic. Five of 28 register bytes followed the channel. The digital BBPLL bytes stayed put. Channel 12 was rejected |
 | RF register decode | PARTIAL. Evidence `docs/evidence/2026-12-04-gate-rf-register-decode-88`. The 24-bit packing of `0x63:03/04/05` matches the truncating expression 11/11. That role is INFERENCE. `0x62:01` and `0x62:05` are a monotonic ramp and are not that word. At nominal 2412 MHz `.88` read 227 and the A-2026-139 `.89` snapshot read 220. No register write. `.89` not opened for this decode |
+| `CSIH` / path | MEASURED on `.88`, evidence `docs/evidence/2026-12-04-gate-rf-adc-phy-path-88`. Image `0.13.0` / `fbb3afaddb96`. Beacon-only CSI callbacks were 0. Unicast UDP from `.89` produced the callbacks. Signed CSI sums were not repeatable. Raw PHY ADC and raw I/Q are NOT_AVAILABLE. ADC parameters UNKNOWN. No register write |
 | RF TX, PLL writes, BLE on-air, Zigbee tests | not implemented |
 | Negative tests | host cases, plus device `NO.SUCH` → UNKNOWN |
-| New audit in technology-audit | A-2026-149 from the 11/11 word check and the cap comparison. A-2026-148 from the register decode. A-2026-147 from the SoftAP channel sweep. A-2026-146 from the channel-11 hold. A-2026-145 from the RF observability gate. A-2026-144 from the RF CSI gate. A-2026-143 from Gate 6. A-2026-142 from Gate 5. A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
+| New audit in technology-audit | A-2026-150 from the CSI-versus-ADC path. A-2026-149 from the 11/11 word check and the cap comparison. A-2026-148 from the register decode. A-2026-147 from the SoftAP channel sweep. A-2026-146 from the channel-11 hold. A-2026-145 from the RF observability gate. A-2026-144 from the RF CSI gate. A-2026-143 from Gate 6. A-2026-142 from Gate 5. A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
 | `.88` after the channel sweep | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, `sysState` ready, iq phase `5-remote-iqtx`, Wi-Fi connected |
 | `.89` after the channel sweep | iq `0.3.8`, `sketchUsed` 1294304, name `HuProbe`, `iqEnabled` true, `sysState` ready, iq phase `5-remote-iqtx`, Wi-Fi connected |
 
