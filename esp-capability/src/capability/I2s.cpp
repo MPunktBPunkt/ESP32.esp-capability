@@ -247,4 +247,113 @@ Result classifyI2sRx(const I2sRxSample& sample, Evidence& evidence) {
     return result;
 }
 
+bool i2sLoopStepOk(const I2sLoopStep& step) {
+    return step.ran && step.marker_found && !step.slot_swapped && step.error_count == 0 &&
+           step.dma_ovf == 0 && step.dma_events > 0 && step.mismatch_count == 0 &&
+           step.compared_samples >= 64;
+}
+
+Result classifyI2sLoop(const I2sLoopSample& sample, Evidence& evidence) {
+    evidenceClear(evidence);
+    static char measurement[1270];
+    unsigned n = 0;
+    n += static_cast<unsigned>(snprintf(
+        measurement + n, sizeof(measurement) - n,
+        "{\"api\":\"i2s_channel\",\"port\":0,\"dir\":\"duplex\",\"mode\":\"std_philips\","
+        "\"bits\":16,\"slots\":2,\"pin_tx\":%u,\"pin_rx\":%u,\"wire\":\"pad\","
+        "\"pattern\":\"slot0_count,slot1_0000_FFFF_AAAA_5555\","
+        "\"dma_desc\":%u,\"dma_frame\":%u,\"dma_isr\":\"%s\","
+        "\"heap_before\":%u,\"heap_after\":%u,\"steps\":[",
+        static_cast<unsigned>(sample.pin_tx), static_cast<unsigned>(sample.pin_rx),
+        static_cast<unsigned>(sample.dma_desc_num), static_cast<unsigned>(sample.dma_frame_num),
+        sample.callback_used ? "hooked" : "not_hooked", static_cast<unsigned>(sample.heap_before),
+        static_cast<unsigned>(sample.heap_after)));
+
+    unsigned ok = 0;
+    for (unsigned i = 0; i < sample.step_count && i < 3; ++i) {
+        const I2sLoopStep& step = sample.steps[i];
+        if (i2sLoopStepOk(step)) {
+            ++ok;
+        }
+        if (n + 220 >= sizeof(measurement)) {
+            break;
+        }
+        const int64_t meas = step.duration_us > 0
+                                 ? static_cast<int64_t>(step.recv_samples) * 2 * 1000000 / step.duration_us
+                                 : 0;
+        n += static_cast<unsigned>(snprintf(
+            measurement + n, sizeof(measurement) - n,
+            "%s{\"hz\":%u,\"sent\":%u,\"recv\":%u,\"cmp\":%u,\"mis\":%u,\"at\":%d,"
+            "\"exp\":%u,\"got\":%u,\"align\":%u,\"ev\":%u,\"ovf\":%u,\"us\":%lld,"
+            "\"meas_Bps\":%lld,\"swap\":%u,\"err\":%u}",
+            i == 0 ? "" : ",", static_cast<unsigned>(step.configured_hz),
+            static_cast<unsigned>(step.sent_samples), static_cast<unsigned>(step.recv_samples),
+            static_cast<unsigned>(step.compared_samples), static_cast<unsigned>(step.mismatch_count),
+            step.mismatch_count == 0 ? -1 : static_cast<int>(step.first_sample),
+            static_cast<unsigned>(step.expected), static_cast<unsigned>(step.actual),
+            static_cast<unsigned>(step.align_bytes), static_cast<unsigned>(step.dma_events),
+            static_cast<unsigned>(step.dma_ovf), static_cast<long long>(step.duration_us),
+            static_cast<long long>(meas), step.slot_swapped ? 1u : 0u,
+            static_cast<unsigned>(step.error_count)));
+    }
+    if (n < sizeof(measurement)) {
+        snprintf(measurement + n, sizeof(measurement) - n, "]}");
+    }
+
+    const char* note =
+        "I2S0 dout and din are both GPIO4. No external wire. "
+        "Slot0 is a counter, slot1 is 0000/FFFF/AAAA/5555. Not IQ or RF.";
+
+    Result result = Result::Unknown;
+    const char* classification = "UNKNOWN";
+    const char* reason = sample.api_error[0] ? sample.api_error : "loop_not_run";
+
+    if (!sample.init_ok) {
+        reason = sample.api_error[0] ? sample.api_error : "loop_init_failed";
+        note = "Loopback init failed. No pad was claimed. Not a silicon limit.";
+    } else if (sample.step_count == 0) {
+        reason = sample.api_error[0] ? sample.api_error : "loop_not_run";
+    } else if (sample.steps[0].dma_events == 0 && sample.steps[0].error_count == 0) {
+        reason = sample.callback_used ? "dma_callback_silent" : "dma_not_hooked";
+        note = "on_recv counted no bytes. The pad compare was not run.";
+    } else if (sample.steps[0].slot_swapped) {
+        result = Result::Fail;
+        classification = "MEASURED";
+        reason = "slot_swapped";
+        note = "The pad returned the two slots swapped. Direct compare did not pass.";
+    } else if (!sample.steps[0].marker_found && sample.steps[0].error_count == 0) {
+        result = Result::Fail;
+        classification = "MEASURED";
+        reason = "pattern_not_found";
+        note = "RX bytes did not contain the known frame. Not an internal-loopback claim.";
+    } else if (ok == 0) {
+        result = Result::Fail;
+        classification = "MEASURED";
+        if (sample.steps[0].error_count != 0) {
+            reason = "i2s_loop_error";
+        } else if (sample.steps[0].dma_events == 0) {
+            reason = "dma_callback_silent";
+            result = Result::Unknown;
+            classification = "UNKNOWN";
+        } else {
+            reason = "mismatch";
+        }
+        note = "Known pattern did not match on GPIO4. Not a hardware maximum.";
+    } else if (ok < sample.step_count || !sample.stop_ok) {
+        result = Result::Partial;
+        classification = "PARTIAL";
+        reason = sample.stop_ok ? "later_rate_mismatch" : "stop_failed";
+        note = "A lower rate matched. The failure is not a hardware maximum.";
+    } else {
+        result = Result::Pass;
+        classification = "MEASURED";
+        reason = "";
+    }
+
+    fillEvidence(evidence, "PERIPHERAL.I2S.LOOPBACK", "I2S", result, classification,
+                 result == Result::Pass ? "MEDIUM" : "LOW", reason, "", note);
+    copyMeas(evidence, measurement);
+    return result;
+}
+
 }  // namespace cap

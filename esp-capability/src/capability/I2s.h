@@ -90,4 +90,48 @@ bool i2sRxStepStable(const I2sRxStep& step);
 
 Result classifyI2sRx(const I2sRxSample& sample, Evidence& evidence);
 
+/**
+ * One pad loopback. Slot 0 is a frame counter. Slot 1 is 0000/FFFF/AAAA/5555.
+ * mismatch_count is the direct compare. A swapped slot order is not a pass.
+ */
+struct I2sLoopStep {
+    bool ran;
+    bool marker_found;
+    bool slot_swapped;
+    uint32_t configured_hz;
+    uint32_t pin_tx;
+    uint32_t pin_rx;
+    uint32_t sent_samples;
+    uint32_t recv_samples;
+    uint32_t compared_samples;
+    uint32_t mismatch_count;
+    uint32_t first_sample;
+    uint32_t expected;
+    uint32_t actual;
+    uint32_t align_bytes;
+    uint32_t dma_events;
+    uint32_t dma_ovf;
+    int64_t duration_us;
+    uint32_t error_count;
+};
+
+struct I2sLoopSample {
+    bool init_ok;
+    bool stop_ok;
+    bool callback_used;
+    uint32_t pin_tx;
+    uint32_t pin_rx;
+    uint32_t dma_desc_num;
+    uint32_t dma_frame_num;
+    uint32_t heap_before;
+    uint32_t heap_after;
+    char api_error[48];
+    I2sLoopStep steps[3];
+    unsigned step_count;
+};
+
+bool i2sLoopStepOk(const I2sLoopStep& step);
+
+Result classifyI2sLoop(const I2sLoopSample& sample, Evidence& evidence);
+
 }  // namespace cap

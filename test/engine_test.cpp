@@ -241,6 +241,50 @@ int main() {
     expect(strstr(evidence.measurement_json, "\"slots\":1") != 0, "mono step is in the measurement");
     expect(evidence.measurement_json[strlen(evidence.measurement_json) - 1] == '}', "rx measurement closed");
 
+    cap::I2sLoopSample loop = {};
+    snprintf(loop.api_error, sizeof(loop.api_error), "ESP_ERR_INVALID_ARG");
+    expect(cap::classifyI2sLoop(loop, evidence) == cap::Result::Unknown, "loop init failure is unknown");
+    expect(strcmp(evidence.test_id, "PERIPHERAL.I2S.LOOPBACK") == 0, "loop test id");
+
+    loop = {};
+    loop.init_ok = true;
+    loop.stop_ok = true;
+    loop.callback_used = true;
+    loop.pin_tx = 4;
+    loop.pin_rx = 4;
+    loop.step_count = 1;
+    loop.steps[0].ran = true;
+    loop.steps[0].marker_found = true;
+    loop.steps[0].configured_hz = 8000;
+    loop.steps[0].sent_samples = 1440;
+    loop.steps[0].recv_samples = 1440;
+    loop.steps[0].compared_samples = 1400;
+    loop.steps[0].dma_events = 3;
+    expect(cap::i2sLoopStepOk(loop.steps[0]), "clean pad compare is ok");
+    expect(cap::classifyI2sLoop(loop, evidence) == cap::Result::Pass, "loopback compare passes");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "loopback pass is measured");
+    expect(strstr(evidence.measurement_json, "\"mis\":0") != 0, "loopback mismatch is zero");
+    expect(strstr(evidence.measurement_json, "\"pin_tx\":4") != 0, "loopback pin recorded");
+
+    loop.steps[0].mismatch_count = 2;
+    loop.steps[0].first_sample = 9;
+    loop.steps[0].expected = 0x000A;
+    loop.steps[0].actual = 0x0000;
+    expect(cap::classifyI2sLoop(loop, evidence) == cap::Result::Fail, "mismatch fails");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "mismatch was measured");
+    expect(strcmp(evidence.reason, "mismatch") == 0, "mismatch reason");
+
+    loop.steps[0].mismatch_count = 0;
+    loop.steps[0].marker_found = false;
+    expect(cap::classifyI2sLoop(loop, evidence) == cap::Result::Fail, "missing pattern fails");
+    expect(strcmp(evidence.reason, "pattern_not_found") == 0, "missing pattern reason");
+
+    loop.steps[0].marker_found = true;
+    loop.steps[0].slot_swapped = true;
+    loop.steps[0].mismatch_count = 4;
+    expect(cap::classifyI2sLoop(loop, evidence) == cap::Result::Fail, "swapped slots fail");
+    expect(strcmp(evidence.reason, "slot_swapped") == 0, "swapped slot reason");
+
     cap::TimerSample timerNone = {};
     expect(cap::classifyTimer(timerNone, evidence) == cap::Result::Unknown, "timer not run");
     expect(strcmp(evidence.classification, "UNKNOWN") == 0, "timer absence is unknown");

@@ -19,4 +19,11 @@ void measureI2sDma(cap::I2sSample& out);
  */
 void measureI2sRx(cap::I2sRxSample& out);
 
+/**
+ * I2S0 full duplex, Philips 16-bit stereo.
+ * dout and din are both GPIO4. BCLK and WS stay off the header.
+ * Rates are 8 kHz, then 16 kHz, then 48 kHz. Stops when a compare fails.
+ */
+void measureI2sLoop(cap::I2sLoopSample& out);
+
 }  // namespace caphw

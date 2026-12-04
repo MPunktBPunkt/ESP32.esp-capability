@@ -132,15 +132,28 @@ public:
     }
 };
 
+class DeviceI2sLoopTest : public cap::Test {
+public:
+    const char* id() const override { return "PERIPHERAL.I2S.LOOPBACK"; }
+    const char* capability() const override { return "I2S"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        cap::I2sLoopSample sample;
+        caphw::measureI2sLoop(sample);
+        return cap::classifyI2sLoop(sample, evidence);
+    }
+};
+
 DeviceClockTest gDeviceClock;
 DeviceTimerTest gDeviceTimer;
 DeviceI2sTest gDeviceI2s;
 DeviceI2sRxTest gDeviceI2sRx;
+DeviceI2sLoopTest gDeviceI2sLoop;
 
 cap::Test* deviceClock() { return &gDeviceClock; }
 cap::Test* deviceTimer() { return &gDeviceTimer; }
 cap::Test* deviceI2s() { return &gDeviceI2s; }
 cap::Test* deviceI2sRx() { return &gDeviceI2sRx; }
+cap::Test* deviceI2sLoop() { return &gDeviceI2sLoop; }
 
 }  // namespace
 
@@ -158,6 +171,7 @@ static const char PANEL_HTML[] PROGMEM =
     "<button type=\"button\" class=\"btn row\" id=\"cap-timer\">RUN SYSTEM.TIMER</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-i2s\">RUN PERIPHERAL.I2S</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-i2s-rx\">RUN PERIPHERAL.I2S.RX</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-i2s-loop\">RUN PERIPHERAL.I2S.LOOPBACK</button>"
     "</div>"
     "<pre id=\"cap-out\" class=\"msg\"></pre></div>";
 
@@ -185,6 +199,7 @@ static const char PANEL_JS[] PROGMEM =
     "bind('cap-timer','SYSTEM.TIMER');"
     "bind('cap-i2s','PERIPHERAL.I2S');"
     "bind('cap-i2s-rx','PERIPHERAL.I2S.RX');"
+    "bind('cap-i2s-loop','PERIPHERAL.I2S.LOOPBACK');"
     "})();";
 
 CapabilityModule::CapabilityModule() {
@@ -193,6 +208,7 @@ CapabilityModule::CapabilityModule() {
     registry_.add(deviceTimer());
     registry_.add(deviceI2s());
     registry_.add(deviceI2sRx());
+    registry_.add(deviceI2sLoop());
 }
 
 void CapabilityModule::begin() {
@@ -203,6 +219,7 @@ void CapabilityModule::begin() {
     Serial.println("[CAP] RUN SYSTEM.TIMER");
     Serial.println("[CAP] RUN PERIPHERAL.I2S");
     Serial.println("[CAP] RUN PERIPHERAL.I2S.RX");
+    Serial.println("[CAP] RUN PERIPHERAL.I2S.LOOPBACK");
 }
 
 void CapabilityModule::fillIdentity(cap::Identity& identity) const {
