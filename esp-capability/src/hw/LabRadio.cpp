@@ -14,6 +14,8 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 
+extern "C" unsigned rom_chip_i2c_readReg(unsigned block, unsigned host, unsigned reg);
+
 namespace caphw {
 namespace {
 
@@ -168,7 +170,6 @@ void labBurst(int count) {
 }
 
 void labPeek() {
-    extern unsigned rom_chip_i2c_readReg(unsigned block, unsigned host, unsigned reg);
     const uint32_t dump = *reinterpret_cast<volatile uint32_t*>(0x60033d5cu);
     const uint32_t lane = *reinterpret_cast<volatile uint32_t*>(0x60033d90u);
     const uint32_t owner = *reinterpret_cast<volatile uint32_t*>(0x600c101cu);
