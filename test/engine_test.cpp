@@ -3,6 +3,7 @@
 #include "capability/Identity.h"
 #include "capability/Mem.h"
 #include "capability/Rf.h"
+#include "capability/Route.h"
 #include "capability/Stream.h"
 #include "capability/Registry.h"
 #include "capability/SystemInfo.h"
@@ -632,6 +633,27 @@ int main() {
     expect(cap::regLink(matrix, 0) == cap::RfLink::Same, "unchanged register");
     matrix.states = 1;
     expect(cap::regLink(matrix, 0) == cap::RfLink::NotTested, "one state is not a correlation");
+
+    cap::RouteSample route = {};
+    route.pin = 4;
+    route.released = true;
+    route.count = 2;
+    snprintf(route.probes[0].name, sizeof(route.probes[0].name), "low");
+    route.probes[0].ran = true;
+    route.probes[0].samples = 10000;
+    route.probes[0].high = 0;
+    route.probes[0].duration_us = 200000;
+    snprintf(route.probes[1].name, sizeof(route.probes[1].name), "high");
+    route.probes[1].ran = true;
+    route.probes[1].samples = 10000;
+    route.probes[1].high = 10000;
+    route.probes[1].duration_us = 200000;
+    expect(cap::classifyRoute(route, evidence) == cap::Result::Pass, "gpio high and low pass");
+    expect(strstr(evidence.measurement_json, "\"rel\":1") != 0, "pin released");
+    route.probes[0].high = 9000;
+    expect(cap::classifyRoute(route, evidence) == cap::Result::Fail, "stuck low fails");
+    route.count = 0;
+    expect(cap::classifyRoute(route, evidence) == cap::Result::NotTested, "route not run");
 
     if (failures != 0) {
         fprintf(stderr, "%d failure(s)\n", failures);

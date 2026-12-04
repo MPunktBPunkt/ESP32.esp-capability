@@ -6,6 +6,7 @@
 #include "../hw/MemCopy.h"
 #include "../hw/OnChip.h"
 #include "../hw/RfCsi.h"
+#include "../hw/RoutePin.h"
 #include "../hw/StreamCopy.h"
 
 #include <WiFi.h>
@@ -172,6 +173,7 @@ public:
 cap::MemSample gMemSample;
 cap::StreamSample gStreamSample;
 cap::RfSample gRfSample;
+cap::RouteSample gRouteSample;
 
 class DeviceMemBurstTest : public cap::Test {
 public:
@@ -233,6 +235,16 @@ public:
     }
 };
 
+class DeviceRfRouteTest : public cap::Test {
+public:
+    const char* id() const override { return "RF.ROUTE"; }
+    const char* capability() const override { return "RF"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        caphw::measureRoute(gRouteSample);
+        return cap::classifyRoute(gRouteSample, evidence);
+    }
+};
+
 class DeviceRfMatrixTest : public cap::Test {
 public:
     const char* id() const override { return "RF.MATRIX"; }
@@ -257,6 +269,7 @@ DeviceMemStreamTest gDeviceMemStream;
 DeviceRfCsi5Test gDeviceRfCsi5;
 DeviceRfCsi10Test gDeviceRfCsi10;
 DeviceRfMatrixTest gDeviceRfMatrix;
+DeviceRfRouteTest gDeviceRfRoute;
 
 cap::Test* deviceClock() { return &gDeviceClock; }
 cap::Test* deviceTimer() { return &gDeviceTimer; }
@@ -292,6 +305,7 @@ static const char PANEL_HTML[] PROGMEM =
     "<button type=\"button\" class=\"btn row\" id=\"cap-rf-5\">RUN RF.CSI.5</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-rf-10\">RUN RF.CSI.10</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-rf-matrix\">RUN RF.MATRIX</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-rf-route\">RUN RF.ROUTE</button>"
     "</div>"
     "<pre id=\"cap-out\" class=\"msg\"></pre></div>";
 
@@ -329,6 +343,7 @@ static const char PANEL_JS[] PROGMEM =
     "bind('cap-rf-5','RF.CSI.5');"
     "bind('cap-rf-10','RF.CSI.10');"
     "bind('cap-rf-matrix','RF.MATRIX');"
+    "bind('cap-rf-route','RF.ROUTE');"
     "})();";
 
 CapabilityModule::CapabilityModule() {
@@ -347,6 +362,7 @@ CapabilityModule::CapabilityModule() {
     registry_.add(&gDeviceRfCsi5);
     registry_.add(&gDeviceRfCsi10);
     registry_.add(&gDeviceRfMatrix);
+    registry_.add(&gDeviceRfRoute);
 }
 
 void CapabilityModule::begin() {
@@ -367,6 +383,7 @@ void CapabilityModule::begin() {
     Serial.println("[CAP] RUN RF.CSI.5");
     Serial.println("[CAP] RUN RF.CSI.10");
     Serial.println("[CAP] RUN RF.MATRIX");
+    Serial.println("[CAP] RUN RF.ROUTE");
 }
 
 void CapabilityModule::fillIdentity(cap::Identity& identity) const {

@@ -18,6 +18,7 @@ g++ -std=c++17 -Wall -Wextra -Werror -I "$SRC" \
   "$SRC/capability/Mem.cpp" \
   "$SRC/capability/Stream.cpp" \
   "$SRC/capability/Rf.cpp" \
+  "$SRC/capability/Route.cpp" \
   "$SRC/capability/EvidenceJson.cpp" \
   -o "$ROOT/esp-capability/build/engine-test"
 "$ROOT/esp-capability/build/engine-test"
