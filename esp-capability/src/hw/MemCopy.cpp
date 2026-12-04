@@ -172,12 +172,20 @@ struct Engine {
     async_memcpy_handle_t mcp;
 };
 
-bool cacheSync(void* p, uint32_t n, int flags) {
+bool cacheSync(void* p, uint32_t n, int flags, cap::MemStep& step) {
     if (!esp_ptr_external_ram(p)) {
         return true;
     }
-    const int used = flags | ESP_CACHE_MSYNC_FLAG_TYPE_DATA | ESP_CACHE_MSYNC_FLAG_UNALIGNED;
-    return esp_cache_msync(p, n, used) == ESP_OK;
+    const int base = flags | ESP_CACHE_MSYNC_FLAG_TYPE_DATA;
+    esp_err_t err = esp_cache_msync(p, n, base);
+    if (err != ESP_OK) {
+        err = esp_cache_msync(p, n, base | ESP_CACHE_MSYNC_FLAG_UNALIGNED);
+    }
+    if (err == ESP_OK) {
+        return true;
+    }
+    setWhy(step, esp_err_to_name(err));
+    return false;
 }
 
 bool oneCopy(Engine& engine, uint8_t* dst, uint8_t* src, uint32_t n, cap::MemStep& step) {
@@ -185,9 +193,8 @@ bool oneCopy(Engine& engine, uint8_t* dst, uint8_t* src, uint32_t n, cap::MemSte
         memcpy(dst, src, n);
         return true;
     }
-    if (!cacheSync(src, n, ESP_CACHE_MSYNC_FLAG_DIR_C2M) ||
-        !cacheSync(dst, n, ESP_CACHE_MSYNC_FLAG_DIR_C2M | ESP_CACHE_MSYNC_FLAG_INVALIDATE)) {
-        setWhy(step, "cache");
+    if (!cacheSync(src, n, ESP_CACHE_MSYNC_FLAG_DIR_C2M, step) ||
+        !cacheSync(dst, n, ESP_CACHE_MSYNC_FLAG_DIR_C2M | ESP_CACHE_MSYNC_FLAG_INVALIDATE, step)) {
         if (step.copies == 0) {
             step.rejected = true;
             step.accepted = false;
@@ -216,11 +223,8 @@ bool oneCopy(Engine& engine, uint8_t* dst, uint8_t* src, uint32_t n, cap::MemSte
             return false;
         }
     }
-    if (!cacheSync(dst, n, ESP_CACHE_MSYNC_FLAG_DIR_M2C)) {
-        setWhy(step, "cache");
-        step.overruns++;
-        return false;
-    }
+    // The completion callback has run. A failed invalidate must not hide the bytes from the compare.
+    cacheSync(dst, n, ESP_CACHE_MSYNC_FLAG_DIR_M2C, step);
     return true;
 }
 
