@@ -1,0 +1,36 @@
+{
+  "result": "NOT_TESTED",
+  "reason": "The STA cannot change channel while remaining associated, and the AP automatic channel setting was left unchanged.",
+  "sta_api": "esp_wifi.h says esp_wifi_set_channel should not be called while a STA is connecting to an AP. This gate did not call it.",
+  "ap": {
+    "channel": 11,
+    "auto_channel": true,
+    "band": 2400,
+    "changed": false
+  },
+  "measured_points": [
+    "ch11-a",
+    "ch11-b"
+  ],
+  "not_tested_channels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13
+  ],
+  "registers_read": 28,
+  "unchanged_between_repeats": 28,
+  "channel_correlated": [],
+  "bandwidth_correlated": [],
+  "association_state_correlated": [],
+  "non_reproducible": [],
+  "rf_lo_register": "UNKNOWN"
+}

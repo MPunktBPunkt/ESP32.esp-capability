@@ -4,7 +4,7 @@ Traceability only: audit claim → evidence → firmware test → this repositor
 
 This file is not a second knowledge base. Statements live in [technology-audit](https://github.com/MPunktBPunkt/technology-audit). A row here does not promote a claim.
 
-Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. Gate 0 (`0.2.0` / `7e563344876d`), Gate 1 (`0.3.0` / `79a400f053ad`), Gate 2 (`0.4.0` / `2a7addaa3ff2`), Gate 3 (`0.5.0` / `bbc4849a7233`), Gate 4 (`0.6.0` / `b81156ea1fa8`), Gate 5 (`0.7.0` / `78555a291280`), Gate 6 (`0.8.0` / `30cdfa6e08fc`), the RF CSI gate (`0.9.0` / `965595c5db48`), and the RF observability gate (`0.10.0` / `8314f937b880`) each ran on `.88` and the board was restored to ESP32.esp-iq `0.3.4` afterwards. An I2S row is not a CAP16, IQ, or RF row. A memory-throughput row is not one either.
+Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. Gate 0 (`0.2.0` / `7e563344876d`), Gate 1 (`0.3.0` / `79a400f053ad`), Gate 2 (`0.4.0` / `2a7addaa3ff2`), Gate 3 (`0.5.0` / `bbc4849a7233`), Gate 4 (`0.6.0` / `b81156ea1fa8`), Gate 5 (`0.7.0` / `78555a291280`), Gate 6 (`0.8.0` / `30cdfa6e08fc`), the RF CSI gate (`0.9.0` / `965595c5db48`), the RF observability gate (`0.10.0` / `8314f937b880`), and the channel-sweep gate (`0.11.0` / `59bf7b7e9bfa`) each ran on `.88` and the board was restored to ESP32.esp-iq `0.3.4` afterwards. An I2S row is not a CAP16, IQ, or RF row. A memory-throughput row is not one either.
 
 | Capability | Audit status | Evidence | Firmware test | Target | This repo |
 |------------|--------------|----------|---------------|--------|-----------|
@@ -24,6 +24,7 @@ Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status
 | Associated CSI copied into PSRAM | FACT | A-2026-144 `C-144-001` `C-144-002` | `RF.CSI.5` `RF.CSI.10` | `.88` | PASS. Channel 11, no drop, no checksum miss. Not CAP16 and not IQ |
 | Register bytes on that station | FACT as bytes | A-2026-144 `C-144-003`; A-2026-145 `C-145-001` | `RF.MATRIX` `RF.CSI.5` | `.88` | read-only. The associated image matched again on two later boots. Meaning UNKNOWN |
 | Named GPIO-matrix index on GPIO4 | FACT as a pad level | A-2026-145 `C-145-002` | `RF.ROUTE` | `.88` | sampled. Not a PHY ADC stream and not IQ |
+| Associated register bytes, including nine further addresses | FACT as bytes | A-2026-146 `C-146-001` | `RF.SNAP` | `.88` | two holds on channel 11, all 28 bytes matched. Channel sweep NOT_TESTED. Meaning UNKNOWN |
 | Absolute LO, VCO, PFD, capacitor meaning | UNKNOWN | A-2026-135 `C-S3PLL-014`; A-2026-136 `C-RFPLL-008` `C-RFPLL-009`; A-2026-139 `C-139-005` | — | S3 | do not promote by code |
 | Controlled BLE 1M GFSK to CRC-valid PDU | FACT | A-2026-128 `C-WFM-005`; A-2026-130 `C-AMB-001` | `BLE.TEST` | two-board lab | NOT_TESTED; demod is not this firmware |
 | Ambient BLE as reliable as controlled BLE | REJECTED | A-2026-130 `C-AMB-006` | — | S3 | do not present as proven |

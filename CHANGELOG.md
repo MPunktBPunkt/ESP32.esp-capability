@@ -4,6 +4,8 @@
 
 `RF.SNAP` reads the associated station and the known register bytes. It does not call `esp_wifi_set_channel` or `esp_wifi_set_bandwidth`. During the CSI window it sends HTTP requests to the STA gateway so the capture is not only background beacons.
 
+- Image `59bf7b7e9bfa` took two associated snapshots on channel 11. All 28 register bytes matched. Channels 1 and 6 were not measured: moving the station channel drops the association, and the access point's automatic channel setting was left as found. The board was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate-rf-channel-sweep-88`.
+
 ## 0.10.0
 
 Sample named GPIO-matrix indices on GPIO4 and release the pin. No RF register is written. A pad level is not an identified baseband sample.

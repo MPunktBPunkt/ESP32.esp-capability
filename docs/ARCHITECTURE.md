@@ -40,7 +40,7 @@ ESP32.esp-capability
 
 ## What is still not implemented
 
-`RF.CSI.5` and `RF.CSI.10` copy Wi-Fi CSI into PSRAM. `RF.MATRIX` reads the public Wi-Fi configuration and a fixed list of registers. `RF.ROUTE` connects named GPIO-matrix indices to GPIO4, samples the pad, and releases the pin. Those commands do not transmit, do not write a register, and are not CAP16. The CSI run is `docs/evidence/2026-12-04-gate-rf-wifi-csi-88`. The routing run is `docs/evidence/2026-12-04-gate-rf-observability-88`. RF TX, PLL writes, BLE, and 802.15.4 are not implemented. The I2S tests do not stand in for those paths. The MEM commands move a synthetic buffer. They do not stand in for CAP16 either.
+`RF.CSI.5` and `RF.CSI.10` copy Wi-Fi CSI into PSRAM. `RF.MATRIX` reads the public Wi-Fi configuration and a fixed list of registers. `RF.SNAP` repeats that read on the current association and does not change the channel. `RF.ROUTE` connects named GPIO-matrix indices to GPIO4, samples the pad, and releases the pin. Those commands do not write a register and are not CAP16. `RF.SNAP` does send ordinary TCP attempts to the associated gateway during the CSI window. The CSI run is `docs/evidence/2026-12-04-gate-rf-wifi-csi-88`. The routing run is `docs/evidence/2026-12-04-gate-rf-observability-88`. The channel-hold run is `docs/evidence/2026-12-04-gate-rf-channel-sweep-88`. RF TX, PLL writes, BLE, and 802.15.4 are not implemented. The I2S tests do not stand in for those paths. The MEM commands move a synthetic buffer. They do not stand in for CAP16 either.
 
 ## Two runtimes, one engine
 

@@ -1,0 +1,282 @@
+[
+  {
+    "address": "0x62:00",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:01",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:02",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:07",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:0b",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:0c",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:03",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-139 read snapshot; read again on .88 while associated in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:04",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-139 read snapshot; read again on .88 while associated in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:05",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-139 read snapshot; read again on .88 while associated in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:06",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-139 read snapshot; read again on .88 while associated in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:08",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-139 read snapshot; read again on .88 while associated in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:09",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-139 read snapshot; read again on .88 while associated in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x62:0a",
+    "block": "0x62",
+    "host": 1,
+    "source": "A-2026-139 read snapshot; read again on .88 while associated in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x63:00",
+    "block": "0x63",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x63:03",
+    "block": "0x63",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x63:04",
+    "block": "0x63",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x63:05",
+    "block": "0x63",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x63:01",
+    "block": "0x63",
+    "host": 1,
+    "source": "A-2026-139 read snapshot; read again on .88 while associated in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x63:02",
+    "block": "0x63",
+    "host": 1,
+    "source": "A-2026-139 read snapshot; read again on .88 while associated in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x65:00",
+    "block": "0x65",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x67:04",
+    "block": "0x67",
+    "host": 0,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x67:05",
+    "block": "0x67",
+    "host": 0,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x67:04",
+    "block": "0x67",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x67:05",
+    "block": "0x67",
+    "host": 1,
+    "source": "A-2026-144 and A-2026-145 associated reads; read again in this gate",
+    "read_method": "rom_chip_i2c_readReg",
+    "known_label": "",
+    "group": "unknown",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x66:02",
+    "block": "0x66",
+    "host": 1,
+    "source": "regi2c_bbpll.h; read in A-2026-144, A-2026-145, and this gate",
+    "read_method": "regi2c_ctrl_read_reg",
+    "known_label": "digital BBPLL",
+    "group": "BBPLL",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x66:03",
+    "block": "0x66",
+    "host": 1,
+    "source": "regi2c_bbpll.h; read in A-2026-144, A-2026-145, and this gate",
+    "read_method": "regi2c_ctrl_read_reg",
+    "known_label": "digital BBPLL",
+    "group": "BBPLL",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x66:04",
+    "block": "0x66",
+    "host": 1,
+    "source": "regi2c_bbpll.h; read in A-2026-144, A-2026-145, and this gate",
+    "read_method": "regi2c_ctrl_read_reg",
+    "known_label": "digital BBPLL",
+    "group": "BBPLL",
+    "semantic_status": "UNKNOWN"
+  },
+  {
+    "address": "0x66:08",
+    "block": "0x66",
+    "host": 1,
+    "source": "regi2c_bbpll.h; read in A-2026-144, A-2026-145, and this gate",
+    "read_method": "regi2c_ctrl_read_reg",
+    "known_label": "digital BBPLL",
+    "group": "BBPLL",
+    "semantic_status": "UNKNOWN"
+  }
+]
