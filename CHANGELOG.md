@@ -6,6 +6,7 @@ Sample named GPIO-matrix indices on GPIO4 and release the pin. No RF register is
 
 - `RF.ROUTE` checks that GPIO4 can read a driven low and a driven high, then samples `GPIO_WLAN_ACTIVE`, `BB_DIAG0`, `CH_IDX`, `RX_WINDOW`, `RX_STATUS`, and `NBT_BLE`.
 - The CSI commands from 0.9.0 stay available for a second-boot read of the same station.
+- Image `8314f937b880` ran two associated CSI holds and two GPIO samples on `.88`. The nineteen register bytes matched the associated image from A-2026-144. The board was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate-rf-observability-88`.
 
 ## 0.9.0
 

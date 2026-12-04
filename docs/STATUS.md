@@ -1,4 +1,4 @@
-# Status — 0.9.0 RF CSI gate
+# Status — 0.10.0 RF observability gate
 
 Checked 2026-12-04. A compiled binary is a software path. Hardware rows below cite the captured run, not the build.
 
@@ -24,10 +24,11 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | `PERIPHERAL.MEM.STREAM` | FAIL / MEASURED for 32 MB/s on `.88`, two runs, same boot, evidence `docs/evidence/2026-12-04-gate6-psram-stream-88`. Direct AHB-GDMA RAM to PSRAM. Full check held 11.77 MB/s. Transport check held 18.10 MB/s. Mismatch 0. Not CAP16 and not RF |
 | `RF.CSI.5` / `RF.CSI.10` | PASS / MEASURED on `.88`, two runs each, same boot, evidence `docs/evidence/2026-12-04-gate-rf-wifi-csi-88`. Associated channel 11. CSI copied to PSRAM with no drop and no checksum miss. 128-byte callbacks. Not CAP16 and not IQ |
 | `RF.MATRIX` | PARTIAL. Four states were read back (channel 11/HT40, 11/HT20, 1, 6). Off the association, CSI callbacks were 0. Nineteen register bytes were read and not written. Eight stayed put. Eleven changed with the loss of association, not with channel number alone. The matrix HTTP body did not arrive; the snapshot was read afterwards |
-| RF TX, PLL writes, BLE, Zigbee tests | not implemented |
+| `RF.ROUTE` | PASS / MEASURED on `.88`, two windows, evidence `docs/evidence/2026-12-04-gate-rf-observability-88`. GPIO4 read a driven low and a driven high. Six matrix indices were sampled and the pin was released. A pad level is not a PHY sample |
+| RF TX, PLL writes, BLE on-air, Zigbee tests | not implemented |
 | Negative tests | host cases, plus device `NO.SUCH` → UNKNOWN |
-| New audit in technology-audit | A-2026-144 from the RF CSI gate. A-2026-143 from Gate 6. A-2026-142 from Gate 5. A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
-| `.88` after the RF CSI gate | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, `sysState` ready |
+| New audit in technology-audit | A-2026-145 from the RF observability gate. A-2026-144 from the RF CSI gate. A-2026-143 from Gate 6. A-2026-142 from Gate 5. A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
+| `.88` after the RF observability gate | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, `sysState` ready, iq phase `5-remote-iqtx` |
 
 ## Gate 0
 

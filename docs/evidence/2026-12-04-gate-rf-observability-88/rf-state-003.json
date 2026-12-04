@@ -1,0 +1,39 @@
+{
+  "schema": "esp-capability.rf-state.citation.v1",
+  "remeasured": false,
+  "reason": "Channel and bandwidth were not changed on this boot. A-2026-144 already recorded the associated state and the off-association states.",
+  "audit": "A-2026-144",
+  "source": "docs/evidence/2026-12-04-gate-rf-wifi-csi-88/rf-state-001.json through rf-state-004.json",
+  "states_already_recorded": [
+    {
+      "channel": 11,
+      "bandwidth": 40,
+      "associated": true,
+      "csi_callbacks": 4
+    },
+    {
+      "channel": 11,
+      "bandwidth": 20,
+      "associated": false,
+      "csi_callbacks": 0
+    },
+    {
+      "channel": 1,
+      "bandwidth": 40,
+      "associated": false,
+      "csi_callbacks": 0
+    },
+    {
+      "channel": 6,
+      "bandwidth": 40,
+      "associated": false,
+      "csi_callbacks": 0
+    }
+  ],
+  "correlation_from_that_audit": {
+    "unchanged": 8,
+    "changes_with_channel": 0,
+    "changes_with_bandwidth": 0,
+    "changes_with_rf_state": 11
+  }
+}
