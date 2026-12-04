@@ -167,4 +167,25 @@ void labBurst(int count) {
                   static_cast<unsigned long>(ntohl(pair.ip.addr)));
 }
 
+void labPeek() {
+    extern unsigned rom_chip_i2c_readReg(unsigned block, unsigned host, unsigned reg);
+    const uint32_t dump = *reinterpret_cast<volatile uint32_t*>(0x60033d5cu);
+    const uint32_t lane = *reinterpret_cast<volatile uint32_t*>(0x60033d90u);
+    const uint32_t owner = *reinterpret_cast<volatile uint32_t*>(0x600c101cu);
+    volatile uint32_t* const ram = reinterpret_cast<volatile uint32_t*>(0x3fcd0000u);
+    const uint32_t w0 = ram[0];
+    const uint32_t w1 = ram[1];
+    const uint32_t w2 = ram[2];
+    const uint32_t w3 = ram[3];
+    auto b = [&](unsigned block, unsigned addr) {
+        return static_cast<unsigned>(rom_chip_i2c_readReg(block, 1, addr) & 0xffu);
+    };
+    Serial.printf(
+        "{\"cmd\":\"peek\",\"ok\":1,\"dump\":\"%08lx\",\"lane\":\"%08lx\",\"owner\":\"%08lx\","
+        "\"w\":\"%08lx,%08lx,%08lx,%08lx\",\"r\":\"%02x,%02x,%02x,%02x,%02x\"}\n",
+        static_cast<unsigned long>(dump), static_cast<unsigned long>(lane), static_cast<unsigned long>(owner),
+        static_cast<unsigned long>(w0), static_cast<unsigned long>(w1), static_cast<unsigned long>(w2),
+        static_cast<unsigned long>(w3), b(0x62, 1), b(0x62, 5), b(0x63, 3), b(0x63, 4), b(0x63, 5));
+}
+
 }  // namespace caphw

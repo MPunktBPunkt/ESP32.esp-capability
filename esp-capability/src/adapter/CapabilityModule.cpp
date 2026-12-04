@@ -469,6 +469,10 @@ void CapabilityModule::handleSerialLine(char* line) {
         caphw::labBurst(atoi(line + 6));
         return;
     }
+    if (strcmp(line, "PEEK") == 0) {
+        caphw::labPeek();
+        return;
+    }
     if (!(strncmp(line, "RUN", 3) == 0 && (line[3] == 0 || line[3] == ' '))) {
         return;
     }

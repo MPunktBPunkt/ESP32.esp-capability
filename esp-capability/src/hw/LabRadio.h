@@ -15,4 +15,7 @@ void labPrintWifi();
 /** SoftAP only. Sends ordinary UDP datagrams. Does not call a PHY test TX. */
 void labBurst(int count);
 
+/** Read the dump-control addresses and four SRAM words. Does not write them. */
+void labPeek();
+
 }  // namespace caphw

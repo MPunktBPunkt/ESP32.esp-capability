@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0
+
+Serial `PEEK` reads `0x60033d5c`, `0x60033d90`, `0x600c101c`, four words at `0x3fcd0000`, and the five known channel bytes. It does not write those addresses.
+
 ## 0.13.0
 
 Serial `CSIH` prints one summary of a CSI window: callback counts, payload length, RSSI, signed-byte totals, and the nine known register bytes. It does not write a register and it does not transmit. Serial `BCAST` on the SoftAP sends ordinary UDP datagrams to the associated station so the station can compare idle and data reception.
