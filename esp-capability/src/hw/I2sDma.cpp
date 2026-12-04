@@ -219,10 +219,11 @@ void measureI2sDma(cap::I2sSample& out) {
             copyErr(out.api_error, sizeof(out.api_error), err);
         }
     }
-    free(buffer);
     if (tx != 0) {
         i2s_del_channel(tx);
+        tx = 0;
     }
+    free(buffer);
     out.heap_after = static_cast<uint32_t>(esp_get_free_heap_size());
 }
 

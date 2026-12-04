@@ -54,7 +54,7 @@ bool i2sStepStable(const I2sStep& step, uint32_t dma_buf_bytes, bool callback_us
 
 Result classifyI2s(const I2sSample& sample, Evidence& evidence) {
     evidenceClear(evidence);
-    char measurement[960];
+    static char measurement[960];
     unsigned n = 0;
     n += static_cast<unsigned>(snprintf(
         measurement + n, sizeof(measurement) - n,

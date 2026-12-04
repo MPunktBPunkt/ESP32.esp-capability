@@ -131,6 +131,9 @@ cap::Test* deviceI2s() { return &gDeviceI2s; }
 
 }  // namespace
 
+/* The loop task stack is 8192 bytes. A 3072-byte response on that stack overflowed into the heap. */
+static char gEvidenceJson[3072];
+
 static const char PANEL_HTML[] PROGMEM =
     "<div class=\"card\"><h3>Capability</h3>"
     "<p>Gate 0 and pin-free I2S DMA. No RF test is registered.</p>"
@@ -242,12 +245,11 @@ void CapabilityModule::handleSerialLine(char* line) {
     fillIdentity(identity);
     cap::Evidence evidence;
     registry_.run(arg, identity, evidence);
-    char json[3072];
-    if (cap::writeEvidenceJson(evidence, identity, json, sizeof(json)) == 0) {
+    if (cap::writeEvidenceJson(evidence, identity, gEvidenceJson, sizeof(gEvidenceJson)) == 0) {
         Serial.println("{\"result\":\"FAIL\",\"reason\":\"evidence_buffer\"}");
         return;
     }
-    Serial.println(json);
+    Serial.println(gEvidenceJson);
 }
 
 void CapabilityModule::loop() {
@@ -339,10 +341,9 @@ void CapabilityModule::handleRun() {
     fillIdentity(identity);
     cap::Evidence evidence;
     registry_.run(testId.c_str(), identity, evidence);
-    char json[3072];
-    if (cap::writeEvidenceJson(evidence, identity, json, sizeof(json)) == 0) {
+    if (cap::writeEvidenceJson(evidence, identity, gEvidenceJson, sizeof(gEvidenceJson)) == 0) {
         server_->send(500, "application/json", "{\"result\":\"FAIL\",\"reason\":\"evidence_buffer\"}");
         return;
     }
-    server_->send(200, "application/json", json);
+    server_->send(200, "application/json", gEvidenceJson);
 }
