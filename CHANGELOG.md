@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0
+
+Synthetic int8 IQ copies through RAM and PSRAM. Not an IQ capture and not an RF result.
+
+- `PERIPHERAL.MEM.BURST` copies about 50 ms per block size on internal RAM and PSRAM, both directions.
+- `PERIPHERAL.MEM.HOLD` keeps a copy running for about 3 s. The loop yields so the network task can run.
+- `PERIPHERAL.MEM.DMA` uses AHB-GDMA `esp_async_memcpy`. A call the driver rejects is not repeated through a CPU copy.
+- Each block carries a sequence header. The check covers the start, the end, and the whole last buffer.
+- TCP is not part of these commands.
+
 ## 0.6.0
 
 Width, slot, and rate characterization of the GPIO4 I2S pad. Not an IQ or RF result.

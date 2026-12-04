@@ -3,6 +3,7 @@
 #include "../core/EspHubConfig.h"
 #include "../core/HardwareInfo.h"
 #include "../hw/I2sDma.h"
+#include "../hw/MemCopy.h"
 #include "../hw/OnChip.h"
 
 #include <WiFi.h>
@@ -165,6 +166,39 @@ public:
     }
 };
 
+/* Larger than the I2S samples. Kept off the 8192-byte loop stack. */
+cap::MemSample gMemSample;
+
+class DeviceMemBurstTest : public cap::Test {
+public:
+    const char* id() const override { return "PERIPHERAL.MEM.BURST"; }
+    const char* capability() const override { return "MEM"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        caphw::measureMemBurst(gMemSample);
+        return cap::classifyMemBurst(gMemSample, evidence);
+    }
+};
+
+class DeviceMemHoldTest : public cap::Test {
+public:
+    const char* id() const override { return "PERIPHERAL.MEM.HOLD"; }
+    const char* capability() const override { return "MEM"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        caphw::measureMemHold(gMemSample);
+        return cap::classifyMemHold(gMemSample, evidence);
+    }
+};
+
+class DeviceMemDmaTest : public cap::Test {
+public:
+    const char* id() const override { return "PERIPHERAL.MEM.DMA"; }
+    const char* capability() const override { return "MEM"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        caphw::measureMemDma(gMemSample);
+        return cap::classifyMemDma(gMemSample, evidence);
+    }
+};
+
 DeviceClockTest gDeviceClock;
 DeviceTimerTest gDeviceTimer;
 DeviceI2sTest gDeviceI2s;
@@ -172,6 +206,9 @@ DeviceI2sRxTest gDeviceI2sRx;
 DeviceI2sLoopTest gDeviceI2sLoop;
 DeviceI2sWidthTest gDeviceI2sWidth;
 DeviceI2sRateTest gDeviceI2sRate;
+DeviceMemBurstTest gDeviceMemBurst;
+DeviceMemHoldTest gDeviceMemHold;
+DeviceMemDmaTest gDeviceMemDma;
 
 cap::Test* deviceClock() { return &gDeviceClock; }
 cap::Test* deviceTimer() { return &gDeviceTimer; }
@@ -188,7 +225,7 @@ static char gEvidenceJson[3072];
 
 static const char PANEL_HTML[] PROGMEM =
     "<div class=\"card\"><h3>Capability</h3>"
-    "<p>I2S pad loopback uses GPIO4. No RF test is registered.</p>"
+    "<p>I2S pad loopback uses GPIO4. Memory copies use synthetic bytes. No RF test is registered.</p>"
     "<table><tr><td>Firmware</td><td id=\"cap-fw\">-</td></tr>"
     "<tr><td>Tests</td><td id=\"cap-tests\">-</td></tr></table>"
     "<div class=\"btnrow\">"
@@ -200,6 +237,9 @@ static const char PANEL_HTML[] PROGMEM =
     "<button type=\"button\" class=\"btn row\" id=\"cap-i2s-loop\">RUN PERIPHERAL.I2S.LOOPBACK</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-i2s-width\">RUN PERIPHERAL.I2S.WIDTH</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-i2s-rate\">RUN PERIPHERAL.I2S.RATE</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-mem-burst\">RUN PERIPHERAL.MEM.BURST</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-mem-hold\">RUN PERIPHERAL.MEM.HOLD</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-mem-dma\">RUN PERIPHERAL.MEM.DMA</button>"
     "</div>"
     "<pre id=\"cap-out\" class=\"msg\"></pre></div>";
 
@@ -230,6 +270,9 @@ static const char PANEL_JS[] PROGMEM =
     "bind('cap-i2s-loop','PERIPHERAL.I2S.LOOPBACK');"
     "bind('cap-i2s-width','PERIPHERAL.I2S.WIDTH');"
     "bind('cap-i2s-rate','PERIPHERAL.I2S.RATE');"
+    "bind('cap-mem-burst','PERIPHERAL.MEM.BURST');"
+    "bind('cap-mem-hold','PERIPHERAL.MEM.HOLD');"
+    "bind('cap-mem-dma','PERIPHERAL.MEM.DMA');"
     "})();";
 
 CapabilityModule::CapabilityModule() {
@@ -241,6 +284,9 @@ CapabilityModule::CapabilityModule() {
     registry_.add(deviceI2sLoop());
     registry_.add(deviceI2sWidth());
     registry_.add(deviceI2sRate());
+    registry_.add(&gDeviceMemBurst);
+    registry_.add(&gDeviceMemHold);
+    registry_.add(&gDeviceMemDma);
 }
 
 void CapabilityModule::begin() {
@@ -254,6 +300,9 @@ void CapabilityModule::begin() {
     Serial.println("[CAP] RUN PERIPHERAL.I2S.LOOPBACK");
     Serial.println("[CAP] RUN PERIPHERAL.I2S.WIDTH");
     Serial.println("[CAP] RUN PERIPHERAL.I2S.RATE");
+    Serial.println("[CAP] RUN PERIPHERAL.MEM.BURST");
+    Serial.println("[CAP] RUN PERIPHERAL.MEM.HOLD");
+    Serial.println("[CAP] RUN PERIPHERAL.MEM.DMA");
 }
 
 void CapabilityModule::fillIdentity(cap::Identity& identity) const {

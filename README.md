@@ -16,7 +16,7 @@ Technische Source of Truth: [technology-audit](https://github.com/MPunktBPunkt/t
 | Bereich | Status |
 |---------|--------|
 | esp-hub-base **1.12.0** @ `8201975`, Define-Gate | im Scaffold |
-| Capability Engine, unabhängig vom Hub | `SYSTEM.INFO`, `SYSTEM.CLOCK`, `SYSTEM.TIMER`, `PERIPHERAL.I2S`, `PERIPHERAL.I2S.RX`, `PERIPHERAL.I2S.LOOPBACK`, `PERIPHERAL.I2S.WIDTH`, `PERIPHERAL.I2S.RATE` |
+| Capability Engine, unabhängig vom Hub | `SYSTEM.INFO`, `SYSTEM.CLOCK`, `SYSTEM.TIMER`, `PERIPHERAL.I2S`, `PERIPHERAL.I2S.RX`, `PERIPHERAL.I2S.LOOPBACK`, `PERIPHERAL.I2S.WIDTH`, `PERIPHERAL.I2S.RATE`, `PERIPHERAL.MEM.BURST`, `PERIPHERAL.MEM.HOLD`, `PERIPHERAL.MEM.DMA` |
 | I2S/DMA | Pin-freier TX/RX und ein GPIO4-Pad-Loopback, siehe `docs/I2S-DMA.md`. Kein IQ, kein RF |
 | RF-RX / RF-TX / PLL / BLE / 802.15.4 | nicht implementiert, nicht gemessen |
 | Boot auf `.88` | Gate 0 bis Gate 4 unter `docs/evidence/`. Danach jeweils iq `0.3.4` |

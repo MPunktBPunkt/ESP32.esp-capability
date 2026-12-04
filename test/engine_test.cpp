@@ -1,6 +1,7 @@
 #include "capability/Clock.h"
 #include "capability/I2s.h"
 #include "capability/Identity.h"
+#include "capability/Mem.h"
 #include "capability/Registry.h"
 #include "capability/SystemInfo.h"
 #include "capability/Timer.h"
@@ -371,6 +372,81 @@ int main() {
     expect(cap::classifyI2sRate(rate, evidence) == cap::Result::Pass, "eight rate steps still pass");
     expect(evidence.measurement_json[strlen(evidence.measurement_json) - 1] == '}', "rate json closed");
     expect(strstr(evidence.measurement_json, "\"hz\":6144000") != 0, "highest ladder step kept");
+
+    cap::MemSample mem = {};
+    expect(cap::classifyMemBurst(mem, evidence) == cap::Result::Unknown, "memory burst not run");
+    snprintf(mem.api_error, sizeof(mem.api_error), "ESP_ERR_NO_MEM");
+    expect(cap::classifyMemDma(mem, evidence) == cap::Result::Unknown, "dma install failure is unknown");
+    expect(strcmp(evidence.reason, "ESP_ERR_NO_MEM") == 0, "dma install error kept");
+
+    memset(&mem, 0, sizeof(mem));
+    snprintf(mem.engine, sizeof(mem.engine), "cpu");
+    snprintf(mem.api, sizeof(mem.api), "memcpy");
+    mem.core = 1;
+    mem.psram_total = 2097152;
+    mem.heap_internal_before = 235000;
+    mem.heap_internal_after = 235000;
+    mem.psram_before = 2084932;
+    mem.psram_after = 2084932;
+    mem.step_count = 1;
+    mem.steps[0].ran = true;
+    expect(cap::classifyMemBurst(mem, evidence) == cap::Result::Unknown, "unallocated memory is unknown");
+    expect(strcmp(evidence.reason, "no_mem") == 0, "no memory reason");
+    expect(strstr(evidence.measurement_json, "\"z\":\"s\"") != 0, "skip is marked");
+
+    mem.steps[0].rejected = true;
+    snprintf(mem.steps[0].path, sizeof(mem.steps[0].path), "pp");
+    mem.steps[0].block = 16384;
+    snprintf(mem.steps[0].why, sizeof(mem.steps[0].why), "ESP_ERR_INVALID_ARG");
+    expect(cap::classifyMemDma(mem, evidence) == cap::Result::Rejected, "rejected dma is not a data fail");
+    expect(strcmp(evidence.classification, "NOT_SUPPORTED") == 0, "rejected dma classification");
+    expect(strstr(evidence.measurement_json, "\"z\":\"r\"") != 0, "rejected dma mark");
+
+    mem.steps[0].rejected = false;
+    mem.steps[0].accepted = true;
+    mem.steps[0].copies = 19531;
+    mem.steps[0].duration_us = 50123;
+    mem.steps[0].why[0] = 0;
+    mem.steps[0].mismatches = 3;
+    mem.steps[0].drops = 3;
+    expect(cap::classifyMemBurst(mem, evidence) == cap::Result::Fail, "memory mismatch fails");
+    expect(strcmp(evidence.classification, "MEASURED") == 0, "mismatch was measured");
+    expect(strcmp(evidence.reason, "integrity") == 0, "integrity reason");
+    expect(strstr(evidence.measurement_json, "\"drop\":3") != 0, "drop count kept");
+
+    mem.steps[0].mismatches = 0;
+    mem.steps[0].drops = 0;
+    mem.step_count = 20;
+    const char* paths[4] = {"rr", "pp", "rp", "pr"};
+    for (unsigned i = 0; i < 20; ++i) {
+        cap::MemStep& step = mem.steps[i];
+        memset(&step, 0, sizeof(step));
+        step.ran = true;
+        step.accepted = true;
+        step.path[0] = paths[i / 5][0];
+        step.path[1] = paths[i / 5][1];
+        step.block = (i % 5 == 4) ? 262144u : (1024u << (i % 5));
+        step.copies = 19531;
+        step.duration_us = 50123;
+    }
+    expect(cap::classifyMemBurst(mem, evidence) == cap::Result::Pass, "twenty memory steps pass");
+    expect(evidence.measurement_json[strlen(evidence.measurement_json) - 1] == '}', "memory json closed");
+    expect(strstr(evidence.measurement_json, "\"p\":\"pr\"") != 0, "last path kept");
+    expect(strstr(evidence.measurement_json, "\"b\":262144") != 0, "largest block kept");
+
+    mem.steps[19].rejected = true;
+    mem.steps[19].accepted = false;
+    mem.steps[19].copies = 0;
+    snprintf(mem.steps[19].why, sizeof(mem.steps[19].why), "ESP_ERR_INVALID_ARG");
+    expect(cap::classifyMemDma(mem, evidence) == cap::Result::Pass, "one rejected path does not fail a clean copy");
+
+    mem.steps[19].rejected = false;
+    mem.steps[19].accepted = true;
+    mem.steps[19].copies = 19531;
+    mem.steps[19].why[0] = 0;
+    mem.steps[0].sustain = true;
+    expect(cap::classifyMemHold(mem, evidence) == cap::Result::Pass, "hold steps pass");
+    expect(strstr(evidence.measurement_json, "\"h\":1") != 0, "sustain flag kept");
 
     cap::TimerSample timerNone = {};
     expect(cap::classifyTimer(timerNone, evidence) == cap::Result::Unknown, "timer not run");
