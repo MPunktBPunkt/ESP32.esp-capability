@@ -32,5 +32,7 @@
   "bandwidth_correlated": [],
   "association_state_correlated": [],
   "non_reproducible": [],
-  "rf_lo_register": "UNKNOWN"
+  "rf_lo_register": "UNKNOWN",
+  "this_file": "Image 0.11.0 Fritzbox hold. The channel sweep is later_run.",
+  "later_run": "softap/channel-sweep.json"
 }

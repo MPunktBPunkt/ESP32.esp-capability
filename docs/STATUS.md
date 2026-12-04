@@ -1,4 +1,4 @@
-# Status — 0.11.0 RF channel-sweep gate
+# Status — 0.12.0 RF channel-sweep gate
 
 Checked 2026-12-04. A compiled binary is a software path. Hardware rows below cite the captured run, not the build.
 
@@ -12,7 +12,7 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | esp-hub-base 1.12.0 @ `8201975` | vendored, `check` CLEAN, no core fork |
 | Standalone sketch | booted on `.88`, then original app restored |
 | `ESPHUB_ENABLE_CAPABILITY` | compile gate, default 1 |
-| USB flash on a lab board | app-only on `.88`; `.89` not opened |
+| USB flash on a lab board | app-only. Gates through 0.11.0 used `.88` only. The 0.12.0 sweep also flashed `.89` and restored it to iq `0.3.8` |
 | OTA | base `OtaService` linked; not run |
 | Engine `RUN` / classification / JSON | host tests, plus HTTP on `.88` |
 | `SYSTEM.INFO` / `SYSTEM.CLOCK` / `SYSTEM.TIMER` | PASS / MEASURED on `.88`, evidence `docs/evidence/2026-12-04-gate0-88` |
@@ -25,11 +25,12 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | `RF.CSI.5` / `RF.CSI.10` | PASS / MEASURED on `.88`, two runs each, same boot, evidence `docs/evidence/2026-12-04-gate-rf-wifi-csi-88`. Associated channel 11. CSI copied to PSRAM with no drop and no checksum miss. 128-byte callbacks. Not CAP16 and not IQ |
 | `RF.MATRIX` | PARTIAL. Four states were read back (channel 11/HT40, 11/HT20, 1, 6). Off the association, CSI callbacks were 0. Nineteen register bytes were read and not written. Eight stayed put. Eleven changed with the loss of association, not with channel number alone. The matrix HTTP body did not arrive; the snapshot was read afterwards |
 | `RF.ROUTE` | PASS / MEASURED on `.88`, two windows, evidence `docs/evidence/2026-12-04-gate-rf-observability-88`. GPIO4 read a driven low and a driven high. Six matrix indices were sampled and the pin was released. A pad level is not a PHY sample |
-| `RF.SNAP` | Two associated holds on channel 11, evidence `docs/evidence/2026-12-04-gate-rf-channel-sweep-88`. Twenty-eight register bytes matched. A channel sweep at constant association was not run |
+| `RF.SNAP` | PASS / MEASURED on `.88`, evidence `docs/evidence/2026-12-04-gate-rf-channel-sweep-88`. Image `0.11.0` read channel 11 twice. Image `0.12.0` then swept channels 1–11 while associated to a SoftAP on `.89`, HT20, with traffic. Five of 28 register bytes followed the channel. The digital BBPLL bytes stayed put. Channel 12 was rejected |
 | RF TX, PLL writes, BLE on-air, Zigbee tests | not implemented |
 | Negative tests | host cases, plus device `NO.SUCH` → UNKNOWN |
-| New audit in technology-audit | A-2026-146 from the channel-sweep gate. A-2026-145 from the RF observability gate. A-2026-144 from the RF CSI gate. A-2026-143 from Gate 6. A-2026-142 from Gate 5. A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
-| `.88` after the channel-sweep gate | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, `sysState` ready, iq phase `5-remote-iqtx` |
+| New audit in technology-audit | A-2026-147 from the SoftAP channel sweep. A-2026-146 from the channel-11 hold. A-2026-145 from the RF observability gate. A-2026-144 from the RF CSI gate. A-2026-143 from Gate 6. A-2026-142 from Gate 5. A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
+| `.88` after the channel sweep | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, `sysState` ready, iq phase `5-remote-iqtx`, Wi-Fi connected |
+| `.89` after the channel sweep | iq `0.3.8`, `sketchUsed` 1294304, name `HuProbe`, `iqEnabled` true, `sysState` ready, iq phase `5-remote-iqtx`, Wi-Fi connected |
 
 ## Gate 0
 

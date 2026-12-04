@@ -1,5 +1,7 @@
 # Register delta
 
+This file is the image `0.11.0` channel-11 pair. The SoftAP sweep, where five bytes follow the channel, is [`softap/register-delta-report.md`](softap/register-delta-report.md).
+
 Both holds are associated on channel 11, with the same BSSID, the same interface bandwidth 40, and the same AP-record bandwidth 20. Every one of the 28 bytes is identical in `ch11-a` and `ch11-b`, and the one-millisecond re-read inside each hold differed in 0 bytes.
 
 | class | count |

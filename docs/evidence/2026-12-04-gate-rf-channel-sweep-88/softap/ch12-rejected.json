@@ -1,0 +1,18 @@
+{
+  "tag": "ch12",
+  "requested_channel": 12,
+  "result": "NOT_TESTED",
+  "reason": "esp_wifi_set_channel returned an error and the operating channel stayed 10. Channel 13 was not sent after this rejection. esp_wifi_set_country was not called.",
+  "apch": {
+    "cmd": "apch",
+    "ok": 0,
+    "req": 12,
+    "channel": 10,
+    "second": 0,
+    "bandwidth": 20,
+    "stations": 1,
+    "err": 258
+  },
+  "error_name": "ESP_ERR_INVALID_ARG",
+  "error_header": "esp_err.h ESP_ERR_INVALID_ARG 0x102"
+}

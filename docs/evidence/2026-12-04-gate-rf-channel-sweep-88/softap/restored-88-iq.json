@@ -1,0 +1,22 @@
+{
+  "module": "iq",
+  "enabled": true,
+  "targetSupported": true,
+  "phase": "5-remote-iqtx",
+  "begun": true,
+  "cfgSamples": 4096,
+  "cfgRate": 0,
+  "cfgFreqMhz": 2442,
+  "lastId": 0,
+  "samples": 0,
+  "crc": "00000000",
+  "crcValid": false,
+  "durationUs": 0,
+  "error": "not_ready",
+  "pin": "ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+  "fw": "0.3.4",
+  "remoteTcpPort": 8745,
+  "remoteListening": true,
+  "remoteFramesSent": 0,
+  "remoteRejects": 0
+}
