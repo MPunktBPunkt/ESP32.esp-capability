@@ -4,7 +4,7 @@ Traceability only: audit claim → evidence → firmware test → this repositor
 
 This file is not a second knowledge base. Statements live in [technology-audit](https://github.com/MPunktBPunkt/technology-audit). A row here does not promote a claim.
 
-Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. Firmware results in this repository are **NOT_TESTED** until a captured run exists. `SYSTEM.INFO` is implemented and host-classified; it has not been executed on hardware.
+Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. `SYSTEM.INFO`, `SYSTEM.CLOCK`, and `SYSTEM.TIMER` ran once on `.88` under image `0.2.0` / `7e563344876d`. That board was restored to ESP32.esp-iq `0.3.4`.
 
 | Capability | Audit status | Evidence | Firmware test | Target | This repo |
 |------------|--------------|----------|---------------|--------|-----------|
@@ -26,5 +26,8 @@ Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status
 | Ambient BLE as reliable as controlled BLE | REJECTED | A-2026-130 `C-AMB-006` | — | S3 | do not present as proven |
 | IEEE 802.15.4 radio on ESP32-S3 | REJECTED | A-2026-132 `C-ZBF-001` `C-ZBF-005`; A-2026-129 `C-ZB-004` | `ZB.TEST` | S3 | not an S3 PHY |
 | Tune command covers 802.15.4 channel MHz | FACT | A-2026-129 `C-ZB-001` | — | S3 | tune is not demod |
-| esp-hub-base 1.12.0 vendor, no core fork | FACT for ESP32.esp-iq | A-2026-125 `C-IQMOD-007` `C-IQMOD-008` | `SYSTEM.INFO` | family | same pin reused; this image not booted |
+| esp-hub-base 1.12.0 vendor, no core fork | FACT for ESP32.esp-iq | A-2026-125 `C-IQMOD-007` `C-IQMOD-008` | `SYSTEM.INFO` | family | same pin; `0.2.0` booted on `.88` and was removed |
+| Identity of lab `.88` on this image | MEASURED | `docs/evidence/2026-12-04-gate0-88` | `SYSTEM.INFO` | `.88` | PASS; matches the known N8R2 board. `chip_revision_raw` stays the Arduino encoding |
+| XTAL, APB, and CPU from `esp_clk_tree` | MEASURED API values | same directory | `SYSTEM.CLOCK` | `.88` | 40 / 80 / 240 MHz reported. Not an external count |
+| GPTimer against `esp_timer` for ~100 ms | MEASURED on-chip | same directory | `SYSTEM.TIMER` | `.88` | error 9 counts at 1 MHz. Not a sample rate |
 | OTA via base `OtaService` | infrastructure present | hub base, not remeasured here | — | family | not a capability |

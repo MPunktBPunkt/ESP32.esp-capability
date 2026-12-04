@@ -8,7 +8,7 @@ ESP32.esp-capability
 ├── src/capability          Capability engine (no hub headers, no MMIO)
 │   ├── registry            RUN <TEST>
 │   ├── classification      PASS FAIL PARTIAL UNKNOWN NOT_TESTED REJECTED
-│   └── evidence            one JSON object, esp-capability.evidence.v1
+│   └── evidence            one JSON object, esp-capability.evidence.v2
 │
 ├── src/adapter             ESP-Hub BaseModule
 │   ├── serial              RUN <TEST> → one JSONL line
@@ -24,6 +24,7 @@ ESP32.esp-capability
 
 - Test registry and the result names.
 - `SYSTEM.INFO`, which classifies an identity struct the adapter already filled.
+- `SYSTEM.CLOCK` and `SYSTEM.TIMER`, which classify samples the adapter collected. The engine does not touch the clock tree or a timer itself.
 - JSON evidence. `audit_refs` points at an existing audit. It does not copy the claim.
 
 ## What is only in the adapter
@@ -31,10 +32,11 @@ ESP32.esp-capability
 - `ESPHUB_ENABLE_CAPABILITY` registration in the sketch.
 - Serial line reader, HTTP routes, and the Capability tab.
 - Reading chip model, Wi-Fi MAC, flash size, and PSRAM through the ESP Arduino API and copying them into `cap::Identity`.
+- `src/hw/OnChip.cpp`: `esp_clk_tree_src_get_freq_hz` and one GPTimer window. Those calls stay out of the engine.
 
-## What is not in 0.1.0
+## What is not in 0.2.0
 
-RX, TX, IQ, PLL, BLE, and 802.15.4 are not implemented. There is no measurement primitive and no direct register access. Those paths stay in ESP32.esp-iq and in technology-audit until a later gate ports a proven sequence behind a hardware adapter.
+RX, TX, IQ, PLL, BLE, and 802.15.4 are not implemented. There is no IQ measurement primitive and no direct register access. Those paths stay in ESP32.esp-iq and in technology-audit until a later gate ports a proven sequence behind a hardware adapter.
 
 ## Two runtimes, one engine
 
@@ -42,7 +44,7 @@ Standalone is this sketch: USB, serial, the base web UI, and the capability modu
 
 ## Evidence
 
-Firmware writes `esp-capability.evidence.v1`. technology-audit remains the knowledge base (`claims.yaml`, `evidence.md`, evidence ids `EVID-…`). A firmware record becomes audit evidence only when a later audit cites the captured file. This repository does not store claims.
+Firmware writes `esp-capability.evidence.v2`. `original_firmware` in that object stays null; the campaign note names the image that was replaced. technology-audit remains the knowledge base (`claims.yaml`, `evidence.md`, evidence ids `EVID-…`). A firmware record becomes audit evidence only when a later audit cites the captured file. This repository does not store claims. The `.88` gate-0 capture is `docs/evidence/2026-12-04-gate0-88`.
 
 ## Loopback shape already in the audit
 

@@ -82,13 +82,13 @@ A-2026-139 itself was measured on `.89` at firmware 0.3.8. Replacing that image 
 
 ## What is new in this repository
 
-The engine boundary: registry, result names, and one JSON object per run, with no hub include and no register write. The only registered test is `SYSTEM.INFO`. Hardware tests from the matrix are named and left NOT_TESTED.
+The engine boundary: registry, result names, and one JSON object per run, with no hub include and no register write. Registered tests are `SYSTEM.INFO`, `SYSTEM.CLOCK`, and `SYSTEM.TIMER`. RF tests from the matrix stay named and NOT_TESTED.
 
 ## Engine versus adapter
 
 | Engine | Adapter only |
 |--------|----------------|
-| `RUN` dispatch, result enum, JSON schema `esp-capability.evidence.v1` | `CapabilityModule`, serial, HTTP, UiTab |
+| `RUN` dispatch, result enum, JSON schema `esp-capability.evidence.v2` | `CapabilityModule`, serial, HTTP, UiTab, `src/hw` |
 | Classification of an already filled identity | Chip, MAC, flash, PSRAM, uptime |
 | `audit_refs` as a pointer | `ESPHUB_ENABLE_CAPABILITY` |
 
@@ -96,4 +96,4 @@ OTA and the web shell stay in `src/core`. A test must not require OTA.
 
 ## First vertical slice, not built
 
-`RUN LOOP.TONE` is still the right end-to-end proof, on the evidenced two-board path (`.89` TX, `.88` CAP16), with FFT, peak, SNR, frequency error, saturation, and JSONL. It is not a single-chip fact, and it is not in 0.1.0. Gate 0 hardware boot has not been run.
+`RUN LOOP.TONE` is still the right end-to-end proof, on the evidenced two-board path (`.89` TX, `.88` CAP16), with FFT, peak, SNR, frequency error, saturation, and JSONL. It is not a single-chip fact, and it is not in 0.2.0. Gate 0 boot on `.88` is recorded in `docs/evidence/2026-12-04-gate0-88`. The board was returned to iq `0.3.4`.

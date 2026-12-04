@@ -58,11 +58,8 @@ Result SystemInfoTest::run(const Identity& identity, Evidence& evidence) const {
         return Result::Partial;
     }
     fillEvidence(evidence, id(), capability(), Result::Pass, "MEASURED", "MEDIUM", "", audit,
-                 "Identity fields were read on this boot. chip_revision_raw is the Arduino "
-                 "chipRev encoding, not a silicon version (A-2026-137 C-INV-007). "
-                 "idf_feature_mask is the IDF chip descriptor, not a measured radio test. "
-                 "package is empty unless the adapter could read it without a second eFuse path. "
-                 "original_firmware is null here; the campaign record supplies it.");
+                 "Identity read on this boot. chip_revision_raw is Arduino chipRev, not a "
+                 "silicon version (A-2026-137 C-INV-007). idf_feature_mask is not a radio test.");
     copyMeas(evidence, measurement);
     return Result::Pass;
 }

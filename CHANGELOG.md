@@ -7,6 +7,8 @@ Gate 0 on-chip checks. A compiled image is still not a hardware result.
 - `SYSTEM.INFO` carries the IDF version, heap, reset reason, and flash/PSRAM identity fields.
 - `SYSTEM.CLOCK` and `SYSTEM.TIMER` classify clock-tree and GPTimer samples. They do not claim an external frequency or a sample rate.
 - Evidence schema `esp-capability.evidence.v2` adds classification, measurement, device, and capability-firmware identity. `original_firmware` stays null in the device record; the campaign file supplies it.
+- Image `7e563344876d` ran those three tests on `.88`. The board was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate0-88`.
+- The `SYSTEM.INFO` note on that image was cut by a 220-byte field. The sentence now fits. That edit was not flashed again.
 
 ## 0.1.0
 
