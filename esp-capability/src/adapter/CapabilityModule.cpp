@@ -461,6 +461,14 @@ void CapabilityModule::handleSerialLine(char* line) {
         caphw::labPrintWifi();
         return;
     }
+    if (strncmp(line, "CSIH", 4) == 0 && (line[4] == 0 || line[4] == ' ')) {
+        caphw::printCsiHold(line[4] == 0 ? 2000u : static_cast<uint32_t>(atoi(line + 4)));
+        return;
+    }
+    if (strncmp(line, "BCAST ", 6) == 0) {
+        caphw::labBurst(atoi(line + 6));
+        return;
+    }
     if (!(strncmp(line, "RUN", 3) == 0 && (line[3] == 0 || line[3] == ' '))) {
         return;
     }

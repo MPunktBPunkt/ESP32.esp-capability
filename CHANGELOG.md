@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0
+
+Serial `CSIH` prints one summary of a CSI window: callback counts, payload length, RSSI, signed-byte totals, and the nine known register bytes. It does not write a register and it does not transmit. Serial `BCAST` on the SoftAP sends ordinary UDP datagrams so the station can compare idle and data reception.
+
 ## 0.12.0
 
 Serial `AP`, `APCH`, `JOIN`, and `WIFI` run a private SoftAP sweep. The Wi-Fi configuration for that sweep is stored in RAM. The saved access-point credentials in NVS are not replaced. `APCH` uses the public channel call on the SoftAP.

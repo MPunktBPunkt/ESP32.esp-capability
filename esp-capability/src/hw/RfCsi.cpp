@@ -776,4 +776,150 @@ void measureRfMatrix(cap::RfSample& out) {
     cap::writeRfSnapshot(out);
 }
 
+void printCsiHold(uint32_t durationMs) {
+    if (durationMs < 500) {
+        durationMs = 500;
+    }
+    if (durationMs > 4000) {
+        durationMs = 4000;
+    }
+    char err[32] = "";
+    if (!ensurePsram(err, sizeof(err)) || !arm(err, sizeof(err))) {
+        disarm();
+        Serial.printf("{\"cmd\":\"csih\",\"ok\":0,\"err\":\"%s\"}\n", err);
+        return;
+    }
+    cap::RfHold hold = {};
+    runWindow(hold, durationMs, false);
+
+    int32_t rssiMin = 0;
+    int32_t rssiMax = 0;
+    int32_t rssiSum = 0;
+    int noiseMin = 0;
+    int noiseMax = 0;
+    uint16_t lenMin = 0;
+    uint16_t lenMax = 0;
+    uint32_t inv = 0;
+    uint32_t sig[4] = {};
+    uint32_t cwb[2] = {};
+    uint32_t chanMis = 0;
+    uint8_t chan = 0;
+    uint32_t macMis = 0;
+    uint8_t mac[6] = {};
+    int64_t sum = 0;
+    uint64_t sumsq = 0;
+    int bmin = 0;
+    int bmax = 0;
+    int64_t headSum = 0;
+    uint32_t headN = 0;
+    int64_t bodySum = 0;
+    uint32_t bodyN = 0;
+    bool saw = false;
+    for (uint32_t i = 0; i < gPsramN; ++i) {
+        const Slot& slot = gPsram[i];
+        if (!saw) {
+            saw = true;
+            rssiMin = rssiMax = slot.rssi;
+            noiseMin = noiseMax = slot.noise;
+            lenMin = lenMax = slot.len;
+            chan = slot.channel;
+            memcpy(mac, slot.mac, 6);
+            bmin = 127;
+            bmax = -128;
+        }
+        if (slot.rssi < rssiMin) {
+            rssiMin = slot.rssi;
+        }
+        if (slot.rssi > rssiMax) {
+            rssiMax = slot.rssi;
+        }
+        rssiSum += slot.rssi;
+        if (slot.noise < noiseMin) {
+            noiseMin = slot.noise;
+        }
+        if (slot.noise > noiseMax) {
+            noiseMax = slot.noise;
+        }
+        if (slot.len < lenMin) {
+            lenMin = slot.len;
+        }
+        if (slot.len > lenMax) {
+            lenMax = slot.len;
+        }
+        if (slot.invalid != 0) {
+            ++inv;
+        }
+        if (slot.sig_mode < 4) {
+            ++sig[slot.sig_mode];
+        }
+        if (slot.cwb < 2) {
+            ++cwb[slot.cwb];
+        }
+        if (slot.channel != chan) {
+            ++chanMis;
+        }
+        if (memcmp(slot.mac, mac, 6) != 0) {
+            ++macMis;
+        }
+        const uint16_t n = slot.stored;
+        for (uint16_t b = 0; b < n; ++b) {
+            const int s = static_cast<int8_t>(slot.buf[b]);
+            sum += s;
+            sumsq += static_cast<uint64_t>(static_cast<int64_t>(s) * s);
+            if (s < bmin) {
+                bmin = s;
+            }
+            if (s > bmax) {
+                bmax = s;
+            }
+            if (b < 4) {
+                headSum += s;
+                ++headN;
+            } else {
+                bodySum += s;
+                ++bodyN;
+            }
+        }
+    }
+    cap::RfReg regs[cap::kRfRegMax];
+    int regN = 0;
+    const uint8_t unst = reread(regs, regN);
+    auto pick = [&](uint8_t block, uint8_t addr) -> int {
+        for (int i = 0; i < regN; ++i) {
+            if (regs[i].read && regs[i].block == block && regs[i].addr == addr && regs[i].host == 1) {
+                return regs[i].value;
+            }
+        }
+        return -1;
+    };
+    char regText[40];
+    snprintf(regText, sizeof(regText), "%02x,%02x,%02x,%02x,%02x,%02x,%02x,%02x,%02x", pick(0x62, 1) & 0xff,
+             pick(0x62, 5) & 0xff, pick(0x63, 3) & 0xff, pick(0x63, 4) & 0xff, pick(0x63, 5) & 0xff,
+             pick(0x66, 2) & 0xff, pick(0x66, 3) & 0xff, pick(0x66, 4) & 0xff, pick(0x66, 8) & 0xff);
+    char macText[18] = "";
+    if (saw) {
+        snprintf(macText, sizeof(macText), "%02x:%02x:%02x:%02x:%02x:%02x", mac[0], mac[1], mac[2], mac[3], mac[4],
+                 mac[5]);
+    }
+    Serial.printf(
+        "{\"cmd\":\"csih\",\"ok\":1,\"ms\":%lu,\"us\":%lld,\"cb\":%lu,\"drop\":%lu,\"bad\":%lu,\"trunc\":%lu,"
+        "\"n\":%lu,\"len_min\":%u,\"len_max\":%u,\"rssi_min\":%ld,\"rssi_max\":%ld,\"rssi_sum\":%ld,"
+        "\"noise_min\":%d,\"noise_max\":%d,\"inv\":%lu,\"sig0\":%lu,\"sig1\":%lu,\"sig3\":%lu,"
+        "\"cwb0\":%lu,\"cwb1\":%lu,\"chan\":%u,\"chan_mis\":%lu,\"mac\":\"%s\",\"mac_mis\":%lu,"
+        "\"bmin\":%d,\"bmax\":%d,\"sum\":%lld,\"sumsq\":%llu,\"hsum\":%lld,\"hn\":%lu,\"bsum\":%lld,\"bn\":%lu,"
+        "\"unst\":%u,\"r\":\"%s\"}\n",
+        static_cast<unsigned long>(durationMs), static_cast<long long>(hold.duration_us),
+        static_cast<unsigned long>(hold.callbacks), static_cast<unsigned long>(hold.drops),
+        static_cast<unsigned long>(hold.bad), static_cast<unsigned long>(hold.trunc),
+        static_cast<unsigned long>(gPsramN), lenMin, lenMax, static_cast<long>(rssiMin), static_cast<long>(rssiMax),
+        static_cast<long>(rssiSum), noiseMin, noiseMax, static_cast<unsigned long>(inv),
+        static_cast<unsigned long>(sig[0]), static_cast<unsigned long>(sig[1]), static_cast<unsigned long>(sig[3]),
+        static_cast<unsigned long>(cwb[0]), static_cast<unsigned long>(cwb[1]), chan,
+        static_cast<unsigned long>(chanMis), macText, static_cast<unsigned long>(macMis), saw ? bmin : 0,
+        saw ? bmax : 0, static_cast<long long>(sum), static_cast<unsigned long long>(sumsq),
+        static_cast<long long>(headSum), static_cast<unsigned long>(headN), static_cast<long long>(bodySum),
+        static_cast<unsigned long>(bodyN), unst, regText);
+    disarm();
+}
+
 }  // namespace caphw

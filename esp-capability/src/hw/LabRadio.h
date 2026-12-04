@@ -12,4 +12,7 @@ void labSetChannel(int channel);
 void labJoinSweep();
 void labPrintWifi();
 
+/** SoftAP only. Sends ordinary UDP datagrams. Does not call a PHY test TX. */
+void labBurst(int count);
+
 }  // namespace caphw

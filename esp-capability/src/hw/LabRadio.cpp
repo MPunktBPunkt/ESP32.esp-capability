@@ -4,9 +4,15 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 
 #include <WiFi.h>
+#include <esp_netif.h>
 #include <esp_wifi.h>
+#include <lwip/sockets.h>
+
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
 
 namespace caphw {
 namespace {
@@ -111,6 +117,42 @@ void labPrintWifi() {
         "{\"cmd\":\"wifi\",\"role\":\"sta\",\"assoc\":%u,\"channel\":%u,\"second\":%u,\"bandwidth\":%u,\"ap_bandwidth\":%u,"
         "\"rssi\":%d,\"bssid\":\"%s\",\"ssid\":\"%s\"}\n",
         assoc ? 1u : 0u, primary, static_cast<unsigned>(second), bw == WIFI_BW_HT40 ? 40u : 20u, apBw, rssi, bssid, ssid);
+}
+
+void labBurst(int count) {
+    if (count < 1) {
+        count = 1;
+    }
+    if (count > 80) {
+        count = 80;
+    }
+    esp_netif_t* netif = esp_netif_get_handle_from_ifkey("WIFI_AP_DEF");
+    esp_netif_ip_info_t info = {};
+    if (netif == nullptr || esp_netif_get_ip_info(netif, &info) != ESP_OK || info.ip.addr == 0) {
+        Serial.println("{\"cmd\":\"bcast\",\"ok\":0,\"err\":-1}");
+        return;
+    }
+    const int fd = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+    if (fd < 0) {
+        Serial.println("{\"cmd\":\"bcast\",\"ok\":0,\"err\":-2}");
+        return;
+    }
+    const int yes = 1;
+    setsockopt(fd, SOL_SOCKET, SO_BROADCAST, &yes, sizeof(yes));
+    sockaddr_in dest = {};
+    dest.sin_family = AF_INET;
+    dest.sin_port = htons(9);
+    dest.sin_addr.s_addr = info.ip.addr | ~info.netmask.addr;
+    const char payload[] = "cap-path-burst";
+    int sent = 0;
+    for (int i = 0; i < count; ++i) {
+        if (sendto(fd, payload, sizeof(payload) - 1, 0, reinterpret_cast<sockaddr*>(&dest), sizeof(dest)) > 0) {
+            ++sent;
+        }
+        vTaskDelay(pdMS_TO_TICKS(15));
+    }
+    close(fd);
+    Serial.printf("{\"cmd\":\"bcast\",\"ok\":1,\"sent\":%d,\"ask\":%d}\n", sent, count);
 }
 
 }  // namespace caphw
