@@ -230,6 +230,17 @@ int main() {
     expect(cap::classifyI2sRx(rx, evidence) == cap::Result::Partial, "failed width is partial");
     expect(strcmp(evidence.reason, "format_step_failed") == 0, "format step reason");
 
+    rx.step_count = 6;
+    for (unsigned i = 0; i < 6; ++i) {
+        rx.steps[i] = rx.steps[0];
+        rx.steps[i].configured_hz = 48000;
+        rx.steps[i].data_bits = 16;
+        rx.steps[i].slots = i == 5 ? 1 : 2;
+    }
+    expect(cap::classifyI2sRx(rx, evidence) == cap::Result::Pass, "six rx steps still pass");
+    expect(strstr(evidence.measurement_json, "\"slots\":1") != 0, "mono step is in the measurement");
+    expect(evidence.measurement_json[strlen(evidence.measurement_json) - 1] == '}', "rx measurement closed");
+
     cap::TimerSample timerNone = {};
     expect(cap::classifyTimer(timerNone, evidence) == cap::Result::Unknown, "timer not run");
     expect(strcmp(evidence.classification, "UNKNOWN") == 0, "timer absence is unknown");

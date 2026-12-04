@@ -155,7 +155,7 @@ bool i2sRxStepStable(const I2sRxStep& step) {
 
 Result classifyI2sRx(const I2sRxSample& sample, Evidence& evidence) {
     evidenceClear(evidence);
-    static char measurement[1200];
+    static char measurement[1270];
     unsigned n = 0;
     n += static_cast<unsigned>(snprintf(
         measurement + n, sizeof(measurement) - n,
@@ -174,7 +174,7 @@ Result classifyI2sRx(const I2sRxSample& sample, Evidence& evidence) {
         if (i2sRxStepStable(step)) {
             ++stable;
         }
-        if (n + 180 >= sizeof(measurement)) {
+        if (n + 160 >= sizeof(measurement)) {
             break;
         }
         const int64_t meas = measuredBps(step);
