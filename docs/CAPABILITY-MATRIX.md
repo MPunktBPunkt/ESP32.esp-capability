@@ -4,7 +4,7 @@ Traceability only: audit claim → evidence → firmware test → this repositor
 
 This file is not a second knowledge base. Statements live in [technology-audit](https://github.com/MPunktBPunkt/technology-audit). A row here does not promote a claim.
 
-Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. `SYSTEM.INFO`, `SYSTEM.CLOCK`, and `SYSTEM.TIMER` ran once on `.88` under image `0.2.0` / `7e563344876d`. That board was restored to ESP32.esp-iq `0.3.4`.
+Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. A row is MEASURED here only when `docs/evidence/` has the captured JSON. Gate 0 (`0.2.0` / `7e563344876d`) and Gate 1 (`0.3.0` / `79a400f053ad`) each ran on `.88` and the board was restored to ESP32.esp-iq `0.3.4` afterwards. An I2S row is not a CAP16, IQ, or RF row.
 
 | Capability | Audit status | Evidence | Firmware test | Target | This repo |
 |------------|--------------|----------|---------------|--------|-----------|
@@ -31,3 +31,13 @@ Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status
 | XTAL, APB, and CPU from `esp_clk_tree` | MEASURED API values | same directory | `SYSTEM.CLOCK` | `.88` | 40 / 80 / 240 MHz reported. Not an external count |
 | GPTimer against `esp_timer` for ~100 ms | MEASURED on-chip | same directory | `SYSTEM.TIMER` | `.88` | error 9 counts at 1 MHz. Not a sample rate |
 | OTA via base `OtaService` | infrastructure present | hub base, not remeasured here | — | family | not a capability |
+| I2S `i2s_channel` API in core 3.3.11 / IDF v5.5.5 | FACT | `docs/I2S-DMA.md` | `PERIPHERAL.I2S` | this tree | present. Legacy `driver/i2s.h` is unused |
+| I2S0 standard init, pins unused | MEASURED | `docs/evidence/2026-12-04-gate1-i2s-88` | `PERIPHERAL.I2S` | `.88` | init, write, and return. Two runs PASS. No pad routed |
+| Driver DMA buffer pool | MEASURED | same directory | `PERIPHERAL.I2S` | `.88` | 6 descriptors, 240 frames, 5760 bytes from `i2s_channel_get_info` |
+| DMA ISR completions counted | NOT_TESTED | same directory | `PERIPHERAL.I2S` | `.88` | callback not registered. `dma_sent` stays 0 |
+| TX write paced at 8 / 16 / 48 kHz | MEASURED | same directory | `PERIPHERAL.I2S` | `.88` | write duration within 0.1% of the configured byte rate. Not a pin measurement |
+| I2S data integrity | NOT_TESTED | same directory | `PERIPHERAL.I2S` | `.88` | no readback |
+| External I2S loopback | NOT_TESTED | same directory | `PERIPHERAL.I2S` | — | no wiring |
+| Highest rate this ladder ran | MEASURED | same directory | `PERIPHERAL.I2S` | `.88` | 48000 Hz configured. measured 192045 and 192047 B/s |
+| Maximum hardware I2S rate | UNKNOWN | — | — | S3 | the ladder stopped at its planned 48 kHz step |
+| IQ or RF sampling from this I2S run | UNKNOWN | — | — | — | does not prove CAP16 or 80 MS/s |

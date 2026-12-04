@@ -96,4 +96,4 @@ OTA and the web shell stay in `src/core`. A test must not require OTA.
 
 ## First vertical slice, not built
 
-`RUN LOOP.TONE` is still the right end-to-end proof, on the evidenced two-board path (`.89` TX, `.88` CAP16), with FFT, peak, SNR, frequency error, saturation, and JSONL. It is not a single-chip fact, and it is not in 0.2.0. Gate 0 boot on `.88` is recorded in `docs/evidence/2026-12-04-gate0-88`. The board was returned to iq `0.3.4`.
+`RUN LOOP.TONE` is still the right end-to-end proof, on the evidenced two-board path (`.89` TX, `.88` CAP16), with FFT, peak, SNR, frequency error, saturation, and JSONL. It is not a single-chip fact, and it is not in 0.2.0. Gate 0 boot on `.88` is recorded in `docs/evidence/2026-12-04-gate0-88`. The pin-free I2S run is `docs/evidence/2026-12-04-gate1-i2s-88`. Neither run is `LOOP.TONE`. The board was returned to iq `0.3.4`.

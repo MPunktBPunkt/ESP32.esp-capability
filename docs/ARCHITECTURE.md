@@ -25,6 +25,7 @@ ESP32.esp-capability
 - Test registry and the result names.
 - `SYSTEM.INFO`, which classifies an identity struct the adapter already filled.
 - `SYSTEM.CLOCK` and `SYSTEM.TIMER`, which classify samples the adapter collected. The engine does not touch the clock tree or a timer itself.
+- `PERIPHERAL.I2S`, which classifies an `I2sSample` the adapter already filled. The engine does not call I2S.
 - JSON evidence. `audit_refs` points at an existing audit. It does not copy the claim.
 
 ## What is only in the adapter
@@ -33,10 +34,11 @@ ESP32.esp-capability
 - Serial line reader, HTTP routes, and the Capability tab.
 - Reading chip model, Wi-Fi MAC, flash size, and PSRAM through the ESP Arduino API and copying them into `cap::Identity`.
 - `src/hw/OnChip.cpp`: `esp_clk_tree_src_get_freq_hz` and one GPTimer window. Those calls stay out of the engine.
+- `src/hw/I2sDma.cpp`: one pin-free I2S0 TX channel through `i2s_channel`. That call stays out of the engine.
 
-## What is not in 0.2.0
+## What is still not implemented
 
-RX, TX, IQ, PLL, BLE, and 802.15.4 are not implemented. There is no IQ measurement primitive and no direct register access. Those paths stay in ESP32.esp-iq and in technology-audit until a later gate ports a proven sequence behind a hardware adapter.
+RX, RF TX, IQ, PLL, BLE, and 802.15.4 are not implemented. There is no IQ measurement primitive and no direct register access. The I2S test does not stand in for those paths. They stay in ESP32.esp-iq and in technology-audit until a later gate ports a proven sequence behind a hardware adapter.
 
 ## Two runtimes, one engine
 
@@ -44,7 +46,7 @@ Standalone is this sketch: USB, serial, the base web UI, and the capability modu
 
 ## Evidence
 
-Firmware writes `esp-capability.evidence.v2`. `original_firmware` in that object stays null; the campaign note names the image that was replaced. technology-audit remains the knowledge base (`claims.yaml`, `evidence.md`, evidence ids `EVID-…`). A firmware record becomes audit evidence only when a later audit cites the captured file. This repository does not store claims. The `.88` gate-0 capture is `docs/evidence/2026-12-04-gate0-88`.
+Firmware writes `esp-capability.evidence.v2`. `original_firmware` in that object stays null; the campaign note names the image that was replaced. technology-audit remains the knowledge base (`claims.yaml`, `evidence.md`, evidence ids `EVID-…`). A firmware record becomes audit evidence only when a later audit cites the captured file. This repository does not store claims. The `.88` gate-0 capture is `docs/evidence/2026-12-04-gate0-88`. The pin-free I2S capture is `docs/evidence/2026-12-04-gate1-i2s-88`.
 
 ## Loopback shape already in the audit
 

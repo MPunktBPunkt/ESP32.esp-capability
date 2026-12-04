@@ -6,7 +6,8 @@ Pin-free I2S DMA write. Not an IQ or RF result.
 
 - `PERIPHERAL.I2S` uses the IDF `i2s_channel` driver on I2S0, Philips 16-bit stereo, GPIOs unused.
 - The ladder is 8 kHz, then 16 kHz, then 48 kHz, and it stops when a step is not paced.
-- `meas_Bps` is the byte rate after the DMA pool. `integrity` and `loopback` stay `NOT_TESTED` unless a later run actually checks them.
+- `meas_Bps` is `bytes_written` over the write duration. `integrity` and `loopback` stay `NOT_TESTED`. The DMA pool size is reported separately.
+- Image `79a400f053ad` ran `SYSTEM.INFO` and `PERIPHERAL.I2S` twice on `.88`. The board was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate1-i2s-88`.
 - Each `i2s_channel_write` is one DMA buffer with an 80 ms cap, so a buffer that is not returned cannot stall the step for the whole transfer.
 
 ## 0.2.0
