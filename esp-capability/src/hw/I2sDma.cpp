@@ -11,26 +11,6 @@
 namespace caphw {
 namespace {
 
-struct DmaCount {
-    volatile uint32_t sent;
-    volatile uint32_t ovf;
-};
-
-DmaCount gCount;
-
-bool IRAM_ATTR onSent(i2s_chan_handle_t, i2s_event_data_t* event, void* ctx) {
-    DmaCount* count = static_cast<DmaCount*>(ctx);
-    if (event != 0) {
-        count->sent += static_cast<uint32_t>(event->size);
-    }
-    return false;
-}
-
-bool IRAM_ATTR onOverflow(i2s_chan_handle_t, i2s_event_data_t*, void* ctx) {
-    static_cast<DmaCount*>(ctx)->ovf += 1;
-    return false;
-}
-
 void copyErr(char* dst, unsigned cap, esp_err_t err) {
     if (cap == 0 || dst[0] != 0) {
         return;
@@ -146,9 +126,8 @@ void runStep(i2s_chan_handle_t tx, uint8_t* buf, uint32_t hz, cap::I2sSample& ou
 
     // One DMA buffer per call. A missed completion must cost one short timeout,
     // not the timeout times the number of buffers in a single write.
-    gCount.sent = 0;
-    gCount.ovf = 0;
-    const uint32_t sent_before = gCount.sent;
+    // on_sent is not registered: with I2S_ISR_IRAM_SAFE the previous callback
+    // rebooted the chip. Pacing of writes past the DMA pool is the DMA evidence.
     uint32_t wrote_total = 0;
     bool write_ok = true;
     const int64_t t0 = esp_timer_get_time();
@@ -173,8 +152,7 @@ void runStep(i2s_chan_handle_t tx, uint8_t* buf, uint32_t hz, cap::I2sSample& ou
     }
     step.duration_us = t1 - t0;
     step.bytes_written = wrote_total;
-    step.dma_bytes_sent = gCount.sent - sent_before;
-    step.error_count += gCount.ovf;
+    step.dma_bytes_sent = 0;
     step.write_ok = write_ok;
 
     const esp_err_t dis = i2s_channel_disable(tx);
@@ -223,14 +201,6 @@ void measureI2sDma(cap::I2sSample& out) {
             break;
         }
         if (!inited) {
-            i2s_event_callbacks_t cb = {};
-            cb.on_sent = onSent;
-            cb.on_send_q_ovf = onOverflow;
-            err = i2s_channel_register_event_callback(tx, &cb, &gCount);
-            if (err != ESP_OK) {
-                copyErr(out.api_error, sizeof(out.api_error), err);
-                break;
-            }
             inited = true;
             out.init_ok = true;
         }

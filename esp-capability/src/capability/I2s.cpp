@@ -33,19 +33,21 @@ void copyMeas(Evidence& ev, const char* json) {
 
 }  // namespace
 
-bool i2sStepStable(const I2sStep& step, uint32_t dma_buf_bytes) {
+bool i2sStepStable(const I2sStep& step, uint32_t dma_buf_bytes, bool callback_used) {
     if (!step.ran || !step.write_ok || step.error_count != 0 || dma_buf_bytes == 0) {
         return false;
     }
-    if (step.bytes_written <= dma_buf_bytes || step.dma_bytes_sent == 0) {
+    if (step.bytes_written <= dma_buf_bytes) {
         return false;
     }
-    const uint32_t slack = dma_buf_bytes;
-    if (step.dma_bytes_sent > step.bytes_written + slack) {
-        return false;
-    }
-    if (step.dma_bytes_sent + dma_buf_bytes < step.bytes_written) {
-        return false;
+    if (callback_used) {
+        const uint32_t slack = dma_buf_bytes;
+        if (step.dma_bytes_sent == 0 || step.dma_bytes_sent > step.bytes_written + slack) {
+            return false;
+        }
+        if (step.dma_bytes_sent + dma_buf_bytes < step.bytes_written) {
+            return false;
+        }
     }
     return rateClose(measuredBps(step, dma_buf_bytes), step.configured_Bps);
 }
@@ -58,17 +60,18 @@ Result classifyI2s(const I2sSample& sample, Evidence& evidence) {
         measurement + n, sizeof(measurement) - n,
         "{\"api\":\"i2s_channel\",\"port\":0,\"mode\":\"std_philips\",\"data_bits\":16,"
         "\"slots\":2,\"gpio\":\"unused\",\"loopback\":\"NOT_TESTED\",\"integrity\":\"NOT_TESTED\","
-        "\"dma_desc\":%u,\"dma_frame\":%u,\"dma_bytes\":%u,\"clk_src\":%u,\"sclk_hz\":%u,"
+        "\"dma_desc\":%u,\"dma_frame\":%u,\"dma_bytes\":%u,\"dma_isr\":\"%s\",\"clk_src\":%u,\"sclk_hz\":%u,"
         "\"heap_before\":%u,\"heap_after\":%u,\"steps\":[",
         static_cast<unsigned>(sample.dma_desc_num), static_cast<unsigned>(sample.dma_frame_num),
-        static_cast<unsigned>(sample.dma_buf_bytes), static_cast<unsigned>(sample.clk_src),
+        static_cast<unsigned>(sample.dma_buf_bytes), sample.callback_used ? "hooked" : "not_hooked",
+        static_cast<unsigned>(sample.clk_src),
         static_cast<unsigned>(sample.driver_sclk_hz), static_cast<unsigned>(sample.heap_before),
         static_cast<unsigned>(sample.heap_after)));
 
     unsigned stable = 0;
     for (unsigned i = 0; i < sample.step_count && i < 3; ++i) {
         const I2sStep& step = sample.steps[i];
-        const bool ok = i2sStepStable(step, sample.dma_buf_bytes);
+        const bool ok = i2sStepStable(step, sample.dma_buf_bytes, sample.callback_used);
         if (ok) {
             ++stable;
         }
@@ -91,8 +94,8 @@ Result classifyI2s(const I2sSample& sample, Evidence& evidence) {
     }
 
     const char* note =
-        "I2S0 TX DMA, GPIOs unused, no pin loopback. meas_Bps is paced bytes over write time. "
-        "Not a pin, sample-rate, or RF result. Integrity NOT_TESTED.";
+        "I2S0 TX, GPIOs unused. DMA ISR not hooked. meas_Bps is paced bytes over write time. "
+        "Not a pin or RF result. Integrity NOT_TESTED.";
 
     Result result = Result::Unknown;
     const char* classification = "UNKNOWN";
@@ -104,7 +107,8 @@ Result classifyI2s(const I2sSample& sample, Evidence& evidence) {
     } else if (sample.step_count == 0) {
         reason = sample.api_error[0] ? sample.api_error : "i2s_not_run";
     } else if (stable == 0) {
-        if (sample.steps[0].dma_bytes_sent == 0 && sample.steps[0].error_count == 0) {
+        if (sample.callback_used && sample.steps[0].dma_bytes_sent == 0 &&
+            sample.steps[0].error_count == 0) {
             reason = "dma_callback_silent";
             note = "No on_sent bytes during the write. DMA use was not shown.";
         } else {

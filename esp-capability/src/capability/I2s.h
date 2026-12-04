@@ -34,13 +34,15 @@ struct I2sSample {
     uint32_t clk_src;
     uint32_t heap_before;
     uint32_t heap_after;
+    /** True only if on_sent was registered. This image leaves it false. */
+    bool callback_used;
     char api_error[40];
     I2sStep steps[3];
     unsigned step_count;
 };
 
 /** True when this step's write was paced by the DMA callback and the sample clock. */
-bool i2sStepStable(const I2sStep& step, uint32_t dma_buf_bytes);
+bool i2sStepStable(const I2sStep& step, uint32_t dma_buf_bytes, bool callback_used = false);
 
 Result classifyI2s(const I2sSample& sample, Evidence& evidence);
 

@@ -139,6 +139,7 @@ int main() {
     expect(strstr(json, "\"meas_Bps\":32000") != 0, "measured byte rate");
     expect(strstr(json, "\"cfg_Bps\":32000") != 0, "configured byte rate");
     expect(strstr(json, "\"integrity\":\"NOT_TESTED\"") != 0, "pass still has no integrity");
+    expect(strstr(json, "\"dma_isr\":\"not_hooked\"") != 0, "dma isr not hooked");
 
     i2s.steps[0].duration_us = 100000;
     expect(cap::classifyI2s(i2s, evidence) == cap::Result::Fail, "fast write is not a pass");
@@ -156,6 +157,7 @@ int main() {
     expect(strcmp(evidence.reason, "later_rate_unstable") == 0, "later rate reason");
 
     i2s.step_count = 1;
+    i2s.callback_used = true;
     i2s.steps[0].dma_bytes_sent = 0;
     expect(cap::classifyI2s(i2s, evidence) == cap::Result::Unknown, "silent dma callback is unknown");
     expect(strcmp(evidence.reason, "dma_callback_silent") == 0, "silent dma reason");

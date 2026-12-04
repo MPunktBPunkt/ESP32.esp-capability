@@ -16,7 +16,7 @@ Checked against Arduino-ESP32 3.3.11, the core this sketch builds with. Gate 0 r
 | DMA | Not a separate call. `i2s_chan_config_t.dma_desc_num` and `dma_frame_num` are the DMA buffers. `i2s_channel_get_info` returns `total_dma_buf_size` once they exist. The test asks for 6 descriptors of 240 stereo frames. |
 | Clock | `I2S_CLK_SRC_DEFAULT` on this S3 header is `PLL_F160M`. Helper fields are `sample_rate_hz`, `mclk_multiple` 256, `bclk_div` 8. `sclk_hz` and `bclk_hz` in the channel info are driver-reported, not an external count. |
 | Format | Standard Philips, 16-bit, stereo, both slots. Byte rate used for comparison is `sample_rate_hz * 4`. |
-| Callback | `on_sent` and `on_send_q_ovf`. `sdkconfig` sets `CONFIG_I2S_ISR_IRAM_SAFE`, so those callbacks are `IRAM_ATTR` and only increment counters. |
+| Callback | `sdkconfig` sets `CONFIG_I2S_ISR_IRAM_SAFE`. The image that registered `on_sent` rebooted during the test. No panic text was captured. This test does not register a callback. |
 | Pins | All five pins are `I2S_GPIO_UNUSED`. No pad is routed. External loopback is not wired. |
 
 ## What one run is allowed to say
