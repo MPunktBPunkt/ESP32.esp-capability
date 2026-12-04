@@ -127,43 +127,55 @@ void runStep(i2s_chan_handle_t tx, uint8_t* buf, uint32_t hz, cap::I2sSample& ou
     }
     out.enabled = true;
 
-    uint32_t bytes = step.configured_Bps * 3 / 10 + out.dma_buf_bytes;
-    bytes &= ~3u;
-    if (bytes < out.dma_buf_bytes + 4) {
-        bytes = (out.dma_buf_bytes + 7) & ~3u;
+    uint32_t chunk = 960;
+    if (out.dma_desc_num > 0 && out.dma_buf_bytes / out.dma_desc_num >= 4) {
+        chunk = (out.dma_buf_bytes / out.dma_desc_num) & ~3u;
     }
-    if (bytes > 65532) {
-        bytes = 65532;
+    if (chunk < 4) {
+        chunk = 4;
     }
-    fillPattern(buf, bytes);
+    if (chunk > 2048) {
+        chunk = 2048;
+    }
+    uint32_t target = step.configured_Bps / 5 + out.dma_buf_bytes;
+    target = target / chunk * chunk;
+    if (target < chunk) {
+        target = chunk;
+    }
+    fillPattern(buf, chunk);
 
-    const uint32_t paced = bytes > out.dma_buf_bytes ? bytes - out.dma_buf_bytes : bytes;
-    const uint32_t expect_ms =
-        step.configured_Bps == 0 ? 1000
-                                 : static_cast<uint32_t>((static_cast<uint64_t>(paced) * 1000) /
-                                                         step.configured_Bps);
-    const uint32_t timeout_ms = expect_ms * 3 + 400;
-
+    // One DMA buffer per call. A missed completion must cost one short timeout,
+    // not the timeout times the number of buffers in a single write.
     gCount.sent = 0;
     gCount.ovf = 0;
     const uint32_t sent_before = gCount.sent;
-    size_t wrote = 0;
+    uint32_t wrote_total = 0;
+    bool write_ok = true;
     const int64_t t0 = esp_timer_get_time();
-    const esp_err_t wr = i2s_channel_write(tx, buf, bytes, &wrote, timeout_ms);
-    const int64_t t1 = esp_timer_get_time();
-    const uint32_t sent_after = gCount.sent;
-
-    step.duration_us = t1 - t0;
-    step.bytes_written = static_cast<uint32_t>(wrote);
-    step.dma_bytes_sent = sent_after - sent_before;
-    step.error_count = gCount.ovf;
-    step.write_ok = wr == ESP_OK && wrote == bytes;
-    if (!step.write_ok) {
-        step.error_count += 1;
-        if (wr != ESP_OK) {
-            copyErr(out.api_error, sizeof(out.api_error), wr);
+    const int64_t deadline = t0 + 800000;
+    while (wrote_total + chunk <= target && esp_timer_get_time() < deadline) {
+        size_t wrote = 0;
+        const esp_err_t wr = i2s_channel_write(tx, buf, chunk, &wrote, 80);
+        wrote_total += static_cast<uint32_t>(wrote);
+        if (wr != ESP_OK || wrote != chunk) {
+            write_ok = false;
+            step.error_count += 1;
+            if (wr != ESP_OK) {
+                copyErr(out.api_error, sizeof(out.api_error), wr);
+            }
+            break;
         }
     }
+    const int64_t t1 = esp_timer_get_time();
+    if (write_ok && wrote_total != target) {
+        write_ok = false;
+        step.error_count += 1;
+    }
+    step.duration_us = t1 - t0;
+    step.bytes_written = wrote_total;
+    step.dma_bytes_sent = gCount.sent - sent_before;
+    step.error_count += gCount.ovf;
+    step.write_ok = write_ok;
 
     const esp_err_t dis = i2s_channel_disable(tx);
     if (dis == ESP_OK) {
@@ -195,7 +207,7 @@ void measureI2sDma(cap::I2sSample& out) {
         return;
     }
 
-    uint8_t* buffer = static_cast<uint8_t*>(malloc(65536));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(4096));
     if (buffer == 0) {
         const char* msg = "no_mem";
         for (unsigned i = 0; msg[i] != 0 && i + 1 < sizeof(out.api_error); ++i) {

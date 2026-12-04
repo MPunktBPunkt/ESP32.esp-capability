@@ -23,6 +23,8 @@ Checked against Arduino-ESP32 3.3.11, the core this sketch builds with. Gate 0 r
 
 `meas_Bps` is `(bytes_written - dma_buf_bytes) / write_duration`. The first pool of DMA buffers returns from `i2s_channel_write` before the peripheral has shifted them out, so those bytes are not counted as paced.
 
+Each call writes one DMA buffer and waits at most 80 ms. A single write of the whole transfer is not used: a missed completion would otherwise repeat that timeout once per buffer. The step also stops after 800 ms.
+
 `dma_sent` is the `on_sent` byte count during that write. It shows that the DMA ISR ran. It is not a capture of the pin.
 
 Data integrity is `NOT_TESTED`. Nothing reads the buffer back. A counter written into the TX buffer is not a checked sequence.
