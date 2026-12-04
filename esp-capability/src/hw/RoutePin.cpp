@@ -86,14 +86,15 @@ void measureRoute(cap::RouteSample& out) {
             gpio_set_direction(kPin, GPIO_MODE_INPUT);
             gpio_set_pull_mode(kPin, GPIO_FLOATING);
         } else if (kSpec[i].drive == 0) {
-            gpio_set_direction(kPin, GPIO_MODE_OUTPUT);
+            gpio_set_direction(kPin, GPIO_MODE_INPUT_OUTPUT);
             gpio_set_level(kPin, 0);
         } else if (kSpec[i].drive == 1) {
-            gpio_set_direction(kPin, GPIO_MODE_OUTPUT);
+            gpio_set_direction(kPin, GPIO_MODE_INPUT_OUTPUT);
             gpio_set_level(kPin, 1);
         } else {
-            gpio_set_direction(kPin, GPIO_MODE_OUTPUT);
+            gpio_set_direction(kPin, GPIO_MODE_INPUT_OUTPUT);
             esp_rom_gpio_connect_out_signal(kPin, kSpec[i].idx, false, false);
+            gpio_input_enable(kPin);
         }
         sampleLevel(probe, 200000);
         releasePin();

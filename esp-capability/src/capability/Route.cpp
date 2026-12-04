@@ -36,7 +36,7 @@ bool levelHolds(const RouteProbe& probe, bool wantHigh) {
 }  // namespace
 
 Result classifyRoute(const RouteSample& sample, Evidence& evidence) {
-    char measurement[1100];
+    char measurement[1280];
     unsigned n = 0;
     n += static_cast<unsigned>(snprintf(measurement + n, sizeof(measurement) - n,
                                          "{\"eng\":\"route\",\"pin\":%d,\"rel\":%u,\"n\":%d,\"p\":[", sample.pin,
@@ -44,9 +44,10 @@ Result classifyRoute(const RouteSample& sample, Evidence& evidence) {
     for (int i = 0; i < sample.count && i < kRouteProbes && n + 80 < sizeof(measurement); ++i) {
         const RouteProbe& probe = sample.probes[i];
         n += static_cast<unsigned>(snprintf(
-            measurement + n, sizeof(measurement) - n, "%s{\"id\":\"%s\",\"idx\":%u,\"s\":%lu,\"e\":%lu,\"hi\":%lu}",
-            i == 0 ? "" : ",", probe.name, probe.idx, static_cast<unsigned long>(probe.samples),
-            static_cast<unsigned long>(probe.edges), static_cast<unsigned long>(probe.high)));
+            measurement + n, sizeof(measurement) - n,
+            "%s{\"id\":\"%s\",\"idx\":%u,\"s\":%lu,\"e\":%lu,\"hi\":%lu,\"a\":%d,\"z\":%d}", i == 0 ? "" : ",",
+            probe.name, probe.idx, static_cast<unsigned long>(probe.samples), static_cast<unsigned long>(probe.edges),
+            static_cast<unsigned long>(probe.high), probe.first, probe.last));
     }
     if (n + 2 < sizeof(measurement)) {
         snprintf(measurement + n, sizeof(measurement) - n, "]}");
