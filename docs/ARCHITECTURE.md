@@ -1,0 +1,49 @@
+# Architecture
+
+Capability engine and ESP-Hub are different things. The engine classifies a test and writes evidence. The hub is the runtime that boots, serves the web UI, and registers one module.
+
+```text
+ESP32.esp-capability
+│
+├── src/capability          Capability engine (no hub headers, no MMIO)
+│   ├── registry            RUN <TEST>
+│   ├── classification      PASS FAIL PARTIAL UNKNOWN NOT_TESTED REJECTED
+│   └── evidence            one JSON object, esp-capability.evidence.v1
+│
+├── src/adapter             ESP-Hub BaseModule
+│   ├── serial              RUN <TEST> → one JSONL line
+│   ├── HTTP                /api/capability/tests  /api/capability/run
+│   └── UiTab               existing hub tab registry
+│
+├── src/core                vendored esp-hub-base 1.12.0 (BASE_SYNC)
+│
+└── deployment              USB flash and OTA come from the base, not from a test
+```
+
+## What is in the engine
+
+- Test registry and the result names.
+- `SYSTEM.INFO`, which classifies an identity struct the adapter already filled.
+- JSON evidence. `audit_refs` points at an existing audit. It does not copy the claim.
+
+## What is only in the adapter
+
+- `ESPHUB_ENABLE_CAPABILITY` registration in the sketch.
+- Serial line reader, HTTP routes, and the Capability tab.
+- Reading chip model, Wi-Fi MAC, flash size, and PSRAM through the ESP Arduino API and copying them into `cap::Identity`.
+
+## What is not in 0.1.0
+
+RX, TX, IQ, PLL, BLE, and 802.15.4 are not implemented. There is no measurement primitive and no direct register access. Those paths stay in ESP32.esp-iq and in technology-audit until a later gate ports a proven sequence behind a hardware adapter.
+
+## Two runtimes, one engine
+
+Standalone is this sketch: USB, serial, the base web UI, and the capability module. The hub-module mode is the same module, left unregistered when `ESPHUB_ENABLE_CAPABILITY` is 0. There is no second module framework.
+
+## Evidence
+
+Firmware writes `esp-capability.evidence.v1`. technology-audit remains the knowledge base (`claims.yaml`, `evidence.md`, evidence ids `EVID-…`). A firmware record becomes audit evidence only when a later audit cites the captured file. This repository does not store claims.
+
+## Loopback shape already in the audit
+
+The evidenced TX→RX path is two boards: `.89` transmits, `.88` captures CAP16. A single-chip loopback is not that result. `RUN LOOP.TONE` is specified, not built.

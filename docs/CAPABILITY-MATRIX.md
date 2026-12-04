@@ -1,0 +1,30 @@
+# Capability matrix
+
+Traceability only: audit claim → evidence → firmware test → this repository's measurement state.
+
+This file is not a second knowledge base. Statements live in [technology-audit](https://github.com/MPunktBPunkt/technology-audit). A row here does not promote a claim.
+
+Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status column is the claim status. Firmware results in this repository are **NOT_TESTED** until a captured run exists. `SYSTEM.INFO` is implemented and host-classified; it has not been executed on hardware.
+
+| Capability | Audit status | Evidence | Firmware test | Target | This repo |
+|------------|--------------|----------|---------------|--------|-----------|
+| CAP16 snapshot, CRC-valid, lab `.88` | FACT | A-2026-121 `C-IQ-008`; A-2026-125 `C-IQMOD-012` `C-IQMOD-013` | `RX.CAP16` | S3 | NOT_TESTED, not implemented |
+| Rates 80 / 40 / 16 MS/s | FACT | A-2026-127 `C-RX-001` | `RX.CAP16` | S3 | NOT_TESTED |
+| Trusted relative span ±5 MHz, clean frames | FACT | A-2026-127 `C-RX-005` | `RX.FFT` | S3 | NOT_TESTED |
+| Full ±40 MHz as trusted span | REJECTED | A-2026-127 `C-RX-011` | — | S3 | do not implement |
+| Absolute RF Hz or dBm | UNKNOWN | A-2026-127 `C-RX-010`; A-2026-125 `C-IQMOD-039` | — | S3 | do not claim |
+| IQCAP host contract `(I,-Q)` int8 | FACT | A-2026-125 `C-IQMOD-004` `C-IQMOD-015` | host, not this firmware | host | stays in ESP32.esp-iq |
+| Wi-Fi tone TX, relative baseband | FACT | A-2026-123 `C-TX-002`; A-2026-128 `C-WFM-001` | `TX.TONE` | S3 | NOT_TESTED |
+| Narrowband IQ burst TX after NCO clear | FACT | A-2026-123 `C-TX-014` `C-TX-016`; A-2026-128 `C-WFM-008` | `TX.IQ` | S3 | NOT_TESTED |
+| Polar PHY TX as measured RF | REJECTED | A-2026-128 `C-WFM-010` | — | S3 | not a capability |
+| Continuous ~80 MS/s host IQ stream, RX or TX | REJECTED | A-2026-127 `C-RX-009`; A-2026-128 `C-WFM-009` | — | — | do not build |
+| Two-board TX → independent CAP16, relative BB | FACT | A-2026-123 `C-TX-003`; A-2026-128 `C-WFM-001` | `LOOP.TONE` | `.89` TX, `.88` RX | NOT_TESTED |
+| Same-chip TX and RX loopback | not established | A-2026-135 `C-S3PLL-013` (shared `set_chanfreq`, not an absolute calibrator) | `LOOP.TONE` | one S3 | UNKNOWN, do not treat as the evidenced path |
+| PLL/regi2c bytes after existing tune commands | FACT as bytes read | A-2026-136 `C-RFPLL-004`; A-2026-138 `C-138-006`; A-2026-139 `C-139-001` | `PLL.READ` | S3 | NOT_TESTED; read-only later |
+| Absolute LO, VCO, PFD, capacitor meaning | UNKNOWN | A-2026-135 `C-S3PLL-014`; A-2026-136 `C-RFPLL-008` `C-RFPLL-009`; A-2026-139 `C-139-005` | — | S3 | do not promote by code |
+| Controlled BLE 1M GFSK to CRC-valid PDU | FACT | A-2026-128 `C-WFM-005`; A-2026-130 `C-AMB-001` | `BLE.TEST` | two-board lab | NOT_TESTED; demod is not this firmware |
+| Ambient BLE as reliable as controlled BLE | REJECTED | A-2026-130 `C-AMB-006` | — | S3 | do not present as proven |
+| IEEE 802.15.4 radio on ESP32-S3 | REJECTED | A-2026-132 `C-ZBF-001` `C-ZBF-005`; A-2026-129 `C-ZB-004` | `ZB.TEST` | S3 | not an S3 PHY |
+| Tune command covers 802.15.4 channel MHz | FACT | A-2026-129 `C-ZB-001` | — | S3 | tune is not demod |
+| esp-hub-base 1.12.0 vendor, no core fork | FACT for ESP32.esp-iq | A-2026-125 `C-IQMOD-007` `C-IQMOD-008` | `SYSTEM.INFO` | family | same pin reused; this image not booted |
+| OTA via base `OtaService` | infrastructure present | hub base, not remeasured here | — | family | not a capability |

@@ -1,0 +1,28 @@
+# Build
+*.bin
+esp-capability/BuildStamp.h
+*.elf
+*.map
+esp-capability/build/
+.deps/
+.pio/
+compile_commands.json
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE / OS
+.vscode/
+.idea/
+.clang_complete
+.DS_Store
+Thumbs.db
+*.swp
+
+# Secrets / local
+.env
+.env.*
+secrets/
+credentials*
+*.pem

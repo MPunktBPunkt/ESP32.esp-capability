@@ -1,0 +1,71 @@
+{
+  "consumer": "ESP32.esp-capability",
+  "source": {
+    "repository": "MPunktBPunkt/ESP32.esp-hub",
+    "component": "esp-hub-base",
+    "version": "1.12.0",
+    "revision": "82019757887ecc982de0af0debc51fc22c78f8c9",
+    "core_subdir": "esp-hub-base/src/core"
+  },
+  "source_locate": {
+    "env": "ESPHUB_HUB_ROOT",
+    "sibling_paths": [
+      "../../esphub/ESP32.esp-hub",
+      "../ESP32.esp-hub",
+      "../../ESP32.esp-hub",
+      "../../../ESP32.esp-hub"
+    ]
+  },
+  "vendor_root": "src/core",
+  "files": {
+    "base_sync": [
+      "AppCore.cpp",
+      "AppCore.h",
+      "BaseModule.h",
+      "BootContext.h",
+      "Checkpoint.cpp",
+      "Checkpoint.h",
+      "CpuLoad.cpp",
+      "CpuLoad.h",
+      "DiagLog.cpp",
+      "DiagLog.h",
+      "DiagSaved.cpp",
+      "DiagSaved.h",
+      "EspHubConfig.h",
+      "EventCounters.cpp",
+      "EventCounters.h",
+      "Fsm.h",
+      "HardwareInfo.cpp",
+      "HardwareInfo.h",
+      "HubClient.cpp",
+      "HubClient.h",
+      "IoTypes.h",
+      "Lifecycle.cpp",
+      "Lifecycle.h",
+      "ModuleManager.cpp",
+      "ModuleManager.h",
+      "NetworkWifi.cpp",
+      "NetworkWifi.h",
+      "OtaService.cpp",
+      "OtaService.h",
+      "PanicTail.cpp",
+      "PanicTail.h",
+      "ProgressWatch.cpp",
+      "ProgressWatch.h",
+      "Recovery.cpp",
+      "Recovery.h",
+      "UiPages.h",
+      "UiTab.h",
+      "WebSend.h",
+      "WebUi.cpp",
+      "WebUi.h"
+    ],
+    "intentional_fork": [],
+    "generated": [
+      "UiPagesGz.h"
+    ],
+    "unknown": []
+  },
+  "fork_notes": {},
+  "note": "Consumer FW 0.1.0. esp-hub-base pin 1.12.0 @ 8201975. No INTENTIONAL_FORK. Capability code stays under src/capability and src/adapter."
+}
