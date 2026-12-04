@@ -1,6 +1,7 @@
 #include "I2s.h"
 
 #include <stdio.h>
+#include <string.h>
 
 namespace cap {
 namespace {
@@ -351,6 +352,179 @@ Result classifyI2sLoop(const I2sLoopSample& sample, Evidence& evidence) {
     }
 
     fillEvidence(evidence, "PERIPHERAL.I2S.LOOPBACK", "I2S", result, classification,
+                 result == Result::Pass ? "MEDIUM" : "LOW", reason, "", note);
+    copyMeas(evidence, measurement);
+    return result;
+}
+
+bool i2sCharStepOk(const I2sCharStep& step) {
+    return step.ran && step.accepted && step.marker_found && !step.slot_swapped &&
+           step.error_count == 0 && step.timeout_count == 0 && step.dma_ovf == 0 &&
+           step.dma_events > 0 && step.mismatch_count == 0 && step.compared_samples >= 64;
+}
+
+namespace {
+
+const char* charClass(const I2sCharStep& step) {
+    if (!step.accepted) {
+        return "r";
+    }
+    if (step.slot_swapped) {
+        return "s";
+    }
+    if (step.timeout_count != 0 && !step.marker_found) {
+        return "w";
+    }
+    if (i2sCharStepOk(step)) {
+        return "p";
+    }
+    return "f";
+}
+
+void writeCharJson(const I2sCharSample& sample, char* measurement, unsigned cap) {
+    unsigned n = 0;
+    n += static_cast<unsigned>(snprintf(
+        measurement + n, cap - n,
+        "{\"api\":\"i2s_channel\",\"dir\":\"duplex\",\"pin\":%u,\"wire\":\"pad\","
+        "\"dma\":[%u,%u],\"sclk\":%u,\"hi\":[%u,%u],\"ps\":[%u,%u],\"steps\":[",
+        static_cast<unsigned>(sample.pin_tx), static_cast<unsigned>(sample.dma_desc_num),
+        static_cast<unsigned>(sample.dma_frame_num), static_cast<unsigned>(sample.sclk_hz),
+        static_cast<unsigned>(sample.heap_internal_before),
+        static_cast<unsigned>(sample.heap_internal_after),
+        static_cast<unsigned>(sample.psram_before), static_cast<unsigned>(sample.psram_after)));
+    for (unsigned i = 0; i < sample.step_count && i < 8; ++i) {
+        const I2sCharStep& step = sample.steps[i];
+        const int64_t bytes = static_cast<int64_t>(step.recv_samples) * (step.data_bits / 8);
+        const int64_t bps = step.duration_us > 0 ? bytes * 1000000 / step.duration_us : 0;
+        char extra[96];
+        extra[0] = 0;
+        unsigned e = 0;
+        if (step.mismatch_count != 0) {
+            e += static_cast<unsigned>(snprintf(
+                extra + e, sizeof(extra) - e, ",\"at\":%u,\"exp\":%u,\"got\":%u",
+                static_cast<unsigned>(step.first_sample), static_cast<unsigned>(step.expected),
+                static_cast<unsigned>(step.actual)));
+        }
+        if (step.mclk_multiple != 0 && step.mclk_multiple != 256) {
+            e += static_cast<unsigned>(snprintf(extra + e, sizeof(extra) - e, ",\"mm\":%u",
+                                                static_cast<unsigned>(step.mclk_multiple)));
+        }
+        if (!step.accepted && step.err_name[0] != 0) {
+            snprintf(extra + e, sizeof(extra) - e, ",\"why\":\"%s\"", step.err_name);
+        }
+        char line[240];
+        const int len = snprintf(
+            line, sizeof(line),
+            "%s{\"w\":%u,\"s\":%u,\"hz\":%u,\"tx\":%u,\"rx\":%u,\"c\":%u,\"m\":%u,"
+            "\"e\":%u,\"o\":%u,\"t\":%u,\"er\":%u,\"us\":%lld,\"B\":%lld,\"k\":%u,\"z\":\"%s\"%s}",
+            i == 0 ? "" : ",", static_cast<unsigned>(step.data_bits),
+            static_cast<unsigned>(step.slots), static_cast<unsigned>(step.configured_hz),
+            static_cast<unsigned>(step.sent_samples), static_cast<unsigned>(step.recv_samples),
+            static_cast<unsigned>(step.compared_samples), static_cast<unsigned>(step.mismatch_count),
+            static_cast<unsigned>(step.dma_events), static_cast<unsigned>(step.dma_ovf),
+            static_cast<unsigned>(step.timeout_count), static_cast<unsigned>(step.error_count),
+            static_cast<long long>(step.duration_us), static_cast<long long>(bps),
+            static_cast<unsigned>(step.bclk_hz), charClass(step), extra);
+        if (len < 0 || n + static_cast<unsigned>(len) + 2 >= cap) {
+            break;
+        }
+        memcpy(measurement + n, line, static_cast<unsigned>(len));
+        n += static_cast<unsigned>(len);
+    }
+    snprintf(measurement + n, cap - n, "]}");
+}
+
+bool isRef(const I2sCharStep& step) {
+    return step.data_bits == 16 && step.slots == 2 && step.configured_hz == 48000;
+}
+
+Result finishRef(const I2sCharSample& sample, const char*& reason, const char*& note) {
+    if (sample.step_count == 0 || !sample.steps[0].ran) {
+        reason = sample.api_error[0] ? sample.api_error : "char_not_run";
+        return Result::Unknown;
+    }
+    if (!i2sCharStepOk(sample.steps[0])) {
+        if (!sample.steps[0].accepted) {
+            reason = "ref_rejected";
+            note = "48 kHz 16-bit stereo was rejected. No variant was run.";
+            return Result::Unknown;
+        }
+        if (sample.steps[0].dma_events == 0 && sample.steps[0].error_count == 0 &&
+            sample.steps[0].timeout_count == 0) {
+            reason = "dma_callback_silent";
+            note = "The reference produced no on_recv count.";
+            return Result::Unknown;
+        }
+        reason = "ref_failed";
+        note = "The Gate 3 reference did not match. Variants were not run.";
+        return Result::Fail;
+    }
+    return Result::Pass;
+}
+
+}  // namespace
+
+Result classifyI2sWidth(const I2sCharSample& sample, Evidence& evidence) {
+    evidenceClear(evidence);
+    static char measurement[1270];
+    writeCharJson(sample, measurement, sizeof(measurement));
+
+    const char* note =
+        "GPIO4 pad. z=p pass, f fail, r rejected, s swapped, w timeout. "
+        "s=1 is the left slot. Not a maximum and not IQ.";
+    const char* reason = "";
+    Result result = finishRef(sample, reason, note);
+    if (result == Result::Pass && sample.step_count > 1) {
+        const I2sCharStep& last = sample.steps[sample.step_count - 1];
+        if (isRef(last) && !i2sCharStepOk(last)) {
+            result = Result::Fail;
+            reason = "ref_lost";
+            note = "A later reference at 16-bit stereo 48 kHz did not match.";
+        } else {
+            const unsigned end = isRef(last) ? sample.step_count - 1 : sample.step_count;
+            for (unsigned i = 1; i < end && i < 8; ++i) {
+                if (sample.steps[i].accepted && !i2sCharStepOk(sample.steps[i])) {
+                    result = Result::Partial;
+                    reason = "format_integrity_fail";
+                    note = "The 48 kHz reference matched. Another width or slot did not.";
+                    break;
+                }
+            }
+        }
+    }
+    const char* classification = result == Result::Unknown ? "UNKNOWN"
+                                 : result == Result::Partial ? "PARTIAL"
+                                                             : "MEASURED";
+    fillEvidence(evidence, "PERIPHERAL.I2S.WIDTH", "I2S", result, classification,
+                 result == Result::Pass ? "MEDIUM" : "LOW", reason, "", note);
+    copyMeas(evidence, measurement);
+    return result;
+}
+
+Result classifyI2sRate(const I2sCharSample& sample, Evidence& evidence) {
+    evidenceClear(evidence);
+    static char measurement[1270];
+    writeCharJson(sample, measurement, sizeof(measurement));
+
+    const char* note =
+        "GPIO4 pad, 16-bit stereo. B is received bytes over the measured window. "
+        "A rejected rate was not measured. Not a silicon maximum and not IQ.";
+    const char* reason = "";
+    Result result = finishRef(sample, reason, note);
+    if (result == Result::Pass) {
+        for (unsigned i = 1; i < sample.step_count && i < 8; ++i) {
+            if (sample.steps[i].accepted && !i2sCharStepOk(sample.steps[i])) {
+                result = Result::Partial;
+                reason = "first_integrity_fail";
+                note = "A higher rate was accepted and the pattern did not match. Not a silicon maximum.";
+                break;
+            }
+        }
+    }
+    const char* classification = result == Result::Unknown ? "UNKNOWN"
+                                 : result == Result::Partial ? "PARTIAL"
+                                                             : "MEASURED";
+    fillEvidence(evidence, "PERIPHERAL.I2S.RATE", "I2S", result, classification,
                  result == Result::Pass ? "MEDIUM" : "LOW", reason, "", note);
     copyMeas(evidence, measurement);
     return result;

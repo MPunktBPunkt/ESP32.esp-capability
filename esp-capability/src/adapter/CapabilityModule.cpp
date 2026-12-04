@@ -143,17 +143,43 @@ public:
     }
 };
 
+class DeviceI2sWidthTest : public cap::Test {
+public:
+    const char* id() const override { return "PERIPHERAL.I2S.WIDTH"; }
+    const char* capability() const override { return "I2S"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        cap::I2sCharSample sample;
+        caphw::measureI2sWidth(sample);
+        return cap::classifyI2sWidth(sample, evidence);
+    }
+};
+
+class DeviceI2sRateTest : public cap::Test {
+public:
+    const char* id() const override { return "PERIPHERAL.I2S.RATE"; }
+    const char* capability() const override { return "I2S"; }
+    cap::Result run(const cap::Identity&, cap::Evidence& evidence) const override {
+        cap::I2sCharSample sample;
+        caphw::measureI2sRate(sample);
+        return cap::classifyI2sRate(sample, evidence);
+    }
+};
+
 DeviceClockTest gDeviceClock;
 DeviceTimerTest gDeviceTimer;
 DeviceI2sTest gDeviceI2s;
 DeviceI2sRxTest gDeviceI2sRx;
 DeviceI2sLoopTest gDeviceI2sLoop;
+DeviceI2sWidthTest gDeviceI2sWidth;
+DeviceI2sRateTest gDeviceI2sRate;
 
 cap::Test* deviceClock() { return &gDeviceClock; }
 cap::Test* deviceTimer() { return &gDeviceTimer; }
 cap::Test* deviceI2s() { return &gDeviceI2s; }
 cap::Test* deviceI2sRx() { return &gDeviceI2sRx; }
 cap::Test* deviceI2sLoop() { return &gDeviceI2sLoop; }
+cap::Test* deviceI2sWidth() { return &gDeviceI2sWidth; }
+cap::Test* deviceI2sRate() { return &gDeviceI2sRate; }
 
 }  // namespace
 
@@ -162,7 +188,7 @@ static char gEvidenceJson[3072];
 
 static const char PANEL_HTML[] PROGMEM =
     "<div class=\"card\"><h3>Capability</h3>"
-    "<p>Gate 0, pin-free I2S TX, and pin-free I2S RX. No RF test is registered.</p>"
+    "<p>I2S pad loopback uses GPIO4. No RF test is registered.</p>"
     "<table><tr><td>Firmware</td><td id=\"cap-fw\">-</td></tr>"
     "<tr><td>Tests</td><td id=\"cap-tests\">-</td></tr></table>"
     "<div class=\"btnrow\">"
@@ -172,6 +198,8 @@ static const char PANEL_HTML[] PROGMEM =
     "<button type=\"button\" class=\"btn row\" id=\"cap-i2s\">RUN PERIPHERAL.I2S</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-i2s-rx\">RUN PERIPHERAL.I2S.RX</button>"
     "<button type=\"button\" class=\"btn row\" id=\"cap-i2s-loop\">RUN PERIPHERAL.I2S.LOOPBACK</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-i2s-width\">RUN PERIPHERAL.I2S.WIDTH</button>"
+    "<button type=\"button\" class=\"btn row\" id=\"cap-i2s-rate\">RUN PERIPHERAL.I2S.RATE</button>"
     "</div>"
     "<pre id=\"cap-out\" class=\"msg\"></pre></div>";
 
@@ -200,6 +228,8 @@ static const char PANEL_JS[] PROGMEM =
     "bind('cap-i2s','PERIPHERAL.I2S');"
     "bind('cap-i2s-rx','PERIPHERAL.I2S.RX');"
     "bind('cap-i2s-loop','PERIPHERAL.I2S.LOOPBACK');"
+    "bind('cap-i2s-width','PERIPHERAL.I2S.WIDTH');"
+    "bind('cap-i2s-rate','PERIPHERAL.I2S.RATE');"
     "})();";
 
 CapabilityModule::CapabilityModule() {
@@ -209,6 +239,8 @@ CapabilityModule::CapabilityModule() {
     registry_.add(deviceI2s());
     registry_.add(deviceI2sRx());
     registry_.add(deviceI2sLoop());
+    registry_.add(deviceI2sWidth());
+    registry_.add(deviceI2sRate());
 }
 
 void CapabilityModule::begin() {
@@ -220,6 +252,8 @@ void CapabilityModule::begin() {
     Serial.println("[CAP] RUN PERIPHERAL.I2S");
     Serial.println("[CAP] RUN PERIPHERAL.I2S.RX");
     Serial.println("[CAP] RUN PERIPHERAL.I2S.LOOPBACK");
+    Serial.println("[CAP] RUN PERIPHERAL.I2S.WIDTH");
+    Serial.println("[CAP] RUN PERIPHERAL.I2S.RATE");
 }
 
 void CapabilityModule::fillIdentity(cap::Identity& identity) const {

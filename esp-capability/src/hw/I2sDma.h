@@ -26,4 +26,18 @@ void measureI2sRx(cap::I2sRxSample& out);
  */
 void measureI2sLoop(cap::I2sLoopSample& out);
 
+/**
+ * GPIO4 pad, same clocks as the 16-bit stereo loopback.
+ * 48 kHz reference, then 24-bit, 32-bit, mono, then the reference again.
+ * Stops before the variants if the reference does not match.
+ */
+void measureI2sWidth(cap::I2sCharSample& out);
+
+/**
+ * GPIO4 pad, 16-bit stereo only.
+ * Reference at 48 kHz, then the rate ladder. Stops at the first reject or
+ * integrity failure and probes once between the last pass and that rate.
+ */
+void measureI2sRate(cap::I2sCharSample& out);
+
 }  // namespace caphw

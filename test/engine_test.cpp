@@ -285,6 +285,93 @@ int main() {
     expect(cap::classifyI2sLoop(loop, evidence) == cap::Result::Fail, "swapped slots fail");
     expect(strcmp(evidence.reason, "slot_swapped") == 0, "swapped slot reason");
 
+    auto passStep = [](cap::I2sCharStep& step, uint32_t bits, uint32_t slots, uint32_t hz) {
+        step = {};
+        step.ran = true;
+        step.accepted = true;
+        step.marker_found = true;
+        step.data_bits = bits;
+        step.slots = slots;
+        step.configured_hz = hz;
+        step.mclk_multiple = bits == 24 ? 384 : 256;
+        step.sent_samples = 1440;
+        step.recv_samples = 1440;
+        step.compared_samples = 1438;
+        step.dma_events = 3;
+        step.duration_us = 15016;
+        step.bclk_hz = 1536000;
+    };
+
+    cap::I2sCharSample width = {};
+    width.pin_tx = 4;
+    width.step_count = 1;
+    expect(cap::classifyI2sWidth(width, evidence) == cap::Result::Unknown, "width without a run is unknown");
+
+    passStep(width.steps[0], 16, 2, 48000);
+    width.steps[0].mismatch_count = 2;
+    expect(cap::classifyI2sWidth(width, evidence) == cap::Result::Fail, "width reference mismatch fails");
+    expect(strcmp(evidence.reason, "ref_failed") == 0, "width reference fail reason");
+
+    width.steps[0].mismatch_count = 0;
+    expect(cap::i2sCharStepOk(width.steps[0]), "width reference step is ok");
+    expect(cap::classifyI2sWidth(width, evidence) == cap::Result::Pass, "width reference alone passes");
+
+    width.step_count = 5;
+    passStep(width.steps[1], 24, 2, 48000);
+    passStep(width.steps[2], 32, 2, 48000);
+    width.steps[2].accepted = false;
+    snprintf(width.steps[2].err_name, sizeof(width.steps[2].err_name), "ESP_ERR_INVALID_ARG");
+    passStep(width.steps[3], 16, 1, 48000);
+    passStep(width.steps[4], 16, 2, 48000);
+    expect(cap::classifyI2sWidth(width, evidence) == cap::Result::Pass, "rejected width is not a data fail");
+    expect(strstr(evidence.measurement_json, "\"z\":\"r\"") != 0, "rejected width is marked");
+    expect(evidence.measurement_json[strlen(evidence.measurement_json) - 1] == '}', "width json closed");
+
+    width.steps[1].mismatch_count = 4;
+    width.steps[1].first_sample = 2;
+    width.steps[1].expected = 0xFFFFFF;
+    width.steps[1].actual = 0;
+    expect(cap::classifyI2sWidth(width, evidence) == cap::Result::Partial, "width mismatch is partial");
+    expect(strcmp(evidence.reason, "format_integrity_fail") == 0, "width mismatch reason");
+    expect(strstr(evidence.measurement_json, "\"exp\":16777215") != 0, "width first expected value");
+
+    width.steps[1].mismatch_count = 0;
+    width.steps[4].mismatch_count = 1;
+    expect(cap::classifyI2sWidth(width, evidence) == cap::Result::Fail, "lost reference fails the width run");
+    expect(strcmp(evidence.reason, "ref_lost") == 0, "lost reference reason");
+
+    cap::I2sCharSample rate = {};
+    rate.pin_tx = 4;
+    rate.step_count = 1;
+    passStep(rate.steps[0], 16, 2, 48000);
+    rate.steps[0].mismatch_count = 2;
+    expect(cap::classifyI2sRate(rate, evidence) == cap::Result::Fail, "rate reference failure stops the ladder");
+
+    rate.steps[0].mismatch_count = 0;
+    rate.step_count = 3;
+    passStep(rate.steps[1], 16, 2, 96000);
+    passStep(rate.steps[2], 16, 2, 192000);
+    rate.steps[2].mismatch_count = 9;
+    rate.steps[2].first_sample = 1;
+    rate.steps[2].expected = 2;
+    rate.steps[2].actual = 0;
+    expect(cap::classifyI2sRate(rate, evidence) == cap::Result::Partial, "first rate mismatch is partial");
+    expect(strcmp(evidence.reason, "first_integrity_fail") == 0, "rate mismatch reason");
+    expect(strcmp(evidence.classification, "PARTIAL") == 0, "rate mismatch classification");
+
+    rate.steps[2].mismatch_count = 0;
+    rate.steps[2].accepted = false;
+    expect(cap::classifyI2sRate(rate, evidence) == cap::Result::Pass, "a rejected higher rate is not a data fail");
+    expect(strstr(evidence.measurement_json, "\"z\":\"r\"") != 0, "rejected rate is marked");
+
+    rate.step_count = 8;
+    for (unsigned i = 0; i < 8; ++i) {
+        passStep(rate.steps[i], 16, 2, 48000u << i);
+    }
+    expect(cap::classifyI2sRate(rate, evidence) == cap::Result::Pass, "eight rate steps still pass");
+    expect(evidence.measurement_json[strlen(evidence.measurement_json) - 1] == '}', "rate json closed");
+    expect(strstr(evidence.measurement_json, "\"hz\":6144000") != 0, "highest ladder step kept");
+
     cap::TimerSample timerNone = {};
     expect(cap::classifyTimer(timerNone, evidence) == cap::Result::Unknown, "timer not run");
     expect(strcmp(evidence.classification, "UNKNOWN") == 0, "timer absence is unknown");
