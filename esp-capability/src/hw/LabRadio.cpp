@@ -137,12 +137,23 @@ void labBurst(int count) {
         Serial.println("{\"cmd\":\"bcast\",\"ok\":0,\"err\":-2}");
         return;
     }
-    const int yes = 1;
-    setsockopt(fd, SOL_SOCKET, SO_BROADCAST, &yes, sizeof(yes));
+    wifi_sta_list_t stations = {};
+    if (esp_wifi_ap_get_sta_list(&stations) != ESP_OK || stations.num < 1) {
+        close(fd);
+        Serial.println("{\"cmd\":\"bcast\",\"ok\":0,\"err\":-3}");
+        return;
+    }
+    esp_netif_pair_mac_ip_t pair = {};
+    memcpy(pair.mac, stations.sta[0].mac, 6);
+    if (esp_netif_dhcps_get_clients_by_mac(netif, 1, &pair) != ESP_OK || pair.ip.addr == 0) {
+        close(fd);
+        Serial.println("{\"cmd\":\"bcast\",\"ok\":0,\"err\":-4}");
+        return;
+    }
     sockaddr_in dest = {};
     dest.sin_family = AF_INET;
     dest.sin_port = htons(9);
-    dest.sin_addr.s_addr = info.ip.addr | ~info.netmask.addr;
+    dest.sin_addr.s_addr = pair.ip.addr;
     const char payload[] = "cap-path-burst";
     int sent = 0;
     for (int i = 0; i < count; ++i) {
@@ -152,7 +163,8 @@ void labBurst(int count) {
         vTaskDelay(pdMS_TO_TICKS(15));
     }
     close(fd);
-    Serial.printf("{\"cmd\":\"bcast\",\"ok\":1,\"sent\":%d,\"ask\":%d}\n", sent, count);
+    Serial.printf("{\"cmd\":\"bcast\",\"ok\":1,\"sent\":%d,\"ask\":%d,\"dest\":%lu}\n", sent, count,
+                  static_cast<unsigned long>(ntohl(pair.ip.addr)));
 }
 
 }  // namespace caphw
