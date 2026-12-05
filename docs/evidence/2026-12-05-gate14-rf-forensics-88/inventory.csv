@@ -1,0 +1,9 @@
+class,count,bytes,full_32bit_word,agc_bits
+CAP16 n=16380 packed,796,32760,no,NOT_AVAILABLE
+CAP16 n=4096 packed,819,8192,no,NOT_AVAILABLE
+CAP16-sized n=2048 packed,306,4096,no,NOT_AVAILABLE
+empty rtl placeholder,116,0,no,NOT_AVAILABLE
+host RTL SDR,6,262144,no,not an ESP dump word
+host RTL probe,1,65536,no,not an ESP dump word
+synth vector,1,12,no,NOT_AVAILABLE
+Gate 12 dump words,1,3072,yes,present and constant

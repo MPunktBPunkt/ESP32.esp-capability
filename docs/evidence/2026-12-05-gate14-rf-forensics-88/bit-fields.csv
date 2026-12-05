@@ -1,0 +1,4 @@
+capture,words,unique_words,bits_31_28,bits_27_20,bits_19_10_unique,bits_9_0_unique,example
+A,256,1,0,0x46,1,1,0x046fcbcc
+B,256,230,2,0x46,55,49,0x24604bf8
+C,256,1,0,0x46,1,1,0x04680600
