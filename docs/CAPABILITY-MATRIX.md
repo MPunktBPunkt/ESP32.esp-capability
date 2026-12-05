@@ -31,6 +31,7 @@ Audit campaigns do not carry a separate HIGH/MEDIUM confidence field. The status
 | Dump-control addresses while associated, no capture armed | FACT as the idle reads | A-2026-151 `C-151-001` | `PEEK` | `.88` only | Three control words read 0. Four SRAM words were not a dump. Capture writes NOT_EXECUTED |
 | Existing 256-word dump, rate code 0 | FACT for completion; ADC stream NOT_PROVEN | A-2026-152 `C-152-001` `C-152-002` | `CAP1` | `.88` only | Gate 12. Three runs, done bit set, marker replaced, control words restored. A and C are one repeated word. B has 230 distinct words. Not a sample rate and not 10-bit I/Q |
 | Sample format, rate, and RF sensitivity of that dump | NOT_RUN | Gate 12 did not produce one repeated texture | — | `.88` | Gate 13 stopped. Packing, FFT, CAP16 cross-check, and a quiet-versus-traffic pair were not measured |
+| A named VCO field behind the five channel bytes | UNKNOWN | A-2026-148 `C-148-002` `C-148-004`; A-2026-149 | `RF.SNAP` read only | `.88` | Gate 14. Channel API is the existing path. Direct register write NOT_EXECUTED. Absolute hertz UNKNOWN |
 | Absolute LO, VCO, PFD, capacitor meaning | UNKNOWN | A-2026-135 `C-S3PLL-014`; A-2026-136 `C-RFPLL-008` `C-RFPLL-009`; A-2026-139 `C-139-005` | — | S3 | do not promote by code |
 | Controlled BLE 1M GFSK to CRC-valid PDU | FACT | A-2026-128 `C-WFM-005`; A-2026-130 `C-AMB-001` | `BLE.TEST` | two-board lab | NOT_TESTED; demod is not this firmware |
 | Ambient BLE as reliable as controlled BLE | REJECTED | A-2026-130 `C-AMB-006` | — | S3 | do not present as proven |

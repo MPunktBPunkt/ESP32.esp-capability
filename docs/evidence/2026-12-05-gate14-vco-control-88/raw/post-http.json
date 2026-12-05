@@ -1,0 +1,20 @@
+{
+  "192.168.178.88": {
+    "version": "0.3.4",
+    "mac": "68B6B329339C",
+    "sketchUsed": 1286064,
+    "wifi": "connected",
+    "sys": "ready",
+    "phase": "5-remote-iqtx",
+    "iqEnabled": true
+  },
+  "192.168.178.89": {
+    "version": "0.3.8",
+    "mac": "68B6B32BC568",
+    "sketchUsed": 1294304,
+    "wifi": "connected",
+    "sys": "ready",
+    "phase": "5-remote-iqtx",
+    "iqEnabled": true
+  }
+}
