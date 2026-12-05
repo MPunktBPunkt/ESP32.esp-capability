@@ -1,0 +1,35 @@
+{
+  "gate": "zigbee-real-rf-event",
+  "rx": {
+    "board": "68:b6:b3:29:33:9c",
+    "port": "/dev/ttyACM0",
+    "usb_serial": "54CE026242",
+    "firmware": "esp-iq 0.3.4",
+    "sketch_used": 1286064,
+    "path": "IQ CFG then CAP16",
+    "n": 16380,
+    "rate_code": 6,
+    "fs_hz": 16000000,
+    "aperture_us": 1023.75
+  },
+  "tx": {
+    "device": "SLZB-06",
+    "socket": "192.168.178.133:6638",
+    "nib_channel": 11,
+    "nib_pan_id": 5706,
+    "nib_nwk": 0,
+    "nominal_center_mhz": 2405,
+    "command": "AF.DataRequest broadcast",
+    "accepts_are_not_mac_ack": true
+  },
+  "lo_label_mhz": 2405,
+  "other_board_opened": false,
+  "agc_functions_called": false,
+  "phy_force_rx_gain_called": false,
+  "dump_once_called": false,
+  "pretrigger": "not present",
+  "sensors_reconfigured": false,
+  "lobe_captures": 2,
+  "flood_snapshots": 20,
+  "idle_snapshots": 11
+}
