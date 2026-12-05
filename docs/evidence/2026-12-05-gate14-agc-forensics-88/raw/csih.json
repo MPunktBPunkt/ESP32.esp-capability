@@ -1,0 +1,14 @@
+[
+  {
+    "name": "G",
+    "line": "{\"cmd\":\"csih\",\"ok\":1,\"ms\":3000,\"us\":3004944,\"cb\":9,\"drop\":0,\"bad\":0,\"trunc\":0,\"n\":9,\"len_min\":128,\"len_max\":128,\"rssi_min\":-41,\"rssi_max\":-40,\"rssi_sum\":-361,\"noise_min\":-94,\"noise_max\":-93,\"inv\":0,\"sig0\":9,\"sig1\":0,\"sig3\":0,\"cwb0\":9,\"cwb1\":0,\"chan\":11,\"chan_mis\":0,\"mac\":\"5c:49:79:d1:8e:a6\",\"mac_mis\":0,\"bmin\":-22,\"bmax\":21,\"sum\":1336,\"sumsq\":93106,\"hsum\":35,\"hn\":36,\"bsum\":1301,\"bn\":1116,\"unst\":0,\"r\":\"be,be,32,11,11,50,08,6b,c3\"}"
+  },
+  {
+    "name": "H",
+    "line": "{\"cmd\":\"csih\",\"ok\":1,\"ms\":3000,\"us\":3004935,\"cb\":7,\"drop\":0,\"bad\":0,\"trunc\":0,\"n\":7,\"len_min\":128,\"len_max\":384,\"rssi_min\":-40,\"rssi_max\":-40,\"rssi_sum\":-280,\"noise_min\":-93,\"noise_max\":-93,\"inv\":0,\"sig0\":6,\"sig1\":1,\"sig3\":0,\"cwb0\":7,\"cwb1\":0,\"chan\":11,\"chan_mis\":0,\"mac\":\"5c:49:79:d1:8e:a6\",\"mac_mis\":0,\"bmin\":-26,\"bmax\":80,\"sum\":-163,\"sumsq\":125605,\"hsum\":-18,\"hn\":28,\"bsum\":-145,\"bn\":1124,\"unst\":0,\"r\":\"be,be,32,11,11,50,08,6b,c3\"}"
+  },
+  {
+    "name": "I",
+    "line": "{\"cmd\":\"csih\",\"ok\":1,\"ms\":3000,\"us\":3002942,\"cb\":7,\"drop\":0,\"bad\":0,\"trunc\":0,\"n\":7,\"len_min\":128,\"len_max\":128,\"rssi_min\":-40,\"rssi_max\":-39,\"rssi_sum\":-278,\"noise_min\":-93,\"noise_max\":-93,\"inv\":0,\"sig0\":7,\"sig1\":0,\"sig3\":0,\"cwb0\":7,\"cwb1\":0,\"chan\":11,\"chan_mis\":0,\"mac\":\"5c:49:79:d1:8e:a6\",\"mac_mis\":0,\"bmin\":-19,\"bmax\":21,\"sum\":-755,\"sumsq\":70535,\"hsum\":15,\"hn\":28,\"bsum\":-770,\"bn\":868,\"unst\":0,\"r\":\"be,be,32,11,11,50,08,6b,c3\"}"
+  }
+]

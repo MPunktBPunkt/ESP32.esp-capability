@@ -1,0 +1,10 @@
+run,command,channel,sta_bw,assoc,bssid,ssid,ap_rssi,csi_rssi_min,csi_rssi_max,noise_last,noise_min,noise_max,callbacks,len_min,len_max,csi_bmin,csi_bmax,csi_signed_sum,csi_sumsq,checksum_fail,drops,reg_reread_diff,short_regs
+A,RF.SNAP,11,40,1,,,-40,,,,,,84,,384,,,,,0,0,0,
+B,RF.SNAP,11,40,1,,,-40,,,,,,76,,384,,,,,0,0,0,
+C,RF.SNAP,11,40,1,,,-40,,,,,,83,,384,,,,,0,0,0,
+D,RF.SNAP,11,40,1,5c:49:79:d1:8e:a6,FRITZ!Box 7490MA,-40,-41,-39,-93,,,77,128,384,,,,,0,0,0,
+E,RF.SNAP,11,40,1,5c:49:79:d1:8e:a6,FRITZ!Box 7490MA,-40,-41,-40,-93,,,75,128,384,,,,,0,0,0,
+F,RF.SNAP,11,40,1,5c:49:79:d1:8e:a6,FRITZ!Box 7490MA,-40,-41,-40,-93,,,89,128,384,,,,,0,0,0,
+G,CSIH,11,,,5c:49:79:d1:8e:a6,,,-41,-40,,-94,-93,9,128,128,-22,21,1336,93106,,0,0,"be,be,32,11,11,50,08,6b,c3"
+H,CSIH,11,,,5c:49:79:d1:8e:a6,,,-40,-40,,-93,-93,7,128,384,-26,80,-163,125605,,0,0,"be,be,32,11,11,50,08,6b,c3"
+I,CSIH,11,,,5c:49:79:d1:8e:a6,,,-40,-39,,-93,-93,7,128,128,-19,21,-755,70535,,0,0,"be,be,32,11,11,50,08,6b,c3"

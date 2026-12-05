@@ -1,0 +1,42 @@
+libphy.a from Arduino-ESP32 3.3.11, esp32s3-libs, IDF v5.5.5.
+Names below are linker symbols. The object bodies were not disassembled.
+A symbol name is not a measured gain code.
+
+phy_api.o
+  T phy_force_rx_gain
+  T phy_get_rx_gain
+  U rom_rx_gain_force
+phy_init.o
+  U ram_disable_wifi_agc
+  U ram_enable_wifi_agc
+  U set_rx_gain_table
+phy_feature.o
+  T phy_get_rssi
+phy_rx_gain.o
+  T gen_rx_gain_table
+  T phy_rx_table_init
+  T rx_blocking_set
+  T set_rx_gain_param
+  T set_rx_gain_table
+  T wr_rx_gain_mem
+  U set_rx_gain_cal_dc
+  U set_rx_gain_cal_iq
+phy_reg.o
+  T ram_disable_wifi_agc
+  T ram_enable_wifi_agc
+  T rom_agc_reg_init
+  T rom_wifi_agc_sat_gain
+  T rx_agc_reg_opt
+phy_rx_cal.o
+  T phy_force_rx_gain_trig
+  T set_rx_gain_cal_dc
+  T set_rx_gain_cal_iq
+phy_tx_cal.o
+  T get_power_atten
+
+esp32s3.rom.ld
+  rom_rx_gain_force = 0x4000642c
+
+Public esp32s3 headers in this package do not declare phy_get_rx_gain or phy_force_rx_gain.
+wifi_pkt_rx_ctrl_t for ESP32-S3 has rssi and noise_floor. It has no field named agc or gain.
+The header text gives both rssi and noise_floor the unit dBm.
