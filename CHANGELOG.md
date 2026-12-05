@@ -4,9 +4,13 @@
 
 Serial `RGAIN EDGE` calls `phy_force_rx_gain(0, 0)`, then `(1, 0)`, then `(0, 0)` again, and reads `0x6001c02c` between those calls. It then writes the pair saved before the first change and reads that word immediately and again after 20 ms, 50 ms, and 200 ms. No other gain value is used.
 
+- Image `1a6da86b02ac` ran on `.88`, associated on channel 11. `phy_force_rx_gain(1, 0)` set bit 23 of `0x6001c02c` on the immediate read (`0x00c052ed`). The bit did not stay 1. One delay read the pre-test word `0x364052ed` again while the command was only reading. `phy_force_rx_gain(0, 0)`, issued while the bit was still 1, cleared it on the next read. `phy_force_rx_gain(0, 54)` then held `0x364052ed` through 200 ms and a later window. The 28 regi2c bytes matched the baseline after that restore. AGC disable and CAP16 were not run. `.89` was not opened. `.88` was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-05-gate15a-rx-gain-force-88`.
+
 ## 0.17.0
 
 Serial `RGAIN STEP` accepts only `(0,0)` and `(1,0)`. It calls `phy_force_rx_gain` and reads `0x6001c02c` immediately and three more times before any restore. `RGAIN PEEK` reads that word four times and does not call the force function. `AGCOFF` records three snapshots of the AGC words before it restores them if the association drops. The command does not call `esp_wifi_set_channel` and does not write regi2c blocks `0x62`, `0x63`, `0x65`, or `0x67`. CAP16 is not started.
+
+- Image `64d0df3c0c65` ran the same station. Two `phy_force_rx_gain(1, 0)` calls set bit 23 immediately. It read 0 again by 60 ms and by 40 ms, with the index left at 0. `RGAIN RESTORE` of the saved pair still read `0x004052ed` after 200 ms. The association stayed up. See the same Gate 15A record.
 
 ## 0.16.0
 
