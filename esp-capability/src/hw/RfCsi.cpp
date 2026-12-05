@@ -1850,7 +1850,7 @@ const char* runAgcRead(GainOut& out, wifi_ap_record_t& ap, bool& assoc) {
     out.hex32(b0);
     out.add("\",\"b1\":\"");
     out.hex32(b1);
-    out.add(",\"b_ran\":");
+    out.add("\",\"b_ran\":");
     out.u32(bRan ? 1u : 0u);
     out.add(",\"b_stable\":");
     out.u32(bStable ? 1u : 0u);
