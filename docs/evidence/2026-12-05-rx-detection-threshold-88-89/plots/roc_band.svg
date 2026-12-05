@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="460">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="22" font-family="sans-serif" font-size="14">BAND Pd against pooled Pfa</text>
+<line x1="70" y1="412.0" x2="660" y2="412.0" stroke="#ddd"/>
+<text x="8" y="416.0" font-size="11" font-family="sans-serif">0.00</text>
+<line x1="70" y1="318.0" x2="660" y2="318.0" stroke="#ddd"/>
+<text x="8" y="322.0" font-size="11" font-family="sans-serif">0.25</text>
+<line x1="70" y1="224.0" x2="660" y2="224.0" stroke="#ddd"/>
+<text x="8" y="228.0" font-size="11" font-family="sans-serif">0.50</text>
+<line x1="70" y1="130.0" x2="660" y2="130.0" stroke="#ddd"/>
+<text x="8" y="134.0" font-size="11" font-family="sans-serif">0.75</text>
+<line x1="70" y1="36.0" x2="660" y2="36.0" stroke="#ddd"/>
+<text x="8" y="40.0" font-size="11" font-family="sans-serif">1.00</text>
+<polyline fill="none" stroke="#1d4e89" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,36.0"/>
+<text x="668" y="36" font-size="12" font-family="sans-serif" fill="#1d4e89">400</text>
+<polyline fill="none" stroke="#c44900" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,381.9"/>
+<text x="668" y="54" font-size="12" font-family="sans-serif" fill="#c44900">300</text>
+<polyline fill="none" stroke="#2a9d8f" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,412.0"/>
+<text x="668" y="72" font-size="12" font-family="sans-serif" fill="#2a9d8f">200</text>
+<polyline fill="none" stroke="#6a4c93" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,412.0"/>
+<text x="668" y="90" font-size="12" font-family="sans-serif" fill="#6a4c93">150</text>
+<polyline fill="none" stroke="#b08900" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,412.0"/>
+<text x="668" y="108" font-size="12" font-family="sans-serif" fill="#b08900">100</text>
+<polyline fill="none" stroke="#9b2226" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,66.1"/>
+<text x="668" y="126" font-size="12" font-family="sans-serif" fill="#9b2226">75</text>
+<polyline fill="none" stroke="#1d4e89" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,36.0"/>
+<text x="668" y="144" font-size="12" font-family="sans-serif" fill="#1d4e89">50</text>
+<polyline fill="none" stroke="#c44900" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,36.0"/>
+<text x="668" y="162" font-size="12" font-family="sans-serif" fill="#c44900">30</text>
+<polyline fill="none" stroke="#2a9d8f" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,36.0"/>
+<text x="668" y="180" font-size="12" font-family="sans-serif" fill="#2a9d8f">20</text>
+<polyline fill="none" stroke="#6a4c93" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,36.0"/>
+<text x="668" y="198" font-size="12" font-family="sans-serif" fill="#6a4c93">15</text>
+<polyline fill="none" stroke="#b08900" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,36.0"/>
+<text x="668" y="216" font-size="12" font-family="sans-serif" fill="#b08900">10</text>
+<polyline fill="none" stroke="#9b2226" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,36.0"/>
+<text x="668" y="234" font-size="12" font-family="sans-serif" fill="#9b2226">7</text>
+<polyline fill="none" stroke="#1d4e89" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,36.0"/>
+<text x="668" y="252" font-size="12" font-family="sans-serif" fill="#1d4e89">5</text>
+<polyline fill="none" stroke="#c44900" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,36.0"/>
+<text x="668" y="270" font-size="12" font-family="sans-serif" fill="#c44900">3</text>
+<polyline fill="none" stroke="#2a9d8f" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,36.0"/>
+<text x="668" y="288" font-size="12" font-family="sans-serif" fill="#2a9d8f">2</text>
+<polyline fill="none" stroke="#6a4c93" stroke-width="2" points="660.0,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 658.5,36.0 571.6,36.0 195.0,36.0 105.1,36.0 97.4,36.0 70.0,36.0"/>
+<text x="668" y="306" font-size="12" font-family="sans-serif" fill="#6a4c93">1</text>
+<text x="380.0" y="452" font-size="12" font-family="sans-serif">Pfa</text>
+<text x="16" y="230.0" font-size="12" font-family="sans-serif" transform="rotate(-90 16,230.0)">Pd</text>
+</svg>

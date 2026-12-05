@@ -1,0 +1,159 @@
+{
+  "started": "2026-12-05T21:16:38Z",
+  "self_check": {
+    "ok": true,
+    "sequence_longest_run": 6,
+    "strong_hits": {
+      "power_hit": true,
+      "iq_hit": true,
+      "band_hit": true,
+      "peak_hit": true
+    },
+    "strong_scores": {
+      "power_score": 80.26830009412184,
+      "iq_score": 80.61017305526643,
+      "band_score": 0.9999845288025798,
+      "peak_score": 80.26830009412184,
+      "corr_abs": 80.2676791683931
+    },
+    "strong_mismatch": {
+      "POWER": false,
+      "IQ": false,
+      "PEAK": false,
+      "BAND": false
+    },
+    "quiet_scores": {
+      "power_score": 2.75283944319316,
+      "iq_score": 2.8284271247461903,
+      "band_score": 0.5163342320125673,
+      "peak_score": 0.0,
+      "rms": 2.751622897751175
+    },
+    "quiet_mismatch": {
+      "POWER": false,
+      "IQ": false,
+      "PEAK": false,
+      "BAND": false
+    },
+    "mid_scores": {
+      "power_score": 19.79898987322333,
+      "iq_score": 20.0,
+      "peak_score": 19.79898987322333,
+      "power_hit": false,
+      "peak_hit": true,
+      "iq_hit": false
+    },
+    "mid_mismatch": {
+      "POWER": false,
+      "IQ": false,
+      "PEAK": false,
+      "BAND": false
+    }
+  },
+  "geometry": "The two boards are a few centimetres apart, not cabled. OTA is the only RF path.",
+  "signal": "1 MHz IQ tone, no modulation",
+  "qpsk": "NOT_EXECUTED",
+  "distance_sweep": "NOT_EXECUTED",
+  "absolute_dbm": "UNKNOWN",
+  "stock_thresholds": {
+    "POWER_rms": 40.0,
+    "IQ_abs": 60.0,
+    "PEAK_min_rms": 15.0,
+    "PEAK_threshold_dbfs_unused": -6.0,
+    "BAND_dbfs": -15.0,
+    "BAND_fraction": 0.15,
+    "BAND_hz": [
+      -2000000.0,
+      2000000.0
+    ]
+  },
+  "decisions": 900,
+  "flashed": true,
+  "zigbee_disabled": false,
+  "http_before": {
+    "88": {
+      "version": "0.3.4",
+      "sketchUsed": 1286064,
+      "name": "Esp-iq",
+      "mac": "68B6B329339C",
+      "wifiStatus": "connected",
+      "sysState": "ready"
+    },
+    "89": {
+      "version": "0.3.8",
+      "sketchUsed": 1294304,
+      "name": "HuProbe",
+      "mac": "68B6B32BC568",
+      "wifiStatus": "connected",
+      "sysState": "ready"
+    }
+  },
+  "zigbee_off": {
+    "before": true,
+    "requested": false,
+    "utc": "20261205T211643.596456Z"
+  },
+  "network": {
+    "channel": 11,
+    "pan_id": 5706,
+    "nwk": 0,
+    "nominal_center_mhz": 2405
+  },
+  "zigbee_on": {
+    "before": false,
+    "requested": true,
+    "utc": "20261205T211731.863552Z"
+  },
+  "zigbee_connection": true,
+  "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+  "wifi_mhz": 2462,
+  "zb_mhz": 2405,
+  "tx_info": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000",
+  "tx_ch": "OK",
+  "tx_rate": "OK",
+  "tx_nco_flag": "OK",
+  "tx_info_armed": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000",
+  "path_gate": {
+    "ok": true,
+    "n_on": 25,
+    "n_off": 25,
+    "on_near": 1.0,
+    "off_near": 0.0
+  },
+  "choice": {
+    "rule": "admissible",
+    "detector": "POWER",
+    "threshold": 80,
+    "amp": 30,
+    "pfa": 0.0075
+  },
+  "repeat_amps": [
+    30,
+    20
+  ],
+  "tx_info_end": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=12800 run=0 play=00000000",
+  "result": "RUN",
+  "tx_info_final": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=12800 run=0 play=00000000",
+  "restored": true,
+  "http_after": {
+    "88": {
+      "version": "0.3.4",
+      "sketchUsed": 1286064,
+      "name": "Esp-iq",
+      "mac": "68B6B329339C",
+      "wifiStatus": "connected",
+      "sysState": "ready"
+    },
+    "89": {
+      "version": "0.3.8",
+      "sketchUsed": 1294304,
+      "name": "HuProbe",
+      "mac": "68B6B32BC568",
+      "wifiStatus": "connected",
+      "sysState": "ready"
+    }
+  },
+  "zigbee_after": true,
+  "ended": "2026-12-05T23:11:51Z",
+  "rows_before_repeat": 800
+}

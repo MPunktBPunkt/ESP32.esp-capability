@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="460">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="22" font-family="sans-serif" font-size="14">False-alarm probability at the stock threshold</text>
+<line x1="70" y1="412.0" x2="660" y2="412.0" stroke="#ddd"/>
+<text x="8" y="416.0" font-size="11" font-family="sans-serif">0.00</text>
+<line x1="70" y1="318.0" x2="660" y2="318.0" stroke="#ddd"/>
+<text x="8" y="322.0" font-size="11" font-family="sans-serif">0.25</text>
+<line x1="70" y1="224.0" x2="660" y2="224.0" stroke="#ddd"/>
+<text x="8" y="228.0" font-size="11" font-family="sans-serif">0.50</text>
+<line x1="70" y1="130.0" x2="660" y2="130.0" stroke="#ddd"/>
+<text x="8" y="134.0" font-size="11" font-family="sans-serif">0.75</text>
+<line x1="70" y1="36.0" x2="660" y2="36.0" stroke="#ddd"/>
+<text x="8" y="40.0" font-size="11" font-family="sans-serif">1.00</text>
+<polyline fill="none" stroke="#1d4e89" stroke-width="2" points="660.0,306.7 631.7,351.8 591.7,397.0 563.4,336.8 523.5,336.8 495.2,336.8 455.2,381.9 404.9,366.9 365.0,351.8 336.7,351.8 296.7,351.8 261.6,351.8 228.5,336.8 178.2,381.9 138.3,336.8 70.0,381.9"/>
+<text x="668" y="36" font-size="12" font-family="sans-serif" fill="#1d4e89">POWER</text>
+<polyline fill="none" stroke="#c44900" stroke-width="2" points="660.0,306.7 631.7,336.8 591.7,397.0 563.4,321.8 523.5,351.8 495.2,321.8 455.2,336.8 404.9,366.9 365.0,336.8 336.7,321.8 296.7,336.8 261.6,336.8 228.5,336.8 178.2,351.8 138.3,321.8 70.0,366.9"/>
+<text x="668" y="54" font-size="12" font-family="sans-serif" fill="#c44900">PEAK</text>
+<polyline fill="none" stroke="#2a9d8f" stroke-width="2" points="660.0,36.0 631.7,36.0 591.7,36.0 563.4,66.1 523.5,51.0 495.2,36.0 455.2,36.0 404.9,36.0 365.0,36.0 336.7,36.0 296.7,36.0 261.6,36.0 228.5,36.0 178.2,36.0 138.3,36.0 70.0,36.0"/>
+<text x="668" y="72" font-size="12" font-family="sans-serif" fill="#2a9d8f">BAND</text>
+<polyline fill="none" stroke="#6a4c93" stroke-width="2" points="660.0,291.7 631.7,321.8 591.7,351.8 563.4,321.8 523.5,336.8 495.2,306.7 455.2,306.7 404.9,351.8 365.0,321.8 336.7,276.6 296.7,306.7 261.6,306.7 228.5,291.7 178.2,276.6 138.3,261.6 70.0,321.8"/>
+<text x="668" y="90" font-size="12" font-family="sans-serif" fill="#6a4c93">IQ</text>
+<text x="380.0" y="452" font-size="12" font-family="sans-serif">TX IQ amplitude (sweep order)</text>
+<text x="16" y="230.0" font-size="12" font-family="sans-serif" transform="rotate(-90 16,230.0)">Pfa</text>
+</svg>
