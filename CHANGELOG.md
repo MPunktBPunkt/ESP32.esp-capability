@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.1
+
+Serial `RGAIN EDGE` calls `phy_force_rx_gain(0, 0)`, then `(1, 0)`, then `(0, 0)` again, and reads `0x6001c02c` between those calls. It then writes the pair saved before the first change and reads that word immediately and again after 20 ms, 50 ms, and 200 ms. No other gain value is used.
+
 ## 0.17.0
 
 Serial `RGAIN STEP` accepts only `(0,0)` and `(1,0)`. It calls `phy_force_rx_gain` and reads `0x6001c02c` immediately and three more times before any restore. `RGAIN PEEK` reads that word four times and does not call the force function. `AGCOFF` records three snapshots of the AGC words before it restores them if the association drops. The command does not call `esp_wifi_set_channel` and does not write regi2c blocks `0x62`, `0x63`, `0x65`, or `0x67`. CAP16 is not started.

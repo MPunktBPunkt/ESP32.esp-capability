@@ -1198,7 +1198,7 @@ const char* finishShort(GainOut& out, const char* op, int ok, const char* err, c
 }  // namespace
 
 const char* handleRxGain(const char* args) {
-    static char body[3072];
+    static char body[4600];
     GainOut out(body, sizeof(body));
     while (args != nullptr && *args == ' ') {
         ++args;
@@ -1501,6 +1501,68 @@ const char* handleRxGain(const char* args) {
         appendSnap(out, "e0", snap[0]);
         appendSnap(out, "e1", snap[1]);
         appendSnap(out, "e2", snap[2]);
+        appendRegs(out);
+        appendTail(out);
+        return out.buf;
+    }
+
+    if (strcmp(args, "EDGE") == 0) {
+        if (gGainAborted) {
+            return finishShort(out, "edge", 0, "aborted", ap, assoc);
+        }
+        captureGainFields();
+        phy_force_rx_gain(0, 0);
+        MmSnap a0;
+        takeSnap(a0);
+        phy_force_rx_gain(1, 0);
+        MmSnap b0;
+        takeSnap(b0);
+        vTaskDelay(pdMS_TO_TICKS(5));
+        MmSnap b1;
+        takeSnap(b1);
+        vTaskDelay(pdMS_TO_TICKS(5));
+        MmSnap b2;
+        takeSnap(b2);
+        vTaskDelay(pdMS_TO_TICKS(10));
+        MmSnap b3;
+        takeSnap(b3);
+        phy_force_rx_gain(0, 0);
+        MmSnap c0;
+        takeSnap(c0);
+        vTaskDelay(pdMS_TO_TICKS(20));
+        esp_task_wdt_reset();
+        MmSnap c1;
+        takeSnap(c1);
+        phy_force_rx_gain(gSavedManual, gSavedIndex);
+        MmSnap r0;
+        takeSnap(r0);
+        vTaskDelay(pdMS_TO_TICKS(20));
+        MmSnap r1;
+        takeSnap(r1);
+        vTaskDelay(pdMS_TO_TICKS(30));
+        esp_task_wdt_reset();
+        MmSnap r2;
+        takeSnap(r2);
+        vTaskDelay(pdMS_TO_TICKS(150));
+        esp_task_wdt_reset();
+        MmSnap r3;
+        takeSnap(r3);
+        assoc = staAssoc(ap);
+        out.add("{\"cmd\":\"rgain\",\"op\":\"edge\",\"ok\":1,\"err\":\"");
+        out.add(assoc ? "" : "assoc_lost");
+        out.add("\"");
+        appendSta(out, ap, assoc);
+        appendSnap(out, "a0", a0);
+        appendSnap(out, "b0", b0);
+        appendSnap(out, "b1", b1);
+        appendSnap(out, "b2", b2);
+        appendSnap(out, "b3", b3);
+        appendSnap(out, "c0", c0);
+        appendSnap(out, "c1", c1);
+        appendSnap(out, "r0", r0);
+        appendSnap(out, "r1", r1);
+        appendSnap(out, "r2", r2);
+        appendSnap(out, "r3", r3);
         appendRegs(out);
         appendTail(out);
         return out.buf;
