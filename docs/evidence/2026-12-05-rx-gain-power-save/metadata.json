@@ -1,0 +1,28 @@
+{
+  "image": "capability.0.17.2.esp32s3.bin",
+  "sha256": "145bd5b32dd2a604228602e4a7703e0bb55c2e256679c3cedd6886d2c8618af1",
+  "bytes": 1373072,
+  "fw": "0.17.2",
+  "git": "d2de20f01c71",
+  "built": "2026-12-05T11:10:28Z",
+  "board_mac": "68:b6:b3:29:33:9c",
+  "usb_serial": "54CE026242",
+  "port": "/dev/ttyACM0",
+  "bssid": "5c:49:79:d1:8e:a6",
+  "channel": 11,
+  "commands": [
+    "RGAIN PSQ",
+    "RGAIN PSM",
+    "RGAIN PSW",
+    "RGAIN PSN",
+    "RGAIN PSW",
+    "RGAIN PSR",
+    "RGAIN PSQ"
+  ],
+  "restore_image_sha256": "d263855a2a7bd4057eb3d6650740dc8eeeff99623f818be3f65331d772221a5a",
+  "correlation": "STRONGLY_SUPPORTED",
+  "esp_phy_enable_writer": "NOT_PROVEN",
+  "agc": "not_called",
+  "cap16": "not_executed",
+  "board_89": "not_opened"
+}
