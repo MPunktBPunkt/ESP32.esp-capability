@@ -2,7 +2,7 @@
 
 ## 0.17.4
 
-Serial `RGAIN AGCR` sets `WIFI_PS_NONE`, requires the known baseline `0x364052ed` and the known BSSID on channel 11, then calls `phy_force_rx_gain(1, 0)` once and `phy_force_rx_gain(0, 54)` once. Between those calls it only reads `0x6001c02c`, `0x6001c01c`, `0x6001c034`, `0x6001c080`, `phy_get_rx_gain(0)`, and the station RSSI. It does not call the AGC enable or disable functions, does not arm CSI, and does not capture. When both windows hold, it restores the previous power-save mode and reads the same words again without another force.
+Serial `RGAIN AGCR` sets `WIFI_PS_NONE`, requires the known baseline `0x364052ed` and the known BSSID on channel 11, then calls `phy_force_rx_gain(1, 0)` once and `phy_force_rx_gain(0, 54)` once. Between those calls it only reads `0x6001c02c`, `0x6001c01c`, `0x6001c034`, `0x6001c080`, `phy_get_rx_gain(0)`, and the station RSSI. It does not call the AGC enable or disable functions, does not arm CSI, and does not capture. When both windows hold, it restores the previous power-save mode and reads the same words again without another force. The measured image `67a8aa4d14b4` omitted one quote after the second state-B word. The values in that reply are intact. The quote is closed in the source after the measurement and was not flashed.
 
 ## 0.17.3
 
