@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">
+<rect width="400" height="400" fill="white"/>
+<line x1="40" y1="200" x2="360" y2="200" stroke="#ccc"/>
+<line x1="200" y1="40" x2="200" y2="360" stroke="#ccc"/>
+<circle cx="105.1" cy="294.9" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="105.1" cy="231.6" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="105.1" cy="168.4" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="105.1" cy="105.1" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="168.4" cy="294.9" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="168.4" cy="231.6" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="168.4" cy="168.4" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="168.4" cy="105.1" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="231.6" cy="294.9" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="231.6" cy="231.6" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="231.6" cy="168.4" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="231.6" cy="105.1" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="294.9" cy="294.9" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="294.9" cy="231.6" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="294.9" cy="168.4" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="294.9" cy="105.1" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="105.1" cy="294.9" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="105.1" cy="231.6" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="105.1" cy="168.4" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="105.1" cy="105.1" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="168.4" cy="294.9" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="168.4" cy="231.6" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="168.4" cy="168.4" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="168.4" cy="105.1" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="231.6" cy="294.9" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="231.6" cy="231.6" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="231.6" cy="168.4" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="231.6" cy="105.1" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="294.9" cy="294.9" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="294.9" cy="231.6" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="294.9" cy="168.4" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="294.9" cy="105.1" r="6" fill="none" stroke="#1d4ed8"/>
+<circle cx="252.9" cy="302.4" r="2.2" fill="#b91c1c"/>
+<circle cx="56.8" cy="283.1" r="2.2" fill="#b91c1c"/>
+<circle cx="199.7" cy="96.4" r="2.2" fill="#b91c1c"/>
+<circle cx="298.9" cy="46.5" r="2.2" fill="#b91c1c"/>
+<circle cx="-4.9" cy="105.2" r="2.2" fill="#b91c1c"/>
+<circle cx="288.4" cy="216.7" r="2.2" fill="#b91c1c"/>
+<circle cx="273.0" cy="197.3" r="2.2" fill="#b91c1c"/>
+<circle cx="167.3" cy="359.4" r="2.2" fill="#b91c1c"/>
+<circle cx="151.8" cy="-26.8" r="2.2" fill="#b91c1c"/>
+<circle cx="84.7" cy="46.6" r="2.2" fill="#b91c1c"/>
+<circle cx="103.5" cy="99.7" r="2.2" fill="#b91c1c"/>
+<circle cx="260.7" cy="159.7" r="2.2" fill="#b91c1c"/>
+<circle cx="272.3" cy="262.9" r="2.2" fill="#b91c1c"/>
+<circle cx="302.7" cy="400.3" r="2.2" fill="#b91c1c"/>
+<circle cx="318.2" cy="18.4" r="2.2" fill="#b91c1c"/>
+<circle cx="232.4" cy="213.4" r="2.2" fill="#b91c1c"/>
+<circle cx="303.8" cy="166.3" r="2.2" fill="#b91c1c"/>
+<circle cx="240.5" cy="204.1" r="2.2" fill="#b91c1c"/>
+<circle cx="154.3" cy="204.4" r="2.2" fill="#b91c1c"/>
+<circle cx="103.8" cy="201.8" r="2.2" fill="#b91c1c"/>
+<circle cx="174.7" cy="240.9" r="2.2" fill="#b91c1c"/>
+<circle cx="224.5" cy="181.4" r="2.2" fill="#b91c1c"/>
+<circle cx="245.3" cy="233.8" r="2.2" fill="#b91c1c"/>
+<circle cx="179.1" cy="206.1" r="2.2" fill="#b91c1c"/>
+<circle cx="77.4" cy="219.5" r="2.2" fill="#b91c1c"/>
+<circle cx="236.9" cy="188.6" r="2.2" fill="#b91c1c"/>
+<circle cx="134.7" cy="121.1" r="2.2" fill="#b91c1c"/>
+<circle cx="94.4" cy="162.9" r="2.2" fill="#b91c1c"/>
+<circle cx="368.8" cy="150.4" r="2.2" fill="#b91c1c"/>
+<circle cx="41.1" cy="274.9" r="2.2" fill="#b91c1c"/>
+<circle cx="243.3" cy="276.5" r="2.2" fill="#b91c1c"/>
+<circle cx="253.6" cy="105.5" r="2.2" fill="#b91c1c"/>
+</svg>
