@@ -1,4 +1,4 @@
-# Status — 0.15.1 RF dump run
+# Status — 0.16.0 RX-gain force
 
 Checked 2026-12-04. A compiled binary is a software path. Hardware rows below cite the captured run, not the build.
 
@@ -33,9 +33,10 @@ Checked 2026-12-04. A compiled binary is a software path. Hardware rows below ci
 | Gate 13 sample format | NOT_RUN. Bericht `docs/evidence/2026-12-05-gate13-rf-adc-validation-88`. Gate 12 did not deliver a reproducible sample buffer, so packing, rate, FFT, and RF sensitivity were not measured. No new image. No new audit |
 | Gate 14 VCO control | Read-only on `.88`, evidence `docs/evidence/2026-12-05-gate14-vco-control-88`. Two `RF.SNAP` reads on associated channel 11, HT40, image `0.14.0` / `b67f93c20cf3`. The five bytes match the channel-11 image. No register write. Channels 1 and 6 were not switched. `.89` was not opened. No new audit |
 | Gate 14 AGC forensics | Read-only on `.88`, evidence `docs/evidence/2026-12-05-gate14-agc-forensics-88`. Six `RF.SNAP` and three `CSIH` windows, channel 11 held, image `0.14.0` / `b67f93c20cf3`. The 28 register bytes matched. RSSI stayed −40. Signed CSI sums did not. No transmit-power step. No register write. `.89` was not opened. No new audit |
+| Gate 15 RX-gain force | MEASURED on `.88`, evidence `docs/evidence/2026-12-05-gate15-rx-gain-control-88`. Image `0.16.0` / `9513a0252f9f`, channel 11 held. `phy_force_rx_gain(0, 0)` changed bits 31:24 of `0x6001c02c` from `0x36` to `0x00` and the byte held. RSSI stayed near −40. `phy_get_rx_gain(0)` stayed 82. CSI sums did not form a step. `phy_force_rx_gain(1, 0)` returned no sample. AGC disable and CAP16 were not run. Blocks `0x62`, `0x63`, `0x65`, and `0x67` were only read. `.89` was not opened |
 | RF TX, PLL writes, BLE on-air, Zigbee tests | not implemented |
 | Negative tests | host cases, plus device `NO.SUCH` → UNKNOWN |
-| New audit in technology-audit | A-2026-152 from the 256-word dump run. A-2026-151 from the idle dump-address reads. A-2026-150 from the CSI-versus-ADC path. A-2026-149 from the 11/11 word check and the cap comparison. A-2026-148 from the register decode. A-2026-147 from the SoftAP channel sweep. A-2026-146 from the channel-11 hold. A-2026-145 from the RF observability gate. A-2026-144 from the RF CSI gate. A-2026-143 from Gate 6. A-2026-142 from Gate 5. A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
+| New audit in technology-audit | A-2026-154 from the RX-gain force run. A-2026-153 from the closed PHY call arguments. A-2026-152 from the 256-word dump run. A-2026-151 from the idle dump-address reads. A-2026-150 from the CSI-versus-ADC path. A-2026-149 from the 11/11 word check and the cap comparison. A-2026-148 from the register decode. A-2026-147 from the SoftAP channel sweep. A-2026-146 from the channel-11 hold. A-2026-145 from the RF observability gate. A-2026-144 from the RF CSI gate. A-2026-143 from Gate 6. A-2026-142 from Gate 5. A-2026-141 from Gate 4. A-2026-140 from Gate 3. None from Gate 0, Gate 1, or Gate 2 |
 | `.88` after the channel sweep | iq `0.3.4`, `sketchUsed` 1286064, `iqEnabled` true, `sysState` ready, iq phase `5-remote-iqtx`, Wi-Fi connected |
 | `.89` after the channel sweep | iq `0.3.8`, `sketchUsed` 1294304, name `HuProbe`, `iqEnabled` true, `sysState` ready, iq phase `5-remote-iqtx`, Wi-Fi connected |
 
