@@ -1,0 +1,68 @@
+{
+  "started": "2026-12-05T13:26:04Z",
+  "serial": "54CE026242",
+  "set_channel": "not called",
+  "reason_no_hop": "AutoChannelEnabled is true and TR-064 has no action that turns it back on",
+  "fritz_before": {
+    "channel": 11,
+    "auto": true,
+    "possible": "1,2,3,4,5,6,7,8,9,10,11,12,13",
+    "band": "2400",
+    "bssid": "5C:49:79:D1:8E:A6",
+    "standard": "n",
+    "status": "Up",
+    "enable": true,
+    "packets_rx": 173249403,
+    "packets_tx": 28457,
+    "nominal_hz": 2462000000
+  },
+  "wifich_before": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+  "ap_bandwidth": "sta_second_channel=0",
+  "wifich_after": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+  "fritz_after": {
+    "channel": 11,
+    "auto": true,
+    "possible": "1,2,3,4,5,6,7,8,9,10,11,12,13",
+    "band": "2400",
+    "bssid": "5C:49:79:D1:8E:A6",
+    "standard": "n",
+    "status": "Up",
+    "enable": true,
+    "packets_rx": 173263270,
+    "packets_tx": 28457,
+    "nominal_hz": 2462000000
+  },
+  "probes": [
+    {
+      "mhz": 2462,
+      "line": "PLLPROBE path=product req=2462 chanfreq=2462 offset=0 w_h1=000000 w_h0=000000 r63_0_h1=00 r63_3_h1=00 r63_4_h1=00 r63_5_h1=00 r62_7_h1=00 r62_12_h1=00 r65_0_h1=00 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "mhz": 2457,
+      "line": "PLLPROBE path=product req=2457 chanfreq=2457 offset=0 w_h1=31e666 w_h0=31e666 r63_0_h1=17 r63_3_h1=31 r63_4_h1=e6 r63_5_h1=66 r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "mhz": 2467,
+      "line": "PLLPROBE path=product req=2467 chanfreq=2467 offset=0 w_h1=323bbb w_h0=323bbb r63_0_h1=17 r63_3_h1=32 r63_4_h1=3b r63_5_h1=bb r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "mhz": 2452,
+      "line": "PLLPROBE path=product req=2452 chanfreq=2452 offset=0 w_h1=31bbbb w_h0=31bbbb r63_0_h1=17 r63_3_h1=31 r63_4_h1=bb r63_5_h1=bb r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "mhz": 2472,
+      "line": "PLLPROBE path=product req=2472 chanfreq=2472 offset=0 w_h1=326666 w_h0=326666 r63_0_h1=17 r63_3_h1=32 r63_4_h1=66 r63_5_h1=66 r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "mhz": 2437,
+      "line": "PLLPROBE path=product req=2437 chanfreq=2437 offset=0 w_h1=000000 w_h0=000000 r63_0_h1=00 r63_3_h1=00 r63_4_h1=00 r63_5_h1=00 r62_7_h1=00 r62_12_h1=00 r65_0_h1=00 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "mhz": 2412,
+      "line": "PLLPROBE path=product req=2412 chanfreq=2412 offset=0 w_h1=306666 w_h0=306666 r63_0_h1=17 r63_3_h1=30 r63_4_h1=66 r63_5_h1=66 r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    }
+  ],
+  "n": 80,
+  "wide": 80,
+  "ended": "2026-12-05T13:32:52Z"
+}

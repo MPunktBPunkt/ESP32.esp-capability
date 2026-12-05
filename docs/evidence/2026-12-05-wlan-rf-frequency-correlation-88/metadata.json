@@ -1,0 +1,34 @@
+{
+  "gate": "wlan-rf-frequency-correlation",
+  "result": "PARTIAL",
+  "pass": false,
+  "absolute_lo": "UNKNOWN",
+  "ap": {
+    "bssid": "5C:49:79:D1:8E:A6",
+    "channel": 11,
+    "nominal_center_hz": 2462000000,
+    "auto_channel": true,
+    "set_channel_called": false,
+    "standard": "n",
+    "sta_second_channel": 0,
+    "tr064_width": "UNKNOWN"
+  },
+  "rx": {
+    "board": "68:b6:b3:29:33:9c",
+    "firmware": "esp-iq 0.3.4",
+    "sketch_used": 1286064,
+    "fs_hz": 16000000,
+    "n": 16380,
+    "path": "PLLPROBE product, IQ CFG, CAP16"
+  },
+  "words_read": {
+    "2412": "306666",
+    "2437": "000000",
+    "2452": "31bbbb",
+    "2457": "31e666",
+    "2462": "000000",
+    "2467": "323bbb",
+    "2472": "326666"
+  },
+  "board_89_opened": false
+}
