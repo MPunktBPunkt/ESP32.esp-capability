@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.1
+
+The 256-word dump command keeps the product pointer `0x3fcd0000`. The heap guard starts at `0x3fcc0000` and ends at `0x3fce0000`. The esp-iq guard start `0x3fcb0000` overlaps this image's static DRAM, which reaches `0x3fcb9d08`, and that overlap aborts at boot. Image `0.15.0` did not reach the command.
+
 ## 0.15.0
 
 Serial `CAP1` runs the existing esp-iq capture once: `prepare_rx` path 0, then `dump_once` of 256 words at rate code 0. 256 is the smallest count that function accepts. The lane register is written back to the value read before the cycle. No other dump length, rate, or register sequence is implemented.

@@ -28,8 +28,10 @@ void rom_rx_gain_force(unsigned manual, unsigned index);
 unsigned rom_chip_i2c_readReg(unsigned block, unsigned host, unsigned reg);
 }
 
-/* Same window esp-iq reserves so the dump pointer is not a heap block. */
-SOC_RESERVE_MEMORY_REGION(0x3fcb0000, 0x3fce0000, cap_s3_rf_dump);
+/* Dump pointer stays 0x3fcd0000. esp-iq guards 0x3fcb0000..0x3fce0000.
+ * This image's static DRAM already ends at 0x3fcb9d08, so that start
+ * overlaps and the boot layout aborts. The guard starts at 0x3fcc0000. */
+SOC_RESERVE_MEMORY_REGION(0x3fcc0000, 0x3fce0000, cap_s3_rf_dump);
 
 namespace caphw {
 namespace {
