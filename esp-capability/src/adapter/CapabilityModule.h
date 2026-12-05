@@ -36,6 +36,7 @@ private:
     void handleRun();
     void handleRf();
     void handleWifi();
+    void handleRxGain();
     void handleSerialLine(char* line);
 
     cap::Registry registry_;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.0
+
+Serial `RGAIN` and `GET /api/capability/rgain` read `phy_get_rx_gain(0)`, the word at `0x6001c02c`, the three AGC words, a 2 s CSI window, and the 28 known register bytes. `FORCE` accepts only `(0,0)` and `(1,0)`. `RESTORE` writes those two fields back to the values saved before the first change and, if this command disabled it, calls `ram_enable_wifi_agc`. The command does not call `esp_wifi_set_channel` and does not write regi2c blocks `0x62`, `0x63`, `0x65`, or `0x67`. CAP16 is not started.
+
 ## 0.15.1
 
 The 256-word dump command keeps the product pointer `0x3fcd0000`. The heap guard starts at `0x3fcc0000` and ends at `0x3fce0000`. The esp-iq guard start `0x3fcb0000` overlaps this image's static DRAM, which reaches `0x3fcb9d08`, and that overlap aborts at boot. Image `0.15.0` did not reach the command.

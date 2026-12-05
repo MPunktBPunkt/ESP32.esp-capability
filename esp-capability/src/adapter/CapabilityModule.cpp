@@ -466,6 +466,10 @@ void CapabilityModule::handleSerialLine(char* line) {
         caphw::printCsiHold(line[4] == 0 ? 2000u : static_cast<uint32_t>(atoi(line + 4)));
         return;
     }
+    if (strncmp(line, "RGAIN", 5) == 0 && (line[5] == 0 || line[5] == ' ')) {
+        Serial.println(caphw::handleRxGain(line + 5));
+        return;
+    }
     if (strncmp(line, "BCAST ", 6) == 0) {
         caphw::labBurst(atoi(line + 6));
         return;
@@ -543,6 +547,7 @@ void CapabilityModule::registerRoutes(WebServer& server) {
     server.on("/api/capability/run", HTTP_GET, [this]() { handleRun(); });
     server.on("/api/capability/rf", HTTP_GET, [this]() { handleRf(); });
     server.on("/api/capability/wifi", HTTP_GET, [this]() { handleWifi(); });
+    server.on("/api/capability/rgain", HTTP_GET, [this]() { handleRxGain(); });
 }
 
 void CapabilityModule::handlePanel() {
@@ -608,6 +613,37 @@ void CapabilityModule::handleWifi() {
              cfg.assoc ? 1u : 0u, cfg.primary, cfg.second, cfg.bw, cfg.ap_primary, cfg.ap_bw,
              cfg.assoc ? cfg.rssi : 0, cfg.bssid, cfg.ssid);
     server_->send(200, "application/json", body);
+}
+
+void CapabilityModule::handleRxGain() {
+    if (!server_) {
+        return;
+    }
+    const String op = server_->arg("op");
+    char args[32];
+    args[0] = 0;
+    if (op == "read" || op.length() == 0) {
+        snprintf(args, sizeof(args), "READ");
+    } else if (op == "restore") {
+        snprintf(args, sizeof(args), "RESTORE");
+    } else if (op == "agcoff") {
+        snprintf(args, sizeof(args), "AGCOFF");
+    } else if (op == "agcon") {
+        snprintf(args, sizeof(args), "AGCON");
+    } else if (op == "force") {
+        const String a = server_->arg("a");
+        const String b = server_->arg("b");
+        if (!((a == "0" || a == "1") && b == "0")) {
+            server_->send(200, "application/json",
+                          "{\"cmd\":\"rgain\",\"op\":\"force\",\"ok\":0,\"err\":\"rejected\"}");
+            return;
+        }
+        snprintf(args, sizeof(args), "FORCE %s %s", a.c_str(), b.c_str());
+    } else {
+        server_->send(200, "application/json", "{\"cmd\":\"rgain\",\"ok\":0,\"err\":\"op\"}");
+        return;
+    }
+    server_->send(200, "application/json", caphw::handleRxGain(args));
 }
 
 void CapabilityModule::handleRf() {

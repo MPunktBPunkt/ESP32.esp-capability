@@ -12,7 +12,7 @@
 #define DEVICE_NAME            "ESP32.esp-capability"
 #endif
 #ifndef FW_VERSION
-#define FW_VERSION             "0.15.1"
+#define FW_VERSION             "0.16.0"
 #endif
 
 /* scripts/build.sh writes BuildStamp.h. IDE builds keep the unknown defaults. */

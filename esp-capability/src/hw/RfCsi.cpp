@@ -22,10 +22,15 @@
 #include <esp_timer.h>
 #include <esp_wifi.h>
 #include <freertos/FreeRTOS.h>
+#include <soc/soc.h>
 #include <freertos/task.h>
 #include <soc/regi2c_bbpll.h>
 
 extern "C" unsigned rom_chip_i2c_readReg(unsigned block, unsigned host, unsigned reg);
+extern "C" void phy_force_rx_gain(unsigned manual, unsigned index);
+extern "C" unsigned phy_get_rx_gain(unsigned arg);
+extern "C" void ram_enable_wifi_agc(void);
+extern "C" void ram_disable_wifi_agc(void);
 
 namespace caphw {
 namespace {
@@ -921,6 +926,434 @@ void printCsiHold(uint32_t durationMs) {
         static_cast<long long>(headSum), static_cast<unsigned long>(headN), static_cast<long long>(bodySum),
         static_cast<unsigned long>(bodyN), unst, regText);
     disarm();
+}
+
+namespace {
+
+/* ROM rom_rx_gain_force RMWs only these fields of this word. */
+constexpr uint32_t kRxGainReg = 0x6001c02cu;
+constexpr uint32_t kAgc01c = 0x6001c01cu;
+constexpr uint32_t kAgc034 = 0x6001c034u;
+constexpr uint32_t kAgc080 = 0x6001c080u;
+
+bool gGainSaved = false;
+bool gAgcOff = false;
+bool gGainAborted = false;
+uint8_t gSavedManual = 0;
+uint8_t gSavedIndex = 0;
+
+uint32_t mmioRead(uint32_t addr) {
+    __asm__ __volatile__("memw" ::: "memory");
+    const uint32_t value = *reinterpret_cast<volatile uint32_t*>(addr);
+    __asm__ __volatile__("memw" ::: "memory");
+    return value;
+}
+
+bool staAssoc(wifi_ap_record_t& ap) {
+    memset(&ap, 0, sizeof(ap));
+    return esp_wifi_sta_get_ap_info(&ap) == ESP_OK;
+}
+
+void captureGainFields() {
+    if (gGainSaved) {
+        return;
+    }
+    const uint32_t word = mmioRead(kRxGainReg);
+    gSavedManual = static_cast<uint8_t>((word >> 23) & 1u);
+    gSavedIndex = static_cast<uint8_t>((word >> 24) & 0xffu);
+    gGainSaved = true;
+}
+
+void restoreGainFields() {
+    if (gGainSaved) {
+        phy_force_rx_gain(gSavedManual, gSavedIndex);
+    }
+    if (gAgcOff) {
+        ram_enable_wifi_agc();
+        gAgcOff = false;
+    }
+}
+
+struct GainOut {
+    char* buf;
+    unsigned cap;
+    unsigned n;
+    bool bad;
+
+    explicit GainOut(char* dst, unsigned dstCap) : buf(dst), cap(dstCap), n(0), bad(dst == nullptr || dstCap < 2) {
+        if (!bad) {
+            buf[0] = 0;
+        }
+    }
+
+    void add(const char* text) {
+        if (bad || text == nullptr) {
+            return;
+        }
+        while (*text != 0) {
+            if (n + 1 >= cap) {
+                bad = true;
+                buf[cap - 1] = 0;
+                return;
+            }
+            buf[n++] = *text++;
+            buf[n] = 0;
+        }
+    }
+
+    void u32(unsigned long value) {
+        char tmp[16];
+        snprintf(tmp, sizeof(tmp), "%lu", value);
+        add(tmp);
+    }
+
+    void i32(long value) {
+        char tmp[16];
+        snprintf(tmp, sizeof(tmp), "%ld", value);
+        add(tmp);
+    }
+
+    void i64(long long value) {
+        char tmp[24];
+        snprintf(tmp, sizeof(tmp), "%lld", value);
+        add(tmp);
+    }
+
+    void u64(unsigned long long value) {
+        char tmp[24];
+        snprintf(tmp, sizeof(tmp), "%llu", value);
+        add(tmp);
+    }
+
+    void hex32(uint32_t value) {
+        char tmp[12];
+        snprintf(tmp, sizeof(tmp), "%08lx", static_cast<unsigned long>(value));
+        add(tmp);
+    }
+};
+
+void appendSta(GainOut& out, const wifi_ap_record_t& ap, bool assoc) {
+    wifi_second_chan_t second = WIFI_SECOND_CHAN_NONE;
+    uint8_t primary = 0;
+    esp_wifi_get_channel(&primary, &second);
+    wifi_bandwidth_t bw = WIFI_BW_HT20;
+    esp_wifi_get_bandwidth(WIFI_IF_STA, &bw);
+    out.add(",\"assoc\":");
+    out.u32(assoc ? 1u : 0u);
+    out.add(",\"channel\":");
+    out.u32(primary);
+    out.add(",\"second\":");
+    out.u32(static_cast<unsigned>(second));
+    out.add(",\"bw\":");
+    out.u32(static_cast<unsigned>(bw));
+    out.add(",\"ap_rssi\":");
+    out.i32(assoc ? ap.rssi : 0);
+    char mac[20];
+    if (assoc) {
+        snprintf(mac, sizeof(mac), "%02x:%02x:%02x:%02x:%02x:%02x", ap.bssid[0], ap.bssid[1], ap.bssid[2], ap.bssid[3],
+                 ap.bssid[4], ap.bssid[5]);
+    } else {
+        mac[0] = 0;
+    }
+    out.add(",\"bssid\":\"");
+    out.add(mac);
+    out.add("\"");
+}
+
+void appendGainWord(GainOut& out, const char* name, uint32_t word) {
+    out.add(",\"");
+    out.add(name);
+    out.add("\":\"");
+    out.hex32(word);
+    out.add("\",\"bit23_");
+    out.add(name);
+    out.add("\":");
+    out.u32((word >> 23) & 1u);
+    out.add(",\"idx_");
+    out.add(name);
+    out.add("\":");
+    out.u32((word >> 24) & 0xffu);
+}
+
+void appendTail(GainOut& out) {
+    out.add(",\"saved\":");
+    out.u32(gGainSaved ? 1u : 0u);
+    out.add(",\"saved_manual\":");
+    out.u32(gSavedManual);
+    out.add(",\"saved_index\":");
+    out.u32(gSavedIndex);
+    out.add(",\"agc_off\":");
+    out.u32(gAgcOff ? 1u : 0u);
+    out.add(",\"aborted\":");
+    out.u32(gGainAborted ? 1u : 0u);
+    out.add(",\"cap16\":\"not_executed\",\"fw\":\"");
+    out.add(FW_VERSION);
+    out.add("\",\"git\":\"");
+    out.add(FW_GIT);
+    out.add("\"}");
+}
+
+const char* finishShort(GainOut& out, const char* op, int ok, const char* err, const wifi_ap_record_t& ap, bool assoc) {
+    const uint32_t word = mmioRead(kRxGainReg);
+    const uint32_t a01c = mmioRead(kAgc01c);
+    const uint32_t a034 = mmioRead(kAgc034);
+    const uint32_t a080 = mmioRead(kAgc080);
+    out.add("{\"cmd\":\"rgain\",\"op\":\"");
+    out.add(op);
+    out.add("\",\"ok\":");
+    out.u32(ok ? 1u : 0u);
+    out.add(",\"err\":\"");
+    out.add(err);
+    out.add("\"");
+    appendSta(out, ap, assoc);
+    appendGainWord(out, "w", word);
+    out.add(",\"agc01c\":\"");
+    out.hex32(a01c);
+    out.add("\",\"agc034\":\"");
+    out.hex32(a034);
+    out.add("\",\"agc080\":\"");
+    out.hex32(a080);
+    out.add("\"");
+    appendTail(out);
+    return out.buf;
+}
+
+}  // namespace
+
+const char* handleRxGain(const char* args) {
+    static char body[3072];
+    GainOut out(body, sizeof(body));
+    while (args != nullptr && *args == ' ') {
+        ++args;
+    }
+    if (args == nullptr) {
+        args = "";
+    }
+    esp_task_wdt_reset();
+
+#if !defined(CONFIG_IDF_TARGET_ESP32S3)
+    out.add("{\"cmd\":\"rgain\",\"ok\":0,\"err\":\"not_s3\"}");
+    return out.buf;
+#else
+    wifi_ap_record_t ap = {};
+    bool assoc = staAssoc(ap);
+
+    if (strcmp(args, "READ") == 0) {
+        if (!assoc && (gGainSaved || gAgcOff)) {
+            restoreGainFields();
+            gGainAborted = true;
+            assoc = staAssoc(ap);
+            return finishShort(out, "read", 0, "assoc_lost", ap, assoc);
+        }
+        const uint32_t w0 = mmioRead(kRxGainReg);
+        const uint32_t a01c0 = mmioRead(kAgc01c);
+        const uint32_t a0340 = mmioRead(kAgc034);
+        const uint32_t a0800 = mmioRead(kAgc080);
+        const unsigned g0 = phy_get_rx_gain(0);
+        const unsigned g1 = phy_get_rx_gain(0);
+        const uint32_t w1 = mmioRead(kRxGainReg);
+        char err[32] = "";
+        bool armed = false;
+        if (ensurePsram(err, sizeof(err)) && arm(err, sizeof(err))) {
+            armed = true;
+        } else {
+            disarm();
+        }
+        cap::RfHold hold = {};
+        if (armed) {
+            runWindow(hold, 2000, false);
+        }
+        const uint32_t w2 = mmioRead(kRxGainReg);
+        const uint32_t a01c2 = mmioRead(kAgc01c);
+        const uint32_t a0342 = mmioRead(kAgc034);
+        const uint32_t a0802 = mmioRead(kAgc080);
+        cap::RfReg regs[cap::kRfRegMax];
+        int regN = 0;
+        const uint8_t unst = reread(regs, regN);
+        assoc = staAssoc(ap);
+
+        int32_t rssiMin = 0;
+        int32_t rssiMax = 0;
+        int32_t rssiSum = 0;
+        int noiseMin = 0;
+        int noiseMax = 0;
+        uint16_t lenMin = 0;
+        uint16_t lenMax = 0;
+        int64_t sum = 0;
+        uint64_t sumsq = 0;
+        int bmin = 0;
+        int bmax = 0;
+        bool saw = false;
+        if (armed) {
+            for (uint32_t i = 0; i < gPsramN; ++i) {
+                const Slot& slot = gPsram[i];
+                if (!saw) {
+                    saw = true;
+                    rssiMin = rssiMax = slot.rssi;
+                    noiseMin = noiseMax = slot.noise;
+                    lenMin = lenMax = slot.len;
+                    bmin = 127;
+                    bmax = -128;
+                }
+                if (slot.rssi < rssiMin) rssiMin = slot.rssi;
+                if (slot.rssi > rssiMax) rssiMax = slot.rssi;
+                rssiSum += slot.rssi;
+                if (slot.noise < noiseMin) noiseMin = slot.noise;
+                if (slot.noise > noiseMax) noiseMax = slot.noise;
+                if (slot.len < lenMin) lenMin = slot.len;
+                if (slot.len > lenMax) lenMax = slot.len;
+                for (uint16_t b = 0; b < slot.stored; ++b) {
+                    const int s = static_cast<int8_t>(slot.buf[b]);
+                    sum += s;
+                    sumsq += static_cast<uint64_t>(static_cast<int64_t>(s) * s);
+                    if (s < bmin) bmin = s;
+                    if (s > bmax) bmax = s;
+                }
+            }
+        }
+        if (armed) {
+            disarm();
+        }
+        if (!assoc && (gGainSaved || gAgcOff)) {
+            restoreGainFields();
+            gGainAborted = true;
+        }
+
+        out.add("{\"cmd\":\"rgain\",\"op\":\"read\",\"ok\":");
+        out.u32(assoc && armed ? 1u : 0u);
+        out.add(",\"err\":\"");
+        if (!assoc) {
+            out.add("assoc");
+        } else if (!armed) {
+            out.add(err[0] ? err : "csi");
+        }
+        out.add("\"");
+        appendSta(out, ap, assoc);
+        out.add(",\"gain0\":");
+        out.u32(g0 & 0xffu);
+        out.add(",\"gain1\":");
+        out.u32(g1 & 0xffu);
+        appendGainWord(out, "w0", w0);
+        appendGainWord(out, "w1", w1);
+        appendGainWord(out, "w2", w2);
+        out.add(",\"agc01c_0\":\"");
+        out.hex32(a01c0);
+        out.add("\",\"agc034_0\":\"");
+        out.hex32(a0340);
+        out.add("\",\"agc080_0\":\"");
+        out.hex32(a0800);
+        out.add("\",\"agc01c_2\":\"");
+        out.hex32(a01c2);
+        out.add("\",\"agc034_2\":\"");
+        out.hex32(a0342);
+        out.add("\",\"agc080_2\":\"");
+        out.hex32(a0802);
+        out.add("\",\"cb\":");
+        out.u32(armed ? hold.callbacks : 0);
+        out.add(",\"len_min\":");
+        out.u32(saw ? lenMin : 0);
+        out.add(",\"len_max\":");
+        out.u32(saw ? lenMax : 0);
+        out.add(",\"rssi_min\":");
+        out.i32(saw ? rssiMin : 0);
+        out.add(",\"rssi_max\":");
+        out.i32(saw ? rssiMax : 0);
+        out.add(",\"rssi_sum\":");
+        out.i32(saw ? rssiSum : 0);
+        out.add(",\"noise_min\":");
+        out.i32(saw ? noiseMin : 0);
+        out.add(",\"noise_max\":");
+        out.i32(saw ? noiseMax : 0);
+        out.add(",\"sum\":");
+        out.i64(sum);
+        out.add(",\"sumsq\":");
+        out.u64(sumsq);
+        out.add(",\"bmin\":");
+        out.i32(saw ? bmin : 0);
+        out.add(",\"bmax\":");
+        out.i32(saw ? bmax : 0);
+        out.add(",\"unst\":");
+        out.u32(unst);
+        out.add(",\"regs\":\"");
+        for (int i = 0; i < regN; ++i) {
+            char piece[24];
+            snprintf(piece, sizeof(piece), "%s%02x.%u.%u=%02x", i ? "," : "", regs[i].block, regs[i].host, regs[i].addr,
+                     regs[i].value);
+            out.add(piece);
+        }
+        out.add("\"");
+        appendTail(out);
+        return out.buf;
+    }
+
+    if (strncmp(args, "FORCE ", 6) == 0) {
+        unsigned manual = 99;
+        unsigned index = 99;
+        if (sscanf(args + 6, "%u %u", &manual, &index) != 2 ||
+            !((manual == 0 && index == 0) || (manual == 1 && index == 0))) {
+            return finishShort(out, "force", 0, "rejected", ap, assoc);
+        }
+        if (gGainAborted) {
+            return finishShort(out, "force", 0, "aborted", ap, assoc);
+        }
+        if (!assoc) {
+            return finishShort(out, "force", 0, "assoc", ap, assoc);
+        }
+        captureGainFields();
+        phy_force_rx_gain(manual, index);
+        vTaskDelay(pdMS_TO_TICKS(200));
+        esp_task_wdt_reset();
+        assoc = staAssoc(ap);
+        if (!assoc) {
+            restoreGainFields();
+            gGainAborted = true;
+            assoc = staAssoc(ap);
+            return finishShort(out, "force", 0, "assoc_lost", ap, assoc);
+        }
+        return finishShort(out, "force", 1, "", ap, assoc);
+    }
+
+    if (strcmp(args, "AGCOFF") == 0) {
+        if (gGainAborted) {
+            return finishShort(out, "agcoff", 0, "aborted", ap, assoc);
+        }
+        if (!assoc) {
+            return finishShort(out, "agcoff", 0, "assoc", ap, assoc);
+        }
+        captureGainFields();
+        ram_disable_wifi_agc();
+        gAgcOff = true;
+        vTaskDelay(pdMS_TO_TICKS(200));
+        esp_task_wdt_reset();
+        assoc = staAssoc(ap);
+        if (!assoc) {
+            restoreGainFields();
+            gGainAborted = true;
+            assoc = staAssoc(ap);
+            return finishShort(out, "agcoff", 0, "assoc_lost", ap, assoc);
+        }
+        return finishShort(out, "agcoff", 1, "", ap, assoc);
+    }
+
+    if (strcmp(args, "AGCON") == 0) {
+        ram_enable_wifi_agc();
+        gAgcOff = false;
+        vTaskDelay(pdMS_TO_TICKS(200));
+        esp_task_wdt_reset();
+        assoc = staAssoc(ap);
+        return finishShort(out, "agcon", assoc ? 1 : 0, assoc ? "" : "assoc", ap, assoc);
+    }
+
+    if (strcmp(args, "RESTORE") == 0) {
+        restoreGainFields();
+        vTaskDelay(pdMS_TO_TICKS(200));
+        esp_task_wdt_reset();
+        assoc = staAssoc(ap);
+        return finishShort(out, "restore", assoc ? 1 : 0, assoc ? "" : "assoc", ap, assoc);
+    }
+
+    return finishShort(out, "?", 0, "op", ap, assoc);
+#endif
 }
 
 }  // namespace caphw
