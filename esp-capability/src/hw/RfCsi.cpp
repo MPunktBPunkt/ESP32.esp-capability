@@ -1531,10 +1531,344 @@ const char* runPsLong(GainOut& out, wifi_ap_record_t& ap, bool& assoc) {
     return out.buf;
 }
 
+struct AgcHit {
+    int64_t us;
+    uint32_t word;
+    uint32_t word2;
+    uint32_t a01c;
+    uint32_t a034;
+    uint32_t a080;
+    uint32_t a01c2;
+    uint32_t a0342;
+    uint32_t a0802;
+    unsigned gain;
+    int32_t rssi;
+};
+
+void readAgcHit(AgcHit& hit, int64_t origin) {
+    hit.word = mmioRead(kRxGainReg);
+    hit.a01c = mmioRead(kAgc01c);
+    hit.a034 = mmioRead(kAgc034);
+    hit.a080 = mmioRead(kAgc080);
+    hit.us = esp_timer_get_time() - origin;
+    hit.gain = phy_get_rx_gain(0);
+    hit.word2 = mmioRead(kRxGainReg);
+    hit.a01c2 = mmioRead(kAgc01c);
+    hit.a0342 = mmioRead(kAgc034);
+    hit.a0802 = mmioRead(kAgc080);
+    wifi_ap_record_t ap = {};
+    if (staAssoc(ap)) {
+        hit.rssi = ap.rssi;
+    } else {
+        hit.rssi = 0;
+    }
+}
+
+int fillAgcGrid(AgcHit* hit, AgcHit* extra, int extraCap, int64_t origin) {
+    static const int64_t marks[12] = {0, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000,
+                                      2000000};
+    int extraN = 0;
+    uint32_t lastWord = 0;
+    uint32_t lastA = 0;
+    uint32_t lastB = 0;
+    uint32_t lastC = 0;
+    bool haveLast = false;
+    auto note = [&](uint32_t word, uint32_t a01c, uint32_t a034, uint32_t a080) {
+        if (extraN < extraCap) {
+            readAgcHit(extra[extraN], origin);
+            ++extraN;
+        }
+        lastWord = word;
+        lastA = a01c;
+        lastB = a034;
+        lastC = a080;
+        const int64_t denseOrigin = esp_timer_get_time();
+        for (int k = 1; k <= 20 && extraN < extraCap; ++k) {
+            waitUntil(denseOrigin + static_cast<int64_t>(k) * 1000);
+            readAgcHit(extra[extraN], origin);
+            lastWord = extra[extraN].word;
+            lastA = extra[extraN].a01c;
+            lastB = extra[extraN].a034;
+            lastC = extra[extraN].a080;
+            ++extraN;
+        }
+    };
+    for (int i = 0; i < 12; ++i) {
+        const int64_t deadline = origin + marks[i];
+        while (esp_timer_get_time() + 5000 < deadline) {
+            waitUntil(esp_timer_get_time() + 5000);
+            const uint32_t word = mmioRead(kRxGainReg);
+            const uint32_t a01c = mmioRead(kAgc01c);
+            const uint32_t a034 = mmioRead(kAgc034);
+            const uint32_t a080 = mmioRead(kAgc080);
+            if (haveLast && (word != lastWord || a01c != lastA || a034 != lastB || a080 != lastC)) {
+                note(word, a01c, a034, a080);
+            }
+        }
+        waitUntil(deadline);
+        readAgcHit(hit[i], origin);
+        if (!haveLast) {
+            lastWord = hit[i].word;
+            lastA = hit[i].a01c;
+            lastB = hit[i].a034;
+            lastC = hit[i].a080;
+            haveLast = true;
+        } else if (hit[i].word != lastWord || hit[i].a01c != lastA || hit[i].a034 != lastB || hit[i].a080 != lastC) {
+            note(hit[i].word, hit[i].a01c, hit[i].a034, hit[i].a080);
+        }
+    }
+    return extraN;
+}
+
+void appendAgcPhase(GainOut& out, const char* tag, const AgcHit* hit, int n, const AgcHit* extra, int extraN) {
+    auto listUs = [&](const char* key, const AgcHit* row, int count) {
+        out.add(",\"");
+        out.add(tag);
+        out.add(key);
+        out.add("\":[");
+        for (int i = 0; i < count; ++i) {
+            if (i) {
+                out.add(",");
+            }
+            out.i64(row[i].us);
+        }
+        out.add("]");
+    };
+    auto listHex = [&](const char* key, const AgcHit* row, int count, uint32_t AgcHit::* field) {
+        out.add(",\"");
+        out.add(tag);
+        out.add(key);
+        out.add("\":[");
+        for (int i = 0; i < count; ++i) {
+            if (i) {
+                out.add(",");
+            }
+            out.add("\"");
+            out.hex32(row[i].*field);
+            out.add("\"");
+        }
+        out.add("]");
+    };
+    auto listU = [&](const char* key, const AgcHit* row, int count) {
+        out.add(",\"");
+        out.add(tag);
+        out.add(key);
+        out.add("\":[");
+        for (int i = 0; i < count; ++i) {
+            if (i) {
+                out.add(",");
+            }
+            out.u32(row[i].gain);
+        }
+        out.add("]");
+    };
+    auto listRssi = [&](const char* key, const AgcHit* row, int count) {
+        out.add(",\"");
+        out.add(tag);
+        out.add(key);
+        out.add("\":[");
+        for (int i = 0; i < count; ++i) {
+            if (i) {
+                out.add(",");
+            }
+            out.i32(row[i].rssi);
+        }
+        out.add("]");
+    };
+    listUs("_us", hit, n);
+    listHex("_w", hit, n, &AgcHit::word);
+    listHex("_w2", hit, n, &AgcHit::word2);
+    listHex("_01c", hit, n, &AgcHit::a01c);
+    listHex("_034", hit, n, &AgcHit::a034);
+    listHex("_080", hit, n, &AgcHit::a080);
+    listHex("_01c2", hit, n, &AgcHit::a01c2);
+    listHex("_0342", hit, n, &AgcHit::a0342);
+    listHex("_0802", hit, n, &AgcHit::a0802);
+    listU("_g", hit, n);
+    listRssi("_rssi", hit, n);
+    out.add(",\"");
+    out.add(tag);
+    out.add("_xn\":");
+    out.u32(static_cast<unsigned>(extraN));
+    listUs("_xus", extra, extraN);
+    listHex("_xw", extra, extraN, &AgcHit::word);
+    listHex("_x01c", extra, extraN, &AgcHit::a01c);
+    listHex("_x034", extra, extraN, &AgcHit::a034);
+    listHex("_x080", extra, extraN, &AgcHit::a080);
+    listU("_xg", extra, extraN);
+}
+
+bool linkOk(wifi_ap_record_t& ap) {
+    if (!staAssoc(ap) || ap.primary != 11) {
+        return false;
+    }
+    static const uint8_t kBssid[6] = {0x5c, 0x49, 0x79, 0xd1, 0x8e, 0xa6};
+    return memcmp(ap.bssid, kBssid, 6) == 0;
+}
+
+/* PS_NONE, one force, read-only watch, commanded field restore, then the saved PS. */
+const char* runAgcRead(GainOut& out, wifi_ap_record_t& ap, bool& assoc) {
+    rememberPs();
+    wifi_ps_type_t drvBefore = WIFI_PS_NONE;
+    const esp_err_t gotBefore = esp_wifi_get_ps(&drvBefore);
+    const int setOk = WiFi.setSleep(WIFI_PS_NONE) ? 1 : 0;
+    int settleDrops = 0;
+    if (setOk) {
+        for (int i = 0; i < 5; ++i) {
+            vTaskDelay(pdMS_TO_TICKS(200));
+            esp_task_wdt_reset();
+            wifi_ap_record_t mid = {};
+            if (!staAssoc(mid)) {
+                ++settleDrops;
+            }
+        }
+    }
+    assoc = linkOk(ap);
+    auto restorePs = [&]() {
+        if (gPsRemembered) {
+            WiFi.setSleep(gPsOriginal);
+        }
+    };
+    if (!setOk || !assoc) {
+        restorePs();
+        out.add("{\"cmd\":\"rgain\",\"op\":\"agcr\",\"ok\":0,\"err\":\"");
+        out.add(!setOk ? "ps_set" : (staAssoc(ap) ? "link" : "assoc"));
+        out.add("\"");
+        appendSta(out, ap, staAssoc(ap));
+        out.add(",\"settle_drops\":");
+        out.u32(static_cast<unsigned>(settleDrops));
+        out.add(",\"csi\":\"not_executed\"");
+        appendTail(out);
+        return out.buf;
+    }
+
+    AgcHit base;
+    readAgcHit(base, esp_timer_get_time());
+    if (base.word != 0x364052edu) {
+        restorePs();
+        out.add("{\"cmd\":\"rgain\",\"op\":\"agcr\",\"ok\":0,\"err\":\"baseline\"");
+        appendSta(out, ap, true);
+        appendGainWord(out, "base", base.word);
+        out.add(",\"base_01c\":\"");
+        out.hex32(base.a01c);
+        out.add("\",\"base_034\":\"");
+        out.hex32(base.a034);
+        out.add("\",\"base_080\":\"");
+        out.hex32(base.a080);
+        out.add("\",\"csi\":\"not_executed\"");
+        appendTail(out);
+        return out.buf;
+    }
+
+    phy_force_rx_gain(1, 0);
+    const int64_t aOrigin = esp_timer_get_time();
+    waitUntil(aOrigin);
+    const uint32_t a0 = mmioRead(kRxGainReg);
+    waitUntil(aOrigin + 1000);
+    const uint32_t a1 = mmioRead(kRxGainReg);
+    static AgcHit aHit[12];
+    static AgcHit aExtra[24];
+    int aExtraN = 0;
+    int aRan = 0;
+    if (a0 == 0x00c052edu && a1 == 0x00c052edu) {
+        const int64_t grid = esp_timer_get_time();
+        aExtraN = fillAgcGrid(aHit, aExtra, 24, grid);
+        aRan = 1;
+    }
+
+    const bool aStable = aRan && aHit[11].word == 0x00c052edu && aHit[11].word2 == 0x00c052edu;
+    phy_force_rx_gain(0, 54);
+    const int64_t bOrigin = esp_timer_get_time();
+    waitUntil(bOrigin);
+    const uint32_t b0 = mmioRead(kRxGainReg);
+    waitUntil(bOrigin + 1000);
+    const uint32_t b1 = mmioRead(kRxGainReg);
+    static AgcHit bHit[12];
+    static AgcHit bExtra[24];
+    int bExtraN = 0;
+    int bRan = 0;
+    if (b0 == 0x364052edu && b1 == 0x364052edu) {
+        const int64_t grid = esp_timer_get_time();
+        bExtraN = fillAgcGrid(bHit, bExtra, 24, grid);
+        bRan = 1;
+    }
+    const bool bStable = bRan && bHit[11].word == 0x364052edu && bHit[11].word2 == 0x364052edu;
+
+    static AgcHit cHit[12];
+    static AgcHit cExtra[24];
+    int cExtraN = 0;
+    int cRan = 0;
+    wifi_ps_type_t drvEnd = WIFI_PS_NONE;
+    if (aStable && bStable && gPsRemembered && WiFi.setSleep(gPsOriginal)) {
+        vTaskDelay(pdMS_TO_TICKS(200));
+        esp_task_wdt_reset();
+        const int64_t grid = esp_timer_get_time();
+        cExtraN = fillAgcGrid(cHit, cExtra, 24, grid);
+        cRan = 1;
+    } else {
+        restorePs();
+    }
+    const esp_err_t gotEnd = esp_wifi_get_ps(&drvEnd);
+    assoc = linkOk(ap);
+    const uint32_t endWord = mmioRead(kRxGainReg);
+
+    out.add("{\"cmd\":\"rgain\",\"op\":\"agcr\",\"ok\":");
+    out.u32(aRan && bRan && assoc ? 1u : 0u);
+    out.add(",\"err\":\"");
+    out.add(assoc ? "" : "assoc_lost");
+    out.add("\"");
+    appendSta(out, ap, assoc);
+    out.add(",\"drv_before\":");
+    out.i32(gotBefore == ESP_OK ? static_cast<long>(drvBefore) : -1);
+    out.add(",\"drv_end\":");
+    out.i32(gotEnd == ESP_OK ? static_cast<long>(drvEnd) : -1);
+    out.add(",\"settle_drops\":");
+    out.u32(static_cast<unsigned>(settleDrops));
+    out.add(",\"ps_original\":");
+    out.i32(static_cast<long>(gPsOriginal));
+    appendGainWord(out, "base", base.word);
+    out.add(",\"base_01c\":\"");
+    out.hex32(base.a01c);
+    out.add("\",\"base_034\":\"");
+    out.hex32(base.a034);
+    out.add("\",\"base_080\":\"");
+    out.hex32(base.a080);
+    out.add("\",\"base_g\":");
+    out.u32(base.gain);
+    out.add(",\"base_rssi\":");
+    out.i32(base.rssi);
+    out.add(",\"a0\":\"");
+    out.hex32(a0);
+    out.add("\",\"a1\":\"");
+    out.hex32(a1);
+    out.add("\",\"a_ran\":");
+    out.u32(aRan ? 1u : 0u);
+    out.add(",\"a_stable\":");
+    out.u32(aStable ? 1u : 0u);
+    appendAgcPhase(out, "a", aHit, aRan ? 12 : 0, aExtra, aRan ? aExtraN : 0);
+    out.add(",\"b0\":\"");
+    out.hex32(b0);
+    out.add("\",\"b1\":\"");
+    out.hex32(b1);
+    out.add(",\"b_ran\":");
+    out.u32(bRan ? 1u : 0u);
+    out.add(",\"b_stable\":");
+    out.u32(bStable ? 1u : 0u);
+    appendAgcPhase(out, "b", bHit, bRan ? 12 : 0, bExtra, bRan ? bExtraN : 0);
+    out.add(",\"c_ran\":");
+    out.u32(cRan ? 1u : 0u);
+    appendAgcPhase(out, "c", cHit, cRan ? 12 : 0, cExtra, cRan ? cExtraN : 0);
+    out.add(",\"end_w\":\"");
+    out.hex32(endWord);
+    out.add("\",\"csi\":\"not_executed\",\"agc_fn\":\"not_called\"");
+    appendTail(out);
+    return out.buf;
+}
+
 }  // namespace
 
 const char* handleRxGain(const char* args) {
-    static char body[5600];
+    static char body[16384];
     GainOut out(body, sizeof(body));
     while (args != nullptr && *args == ' ') {
         ++args;
@@ -1929,6 +2263,9 @@ const char* handleRxGain(const char* args) {
     }
     if (strcmp(args, "PSL") == 0) {
         return runPsLong(out, ap, assoc);
+    }
+    if (strcmp(args, "AGCR") == 0) {
+        return runAgcRead(out, ap, assoc);
     }
 
     return finishShort(out, "?", 0, "op", ap, assoc);

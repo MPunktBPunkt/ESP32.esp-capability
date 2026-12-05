@@ -30,7 +30,9 @@ void readSta(cap::RfConfig& cfg);
  * this register. They do not call set_channel, the AGC functions, or
  * regi2c stores. PSM and PSN set the mode, wait, then call
  * phy_force_rx_gain(1, 0) and read the word on one schedule. PSL does
- * that once under WIFI_PS_NONE and reads the word through 2 s. PSW repeats
+ * that once under WIFI_PS_NONE and reads the word through 2 s. AGCR
+ * forces the two known field pairs under WIFI_PS_NONE and only reads
+ * the gain word, the three AGC words, phy_get_rx_gain, and RSSI. PSW repeats
  * that window without setting the mode again. (0, 0) runs only when bit
  * 23 is still 1 at the end of the window.
  */
