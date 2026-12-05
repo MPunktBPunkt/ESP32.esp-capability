@@ -1,4 +1,6 @@
-# RF ADC capture run — one existing 256-word dump
+# Gate 12 raw record — one existing 256-word dump
+
+The Bericht is `docs/evidence/2026-12-05-gate12-rf-adc-capture-88/README.md`. This directory is the raw record cited by A-2026-152.
 
 Image `0.15.1`, git `4af062ae0a0e`, build `2026-12-05T00:28:10Z`, size 1346816, SHA-256 `49aee1dce540beab062d6d51042b9485cf812352616ae720fc1f2ddd79d42516`, IDF v5.5.5.
 

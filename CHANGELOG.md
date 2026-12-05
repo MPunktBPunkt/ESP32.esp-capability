@@ -4,7 +4,8 @@
 
 The 256-word dump command keeps the product pointer `0x3fcd0000`. The heap guard starts at `0x3fcc0000` and ends at `0x3fce0000`. The esp-iq guard start `0x3fcb0000` overlaps this image's static DRAM, which reaches `0x3fcb9d08`, and that overlap aborts at boot. Image `0.15.0` did not reach the command.
 
-- Image `4af062ae0a0e` ran three dumps on `.88` while associated on channel 11. The done word was `80040100`. Every marker was replaced and the three control words read back as 0. Captures A and C are one repeated word. Capture B has 230 distinct words. That is not an RF ADC sample stream. `.89` was not opened. `.88` was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate-rf-adc-capture-run-88`.
+- Image `4af062ae0a0e` ran three dumps on `.88` while associated on channel 11. The done word was `80040100`. Every marker was replaced and the three control words read back as 0. Captures A and C are one repeated word. Capture B has 230 distinct words. That is not an RF ADC sample stream. `.89` was not opened. `.88` was restored to ESP32.esp-iq `0.3.4`. Raw record `docs/evidence/2026-12-04-gate-rf-adc-capture-run-88`. Bericht `docs/evidence/2026-12-05-gate12-rf-adc-capture-88`.
+- Gate 13 was not run. The three buffers are not one texture, so packing, rate, FFT, and RF sensitivity were not measured. Bericht `docs/evidence/2026-12-05-gate13-rf-adc-validation-88`.
 
 ## 0.15.0
 
