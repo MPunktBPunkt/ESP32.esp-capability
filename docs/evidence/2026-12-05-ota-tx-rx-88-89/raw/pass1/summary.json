@@ -1,0 +1,468 @@
+{
+  "started": "2026-12-05T16:02:00Z",
+  "geometry": "The two boards are a few centimetres apart, not cabled. OTA is the only RF path.",
+  "rx_label_mhz": 2412,
+  "rx_path": "product CAP16, IQ CFG 16380 6 2412, 16 MS/s. Not the A-2026-164 offset path.",
+  "tx_channel_command": 1,
+  "tx_label_mhz": 2412,
+  "tones_hz": [
+    1000000,
+    2000000,
+    3000000
+  ],
+  "tone_samples": 2560,
+  "tone_amp": 400,
+  "dac_hz": 40000000,
+  "burst": "START, one CAP16, STOP. HOLD cannot cover the 2.5 s STA wait inside CAP16.",
+  "flashed": true,
+  "rows": [
+    {
+      "utc": "2026-12-05T16:03:15Z",
+      "phase": "off-before",
+      "tone_hz": 1000000,
+      "seq": 0,
+      "header": "DATA 16380 0a43593b 1029",
+      "capture_s": 2.991,
+      "crc_ok": true,
+      "sha": "da7732c5ba19e2bc18109d817bbb234b6fd87a0abec253bbd18d66494064e3e8",
+      "rms": 6.668177484484869,
+      "peak_hz": 7197069.597069598,
+      "peak_amp": 82737561.87189065,
+      "floor": 110326.41903271082,
+      "center_hz": -268131.8681318681,
+      "obw_hz": 15082783.882783882,
+      "saved": "off-before-t1000-s0-da7732c5ba19.cap16"
+    },
+    {
+      "utc": "2026-12-05T16:03:18Z",
+      "phase": "off-before",
+      "tone_hz": 1000000,
+      "seq": 1,
+      "header": "ERR cfg ",
+      "capture_s": 3.003
+    },
+    {
+      "utc": "2026-12-05T16:03:20Z",
+      "phase": "off-before",
+      "tone_hz": 1000000,
+      "seq": 2,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 1.301
+    },
+    {
+      "utc": "2026-12-05T16:03:23Z",
+      "phase": "off-before",
+      "tone_hz": 1000000,
+      "seq": 3,
+      "header": "DATA 16380 afd5de47 1027",
+      "capture_s": 2.992,
+      "crc_ok": true,
+      "sha": "02a84e09ff2ca6e9d53798e8db876ef9d6ae70d8a990dbb95b1293cb18394bdc",
+      "rms": 9.252379821242336,
+      "peak_hz": 7197069.597069598,
+      "peak_amp": 70379924.91960305,
+      "floor": 122236.98507919512,
+      "center_hz": -238827.83882783912,
+      "obw_hz": 15100366.300366301
+    },
+    {
+      "utc": "2026-12-05T16:03:26Z",
+      "phase": "on",
+      "tone_hz": 1000000,
+      "seq": 0,
+      "header": "ERR cfg ",
+      "capture_s": 3.003
+    },
+    {
+      "utc": "2026-12-05T16:03:28Z",
+      "phase": "on",
+      "tone_hz": 1000000,
+      "seq": 1,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 2.205
+    },
+    {
+      "utc": "2026-12-05T16:03:34Z",
+      "phase": "on",
+      "tone_hz": 1000000,
+      "seq": 2,
+      "header": "DATA 16380 1620dcf8 1028",
+      "capture_s": 5.957,
+      "crc_ok": true,
+      "sha": "d494565d2c9a0976bc38537d3fbb5c6e3100d05e9e686aaf8b746c0fe315ac6a",
+      "rms": 94.36148798710423,
+      "peak_hz": 995360.1953601954,
+      "peak_amp": 207460594333.57602,
+      "floor": 2572471.4302167944,
+      "center_hz": -266666.6666666665,
+      "obw_hz": 4887912.087912088
+    },
+    {
+      "utc": "2026-12-05T16:03:37Z",
+      "phase": "on",
+      "tone_hz": 1000000,
+      "seq": 3,
+      "header": "ERR cfg ",
+      "capture_s": 3.004
+    },
+    {
+      "utc": "2026-12-05T16:03:38Z",
+      "phase": "off-after",
+      "tone_hz": 1000000,
+      "seq": 0,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 0.782
+    },
+    {
+      "utc": "2026-12-05T16:03:41Z",
+      "phase": "off-after",
+      "tone_hz": 1000000,
+      "seq": 1,
+      "header": "DATA 16380 56a087aa 1030",
+      "capture_s": 2.934,
+      "crc_ok": true,
+      "sha": "22cc27366eebaec0173573a693d51633902008fa61fbbd3640f784be14cf0bf2",
+      "rms": 9.288451742639124,
+      "peak_hz": -7922832.7228327235,
+      "peak_amp": 86152340.25581935,
+      "floor": 338316.96621586767,
+      "center_hz": -121123.32112332107,
+      "obw_hz": 15046642.246642247
+    },
+    {
+      "utc": "2026-12-05T16:03:44Z",
+      "phase": "off-after",
+      "tone_hz": 1000000,
+      "seq": 2,
+      "header": "ERR cfg ",
+      "capture_s": 3.003
+    },
+    {
+      "utc": "2026-12-05T16:03:45Z",
+      "phase": "off-after",
+      "tone_hz": 1000000,
+      "seq": 3,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 0.869
+    },
+    {
+      "utc": "2026-12-05T16:03:48Z",
+      "phase": "off-before",
+      "tone_hz": 2000000,
+      "seq": 0,
+      "header": "DATA 16380 0adf1682 1029",
+      "capture_s": 2.993,
+      "crc_ok": true,
+      "sha": "e43efd1a33f9cc9c2fa86e0df5a76baf50d9483f437f3484ba74a87db5e0e2a5",
+      "rms": 11.449445604037107,
+      "peak_hz": 1158485.9584859586,
+      "peak_amp": 148468526.75662756,
+      "floor": 481795.5990822708,
+      "center_hz": -121611.72161172144,
+      "obw_hz": 15108180.708180709,
+      "saved": "off-before-t2000-s0-e43efd1a33f9.cap16"
+    },
+    {
+      "utc": "2026-12-05T16:03:51Z",
+      "phase": "off-before",
+      "tone_hz": 2000000,
+      "seq": 1,
+      "header": "ERR cfg ",
+      "capture_s": 3.003
+    },
+    {
+      "utc": "2026-12-05T16:03:52Z",
+      "phase": "off-before",
+      "tone_hz": 2000000,
+      "seq": 2,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 0.886
+    },
+    {
+      "utc": "2026-12-05T16:03:54Z",
+      "phase": "off-before",
+      "tone_hz": 2000000,
+      "seq": 3,
+      "header": "DATA 16380 2a989152 1030",
+      "capture_s": 2.983,
+      "crc_ok": true,
+      "sha": "153c7d1bb176f805cddb4b6b6728775eb43c9f0806087dbeaeb4af77d95d15b8",
+      "rms": 6.65307680802131,
+      "peak_hz": 7198046.398046399,
+      "peak_amp": 78276548.36492273,
+      "floor": 109277.38651846934,
+      "center_hz": -256898.65689865686,
+      "obw_hz": 15105250.305250306
+    },
+    {
+      "utc": "2026-12-05T16:03:58Z",
+      "phase": "on",
+      "tone_hz": 2000000,
+      "seq": 0,
+      "header": "ERR cfg ",
+      "capture_s": 3.004
+    },
+    {
+      "utc": "2026-12-05T16:03:58Z",
+      "phase": "on",
+      "tone_hz": 2000000,
+      "seq": 1,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 0.783
+    },
+    {
+      "utc": "2026-12-05T16:04:04Z",
+      "phase": "on",
+      "tone_hz": 2000000,
+      "seq": 2,
+      "header": "DATA 16380 e29af50d 1028",
+      "capture_s": 5.227,
+      "crc_ok": true,
+      "sha": "4a0ec201d1e367850ef46bb5eee9d142adae457e3beab8913824487a04a68c79",
+      "rms": 87.08633843422481,
+      "peak_hz": 2001465.2014652016,
+      "peak_amp": 116468844592.76303,
+      "floor": 2638926.0162225193,
+      "center_hz": -1380708.1807081806,
+      "obw_hz": 8823443.223443225
+    },
+    {
+      "utc": "2026-12-05T16:04:07Z",
+      "phase": "on",
+      "tone_hz": 2000000,
+      "seq": 3,
+      "header": "ERR cfg ",
+      "capture_s": 3.003
+    },
+    {
+      "utc": "2026-12-05T16:04:07Z",
+      "phase": "off-after",
+      "tone_hz": 2000000,
+      "seq": 0,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 0.703
+    },
+    {
+      "utc": "2026-12-05T16:04:10Z",
+      "phase": "off-after",
+      "tone_hz": 2000000,
+      "seq": 1,
+      "header": "DATA 16380 f5132aef 1028",
+      "capture_s": 2.933,
+      "crc_ok": true,
+      "sha": "52daab539ac0f0a0e2747e0f54994b9bfe5b3079b2f2b138641c21b75f92e2f9",
+      "rms": 6.932480047521205,
+      "peak_hz": 1159462.7594627596,
+      "peak_amp": 82565961.31542736,
+      "floor": 121846.3144725348,
+      "center_hz": -249084.24908424914,
+      "obw_hz": 15120879.120879121
+    },
+    {
+      "utc": "2026-12-05T16:04:13Z",
+      "phase": "off-after",
+      "tone_hz": 2000000,
+      "seq": 2,
+      "header": "ERR cfg ",
+      "capture_s": 3.004
+    },
+    {
+      "utc": "2026-12-05T16:04:14Z",
+      "phase": "off-after",
+      "tone_hz": 2000000,
+      "seq": 3,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 0.866
+    },
+    {
+      "utc": "2026-12-05T16:04:17Z",
+      "phase": "off-before",
+      "tone_hz": 3000000,
+      "seq": 0,
+      "header": "DATA 16380 07c04891 1029",
+      "capture_s": 3.05,
+      "crc_ok": true,
+      "sha": "7165b15513f429c9583e808ddcd6529aca59c179407d1fe2b4281b8f783c0381",
+      "rms": 9.882054751164159,
+      "peak_hz": 1159462.7594627596,
+      "peak_amp": 155636849.54292402,
+      "floor": 277431.51887927786,
+      "center_hz": -231990.23199023213,
+      "obw_hz": 15151159.951159952,
+      "saved": "off-before-t3000-s0-7165b15513f4.cap16"
+    },
+    {
+      "utc": "2026-12-05T16:04:20Z",
+      "phase": "off-before",
+      "tone_hz": 3000000,
+      "seq": 1,
+      "header": "ERR cfg ",
+      "capture_s": 3.004
+    },
+    {
+      "utc": "2026-12-05T16:04:21Z",
+      "phase": "off-before",
+      "tone_hz": 3000000,
+      "seq": 2,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 0.866
+    },
+    {
+      "utc": "2026-12-05T16:04:24Z",
+      "phase": "off-before",
+      "tone_hz": 3000000,
+      "seq": 3,
+      "header": "DATA 16380 6c658872 1029",
+      "capture_s": 2.934,
+      "crc_ok": true,
+      "sha": "cf373b7e004b40eb92e4e4716b6e5de5748476bec04f922ab9790a1ecacfcb6b",
+      "rms": 15.443194185214619,
+      "peak_hz": 6148962.148962149,
+      "peak_amp": 75115674.37636384,
+      "floor": 188201.52627193707,
+      "center_hz": -122588.52258852264,
+      "obw_hz": 13644932.844932847
+    },
+    {
+      "utc": "2026-12-05T16:04:27Z",
+      "phase": "on",
+      "tone_hz": 3000000,
+      "seq": 0,
+      "header": "ERR cfg ",
+      "capture_s": 3.004
+    },
+    {
+      "utc": "2026-12-05T16:04:28Z",
+      "phase": "on",
+      "tone_hz": 3000000,
+      "seq": 1,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 0.663
+    },
+    {
+      "utc": "2026-12-05T16:04:32Z",
+      "phase": "on",
+      "tone_hz": 3000000,
+      "seq": 2,
+      "header": "DATA 16380 6b7b236f 1029",
+      "capture_s": 3.956,
+      "crc_ok": true,
+      "sha": "b6dd816180a4246d3a5308bfbd659cf6ccf4408d2353ae919e53cabcc1ac024b",
+      "rms": 80.80527060929725,
+      "peak_hz": 2998778.998778999,
+      "peak_amp": 126048486595.82607,
+      "floor": 2292008.3152624965,
+      "center_hz": 2012698.4126984128,
+      "obw_hz": 7893528.693528694
+    },
+    {
+      "utc": "2026-12-05T16:04:35Z",
+      "phase": "on",
+      "tone_hz": 3000000,
+      "seq": 3,
+      "header": "ERR cfg ",
+      "capture_s": 3.003
+    },
+    {
+      "utc": "2026-12-05T16:04:35Z",
+      "phase": "off-after",
+      "tone_hz": 3000000,
+      "seq": 0,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 0.728
+    },
+    {
+      "utc": "2026-12-05T16:04:38Z",
+      "phase": "off-after",
+      "tone_hz": 3000000,
+      "seq": 1,
+      "header": "DATA 16380 c25ac20d 1028",
+      "capture_s": 2.934,
+      "crc_ok": true,
+      "sha": "3a83c3446ede4121f16d8e0cc4597f2f8771d3e0626a50ce655c84cf5d22eefd",
+      "rms": 6.649437443499887,
+      "peak_hz": -7922832.7228327235,
+      "peak_amp": 48818485.68097111,
+      "floor": 109244.51091457166,
+      "center_hz": -68376.06837606849,
+      "obw_hz": 15120879.120879121
+    },
+    {
+      "utc": "2026-12-05T16:04:41Z",
+      "phase": "off-after",
+      "tone_hz": 3000000,
+      "seq": 2,
+      "header": "ERR cfg ",
+      "capture_s": 3.003
+    },
+    {
+      "utc": "2026-12-05T16:04:42Z",
+      "phase": "off-after",
+      "tone_hz": 3000000,
+      "seq": 3,
+      "header": "ERR cfg [SYS] state=ready (from degraded)",
+      "capture_s": 0.867
+    }
+  ],
+  "zigbee_off": {
+    "before": true,
+    "requested": false,
+    "utc": "20261205T160204.364872Z"
+  },
+  "network": {
+    "channel": 11,
+    "pan_id": 5706,
+    "nwk": 0,
+    "nominal_center_mhz": 2405
+  },
+  "zigbee_on": {
+    "before": false,
+    "requested": true,
+    "utc": "20261205T160252.713807Z"
+  },
+  "zigbee_connection": true,
+  "status": "IQSTATUS supported=1 busy=0 cfg_n=64 cfg_rate=6 cfg_freq=2412 last_id=0 last_n=0 last_crc=00000000 last_valid=0 last_us=0 last_err=not_ready pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+  "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+  "wifi_chan": 11,
+  "wifi_mhz": 2462,
+  "requested_labels_mhz": [
+    2409,
+    2410,
+    2411,
+    2412,
+    2413,
+    2414,
+    2415
+  ],
+  "labels_on_active_channels": [],
+  "tx_info": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000",
+  "tx_stop0": "STOPPED",
+  "tx_ch": "OK",
+  "tx_rate": "OK",
+  "tx_nco_flag": "OK",
+  "tx_info_armed": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000",
+  "loads": {
+    "1000000": {
+      "n": 2560,
+      "crc32": "96d8d611",
+      "reply": "LOADED 2560",
+      "ready": "READY 10240"
+    },
+    "2000000": {
+      "n": 2560,
+      "crc32": "843f4721",
+      "reply": "LOADED 2560",
+      "ready": "READY 10240"
+    },
+    "3000000": {
+      "n": 2560,
+      "crc32": "ef3b8839",
+      "reply": "LOADED 2560",
+      "ready": "READY 10240"
+    }
+  },
+  "tx_info_end": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=2560 run=0 play=00000000",
+  "result": "RUN",
+  "restored": true,
+  "ended": "2026-12-05T16:05:09Z"
+}
