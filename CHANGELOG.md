@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.2
+
+Serial `RGAIN PSQ` reads the driver power-save mode, `WiFi.getSleep()`, `0x6001c02c`, and the 28 register bytes. `PSM` sets `WIFI_PS_MIN_MODEM` and `PSN` sets `WIFI_PS_NONE`. Each waits one second, then calls `phy_force_rx_gain(1, 0)` and reads the word at 0, 1, 2, 5, 10, 20, 40, 60, 100, 150, and 200 ms. The recorded times are the timer values, not the requested marks. `phy_force_rx_gain(0, 0)` runs only when bit 23 is still 1 after that window, and that second window is also timed. `PSW` repeats the window without setting the mode. `PSR` writes the mode saved before the first change. The command does not call the AGC functions, `set_channel`, or a regi2c store.
+
 ## 0.17.1
 
 Serial `RGAIN EDGE` calls `phy_force_rx_gain(0, 0)`, then `(1, 0)`, then `(0, 0)` again, and reads `0x6001c02c` between those calls. It then writes the pair saved before the first change and reads that word immediately and again after 20 ms, 50 ms, and 200 ms. No other gain value is used.

@@ -26,8 +26,12 @@ void readSta(cap::RfConfig& cfg);
  * One whitelisted RX-gain step, or a read of the current state.
  * Accepted force pairs are (0,0) and (1,0). STEP samples the register
  * before any restore. RESTORE writes back the bits this command saved.
- * It does not call set_channel and it does not write regi2c blocks
- * 0x62, 0x63, 0x65, or 0x67.
+ * PSQ, PSM, PSN, PSW, and PSR only change the Wi-Fi power-save mode and
+ * this register. They do not call set_channel, the AGC functions, or
+ * regi2c stores. PSM and PSN set the mode, wait, then call
+ * phy_force_rx_gain(1, 0) and read the word on one schedule. PSW repeats
+ * that window without setting the mode again. (0, 0) runs only when bit
+ * 23 is still 1 at the end of the window.
  */
 const char* handleRxGain(const char* args);
 

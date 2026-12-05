@@ -13,6 +13,7 @@
 #include <atomic>
 
 #include <Arduino.h>
+#include <WiFi.h>
 #include <esp_heap_caps.h>
 #include <esp_idf_version.h>
 #include <esp_mac.h>
@@ -940,6 +941,8 @@ constexpr uint32_t kAgc080 = 0x6001c080u;
 bool gGainSaved = false;
 bool gAgcOff = false;
 bool gGainAborted = false;
+bool gPsRemembered = false;
+wifi_ps_type_t gPsOriginal = WIFI_PS_MIN_MODEM;
 uint8_t gSavedManual = 0;
 uint8_t gSavedIndex = 0;
 
@@ -1170,6 +1173,66 @@ void sampleFour(MmSnap snap[4]) {
     }
 }
 
+void rememberPs() {
+    if (gPsRemembered) {
+        return;
+    }
+    wifi_ps_type_t ps = WIFI_PS_NONE;
+    if (esp_wifi_get_ps(&ps) == ESP_OK) {
+        gPsOriginal = ps;
+        gPsRemembered = true;
+    }
+}
+
+void waitUntil(int64_t deadline) {
+    int64_t marked = esp_timer_get_time();
+    while (esp_timer_get_time() < deadline) {
+        const int64_t now = esp_timer_get_time();
+        if (now - marked >= 50000) {
+            esp_task_wdt_reset();
+            marked = now;
+        }
+    }
+}
+
+struct PsHit {
+    int64_t us;
+    uint32_t word;
+};
+
+void appendHits(GainOut& out, const char* tag, const PsHit* hit, int n) {
+    out.add(",\"");
+    out.add(tag);
+    out.add("_us\":[");
+    for (int i = 0; i < n; ++i) {
+        if (i) {
+            out.add(",");
+        }
+        out.i64(hit[i].us);
+    }
+    out.add("],\"");
+    out.add(tag);
+    out.add("_w\":[");
+    for (int i = 0; i < n; ++i) {
+        if (i) {
+            out.add(",");
+        }
+        out.add("\"");
+        out.hex32(hit[i].word);
+        out.add("\"");
+    }
+    out.add("]");
+}
+
+/* Busy-waits on this task. Does not call Wi-Fi, PHY, or regi2c between reads. */
+void sampleMarks(PsHit* hit, int n, const int64_t* marks, int64_t origin) {
+    for (int i = 0; i < n; ++i) {
+        waitUntil(origin + marks[i]);
+        hit[i].us = esp_timer_get_time() - origin;
+        hit[i].word = mmioRead(kRxGainReg);
+    }
+}
+
 const char* finishShort(GainOut& out, const char* op, int ok, const char* err, const wifi_ap_record_t& ap, bool assoc) {
     const uint32_t word = mmioRead(kRxGainReg);
     const uint32_t a01c = mmioRead(kAgc01c);
@@ -1195,10 +1258,151 @@ const char* finishShort(GainOut& out, const char* op, int ok, const char* err, c
     return out.buf;
 }
 
+const char* runPs(GainOut& out, const char* op, int action, wifi_ap_record_t& ap, bool& assoc) {
+    rememberPs();
+    if (action == 4 && !gPsRemembered) {
+        return finishShort(out, op, 0, "ps_unsaved", ap, assoc);
+    }
+    wifi_ps_type_t drvBefore = WIFI_PS_NONE;
+    const esp_err_t gotBefore = esp_wifi_get_ps(&drvBefore);
+    const int sleepBefore = static_cast<int>(WiFi.getSleep());
+    int setOk = 0;
+    esp_err_t setErr = ESP_OK;
+    if (action == 1 || action == 2 || action == 4) {
+        const wifi_ps_type_t mode = action == 1 ? WIFI_PS_MIN_MODEM : action == 2 ? WIFI_PS_NONE : gPsOriginal;
+        setOk = WiFi.setSleep(mode) ? 1 : 0;
+        if (!setOk) {
+            setErr = ESP_FAIL;
+        }
+    }
+    wifi_ps_type_t drvAfter = WIFI_PS_NONE;
+    const esp_err_t gotAfter = esp_wifi_get_ps(&drvAfter);
+    const int sleepAfter = static_cast<int>(WiFi.getSleep());
+
+    int32_t rssi0 = assoc ? ap.rssi : 0;
+    int32_t rssi1 = rssi0;
+    int settleAssoc = assoc ? 1 : 0;
+    int settleDrops = 0;
+    if ((action == 1 || action == 2 || action == 4) && setOk) {
+        for (int i = 0; i < 5; ++i) {
+            vTaskDelay(pdMS_TO_TICKS(200));
+            esp_task_wdt_reset();
+            wifi_ap_record_t mid = {};
+            if (!staAssoc(mid)) {
+                ++settleDrops;
+            } else if (i == 4) {
+                ap = mid;
+            }
+        }
+        assoc = staAssoc(ap);
+        settleAssoc = assoc ? 1 : 0;
+        rssi1 = assoc ? ap.rssi : 0;
+    }
+    if ((action == 1 || action == 2) && !setOk) {
+        out.add("{\"cmd\":\"rgain\",\"op\":\"");
+        out.add(op);
+        out.add("\",\"ok\":0,\"err\":\"ps_set\"");
+        appendSta(out, ap, assoc);
+        appendTail(out);
+        return out.buf;
+    }
+    if ((action == 1 || action == 2 || action == 3) && !assoc) {
+        out.add("{\"cmd\":\"rgain\",\"op\":\"");
+        out.add(op);
+        out.add("\",\"ok\":0,\"err\":\"assoc\"");
+        appendSta(out, ap, assoc);
+        out.add(",\"drv_before\":");
+        out.i32(static_cast<long>(drvBefore));
+        out.add(",\"drv_after\":");
+        out.i32(static_cast<long>(drvAfter));
+        out.add(",\"sleep_before\":");
+        out.i32(sleepBefore);
+        out.add(",\"sleep_after\":");
+        out.i32(sleepAfter);
+        out.add(",\"set_ok\":");
+        out.u32(static_cast<unsigned>(setOk));
+        appendTail(out);
+        return out.buf;
+    }
+
+    MmSnap pre;
+    takeSnap(pre);
+    PsHit hit[11];
+    int hitN = 0;
+    PsHit clr[7];
+    int clrN = 0;
+    int didForce = 0;
+    int didClear = 0;
+    if (action == 1 || action == 2 || action == 3) {
+        didForce = 1;
+        phy_force_rx_gain(1, 0);
+        const int64_t origin = esp_timer_get_time();
+        static const int64_t marks[11] = {0, 1000, 2000, 5000, 10000, 20000, 40000, 60000, 100000, 150000, 200000};
+        hitN = 11;
+        sampleMarks(hit, hitN, marks, origin);
+        if (((hit[hitN - 1].word >> 23) & 1u) != 0) {
+            didClear = 1;
+            phy_force_rx_gain(0, 0);
+            const int64_t corigin = esp_timer_get_time();
+            static const int64_t cmarks[7] = {0, 20000, 40000, 60000, 100000, 150000, 200000};
+            clrN = 7;
+            sampleMarks(clr, clrN, cmarks, corigin);
+        }
+        assoc = staAssoc(ap);
+    }
+
+    out.add("{\"cmd\":\"rgain\",\"op\":\"");
+    out.add(op);
+    out.add("\",\"ok\":");
+    out.u32(assoc || action == 0 ? 1u : 0u);
+    out.add(",\"err\":\"");
+    out.add(assoc || action == 0 ? "" : "assoc_lost");
+    out.add("\"");
+    appendSta(out, ap, assoc);
+    out.add(",\"drv_before\":");
+    out.i32(gotBefore == ESP_OK ? static_cast<long>(drvBefore) : -1);
+    out.add(",\"drv_after\":");
+    out.i32(gotAfter == ESP_OK ? static_cast<long>(drvAfter) : -1);
+    out.add(",\"sleep_before\":");
+    out.i32(sleepBefore);
+    out.add(",\"sleep_after\":");
+    out.i32(sleepAfter);
+    out.add(",\"set_ok\":");
+    out.u32(static_cast<unsigned>(setOk));
+    out.add(",\"set_err\":");
+    out.i32(static_cast<long>(setErr));
+    out.add(",\"ps_saved\":");
+    out.u32(gPsRemembered ? 1u : 0u);
+    out.add(",\"ps_original\":");
+    out.i32(static_cast<long>(gPsOriginal));
+    out.add(",\"rssi0\":");
+    out.i32(rssi0);
+    out.add(",\"rssi1\":");
+    out.i32(rssi1);
+    out.add(",\"settle_assoc\":");
+    out.u32(static_cast<unsigned>(settleAssoc));
+    out.add(",\"settle_drops\":");
+    out.u32(static_cast<unsigned>(settleDrops));
+    out.add(",\"wl\":");
+    out.i32(static_cast<long>(WiFi.status()));
+    appendSnap(out, "pre", pre);
+    out.add(",\"forced\":");
+    out.u32(static_cast<unsigned>(didForce));
+    appendHits(out, "s", hit, hitN);
+    out.add(",\"cleared\":");
+    out.u32(static_cast<unsigned>(didClear));
+    appendHits(out, "c", clr, clrN);
+    if (action == 0 || action == 4 || didForce) {
+        appendRegs(out);
+    }
+    appendTail(out);
+    return out.buf;
+}
+
 }  // namespace
 
 const char* handleRxGain(const char* args) {
-    static char body[4600];
+    static char body[5600];
     GainOut out(body, sizeof(body));
     while (args != nullptr && *args == ' ') {
         ++args;
@@ -1574,6 +1778,22 @@ const char* handleRxGain(const char* args) {
         esp_task_wdt_reset();
         assoc = staAssoc(ap);
         return finishShort(out, "restore", assoc ? 1 : 0, assoc ? "" : "assoc", ap, assoc);
+    }
+
+    if (strcmp(args, "PSQ") == 0) {
+        return runPs(out, "psq", 0, ap, assoc);
+    }
+    if (strcmp(args, "PSM") == 0) {
+        return runPs(out, "psm", 1, ap, assoc);
+    }
+    if (strcmp(args, "PSN") == 0) {
+        return runPs(out, "psn", 2, ap, assoc);
+    }
+    if (strcmp(args, "PSW") == 0) {
+        return runPs(out, "psw", 3, ap, assoc);
+    }
+    if (strcmp(args, "PSR") == 0) {
+        return runPs(out, "psr", 4, ap, assoc);
     }
 
     return finishShort(out, "?", 0, "op", ap, assoc);
