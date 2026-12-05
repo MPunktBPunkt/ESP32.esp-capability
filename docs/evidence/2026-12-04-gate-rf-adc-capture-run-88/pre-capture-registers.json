@@ -1,0 +1,69 @@
+{
+  "image": "0.15.1",
+  "git": "4af062ae0a0e",
+  "assoc": {
+    "cmd": "wifi",
+    "role": "sta",
+    "assoc": 1,
+    "channel": 11,
+    "second": 0,
+    "bandwidth": 40,
+    "ap_bandwidth": 20,
+    "rssi": -39,
+    "bssid": "5c:49:79:d1:8e:a6",
+    "ssid": "FRITZ!Box 7490MA"
+  },
+  "captures": [
+    {
+      "name": "A",
+      "registers": {
+        "dump": "00000000",
+        "lane": "00000000",
+        "owner": "00000000",
+        "r62": "00,00",
+        "r63": "00,00,00",
+        "bb": "50,08,6b,c2"
+      },
+      "sram_head": [
+        "44a2eabf",
+        "0fbe09a6",
+        "ea78d14c",
+        "30f1ce1e"
+      ]
+    },
+    {
+      "name": "B",
+      "registers": {
+        "dump": "00000000",
+        "lane": "00000000",
+        "owner": "00000000",
+        "r62": "00,00",
+        "r63": "00,00,00",
+        "bb": "50,08,6b,c2"
+      },
+      "sram_head": [
+        "046fcbcc",
+        "046fcbcc",
+        "046fcbcc",
+        "046fcbcc"
+      ]
+    },
+    {
+      "name": "C",
+      "registers": {
+        "dump": "00000000",
+        "lane": "00000000",
+        "owner": "00000000",
+        "r62": "00,00",
+        "r63": "00,00,00",
+        "bb": "50,08,6b,c2"
+      },
+      "sram_head": [
+        "24604bf8",
+        "24604ff4",
+        "24604bf2",
+        "24604bee"
+      ]
+    }
+  ]
+}

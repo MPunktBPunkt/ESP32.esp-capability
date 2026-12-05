@@ -1,0 +1,39 @@
+{
+  "n": 256,
+  "rate_code": 0,
+  "rate_code_meaning": "no bit 15 and no bit 16 in the product dump_once. Not a measured sample rate.",
+  "elapsed_us": [
+    8,
+    7,
+    7
+  ],
+  "elapsed_note": "Time from the first control write until the done bit was observed, including the writes. Not sample_count/Fs.",
+  "marker": "a5a0055a",
+  "marker_left": [
+    0,
+    0,
+    0
+  ],
+  "changed_vs_pre": [
+    256,
+    256,
+    256
+  ],
+  "post_unique_words": [
+    1,
+    230,
+    1
+  ],
+  "repeated_word": {
+    "A": "046fcbcc",
+    "B": null,
+    "C": "04680600"
+  },
+  "B_high16": {
+    "2460": 216,
+    "246f": 40
+  },
+  "buffers_identical": false,
+  "ctrl_done": "80040100",
+  "ctrl_done_bits": "bit 31 set, bit 18 set, low 15 bits 0x100"
+}

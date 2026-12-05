@@ -1,0 +1,9 @@
+{
+  "tested_channels": [
+    11
+  ],
+  "nominal_mhz": 2462,
+  "ch1": "NOT_TESTED",
+  "ch6": "NOT_TESTED",
+  "note": "The station stayed on the associated channel. No channel change was commanded."
+}

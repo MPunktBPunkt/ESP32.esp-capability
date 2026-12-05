@@ -1,0 +1,94 @@
+{
+  "captures": [
+    {
+      "name": "A",
+      "registers": {
+        "dump": "00000000",
+        "lane": "00000000",
+        "owner": "00000000",
+        "r62": "00,00",
+        "r63": "00,00,00",
+        "bb": "50,08,6b,c2"
+      },
+      "summary": {
+        "ok": 1,
+        "err": 0,
+        "n": 256,
+        "rate": 0,
+        "mhz": 2462,
+        "ch": 11,
+        "sec": 0,
+        "elapsed_us": 8,
+        "owner_arm": "00000000",
+        "ctrl_done": "80040100",
+        "marker_left": 0,
+        "changed": 256,
+        "rollback": 1,
+        "csi": 0,
+        "csi_rssi": -128,
+        "csi_len": 0,
+        "csi_ch": 0
+      }
+    },
+    {
+      "name": "B",
+      "registers": {
+        "dump": "00000000",
+        "lane": "00000000",
+        "owner": "00000000",
+        "r62": "be,be",
+        "r63": "32,11,11",
+        "bb": "50,08,6b,c3"
+      },
+      "summary": {
+        "ok": 1,
+        "err": 0,
+        "n": 256,
+        "rate": 0,
+        "mhz": 2462,
+        "ch": 11,
+        "sec": 0,
+        "elapsed_us": 7,
+        "owner_arm": "00000000",
+        "ctrl_done": "80040100",
+        "marker_left": 0,
+        "changed": 256,
+        "rollback": 1,
+        "csi": 0,
+        "csi_rssi": -128,
+        "csi_len": 0,
+        "csi_ch": 0
+      }
+    },
+    {
+      "name": "C",
+      "registers": {
+        "dump": "00000000",
+        "lane": "00000000",
+        "owner": "00000000",
+        "r62": "00,00",
+        "r63": "00,00,00",
+        "bb": "50,08,6b,c2"
+      },
+      "summary": {
+        "ok": 1,
+        "err": 0,
+        "n": 256,
+        "rate": 0,
+        "mhz": 2462,
+        "ch": 11,
+        "sec": 0,
+        "elapsed_us": 7,
+        "owner_arm": "00000000",
+        "ctrl_done": "80040100",
+        "marker_left": 0,
+        "changed": 256,
+        "rollback": 1,
+        "csi": 0,
+        "csi_rssi": -128,
+        "csi_len": 0,
+        "csi_ch": 0
+      }
+    }
+  ]
+}

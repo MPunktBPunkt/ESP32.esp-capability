@@ -4,6 +4,8 @@
 
 The 256-word dump command keeps the product pointer `0x3fcd0000`. The heap guard starts at `0x3fcc0000` and ends at `0x3fce0000`. The esp-iq guard start `0x3fcb0000` overlaps this image's static DRAM, which reaches `0x3fcb9d08`, and that overlap aborts at boot. Image `0.15.0` did not reach the command.
 
+- Image `4af062ae0a0e` ran three dumps on `.88` while associated on channel 11. The done word was `80040100`. Every marker was replaced and the three control words read back as 0. Captures A and C are one repeated word. Capture B has 230 distinct words. That is not an RF ADC sample stream. `.89` was not opened. `.88` was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-04-gate-rf-adc-capture-run-88`.
+
 ## 0.15.0
 
 Serial `CAP1` runs the existing esp-iq capture once: `prepare_rx` path 0, then `dump_once` of 256 words at rate code 0. 256 is the smallest count that function accepts. The lane register is written back to the value read before the cycle. No other dump length, rate, or register sequence is implemented.

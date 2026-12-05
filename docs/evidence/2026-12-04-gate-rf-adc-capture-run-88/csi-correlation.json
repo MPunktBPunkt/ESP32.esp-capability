@@ -1,0 +1,11 @@
+{
+  "window": "CSI enabled across prepare_rx and the dump poll, then disabled",
+  "callbacks": [
+    0,
+    0,
+    0
+  ],
+  "rssi": -128,
+  "len": 0,
+  "classification": "No callback arrived inside these three polls. A-2026-150 remains the CSI measurement. This count is not a new CSI capability."
+}
