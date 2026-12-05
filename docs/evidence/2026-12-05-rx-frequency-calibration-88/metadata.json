@@ -1,0 +1,35 @@
+{
+  "gate": "rx-frequency-chain",
+  "result": "PARTIAL",
+  "absolute_rx_frequency": "UNKNOWN",
+  "external_rf_hz": "UNKNOWN",
+  "independent_reference": "none. RTL2838 R820T PLL did not lock. No signal generator.",
+  "source": {
+    "type": "SLZB-06 commanded channel 11",
+    "nib_channel": 11,
+    "nib_pan_id": 5706,
+    "nominal_center_mhz": 2405,
+    "nominal_is_not_measured_hz": true
+  },
+  "rx": {
+    "board": "68:b6:b3:29:33:9c",
+    "firmware": "esp-iq 0.3.4",
+    "sketch_used": 1286064,
+    "path": "PLLPROBE product, then IQ CFG and CAP16",
+    "offset_path": "not called",
+    "fs_hz": 16000000,
+    "n": 16380
+  },
+  "words_read": {
+    "2400": "301111",
+    "2405": "306666",
+    "2410": "306666",
+    "2412": "306666",
+    "2417": "309111",
+    "2422": "30bbbb"
+  },
+  "zero_reads_not_a_tune": ["before the first CAP16", "after the flood stopped"],
+  "reg62_01_and_05": "not in the 0.3.4 PLLPROBE line",
+  "board_89_opened": false,
+  "zigbee_restored": true
+}

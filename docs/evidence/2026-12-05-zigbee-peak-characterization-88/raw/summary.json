@@ -1,0 +1,96 @@
+{
+  "started": "2026-12-05T12:48:03Z",
+  "serial": "54CE026242",
+  "zigbee_off": {
+    "before": true,
+    "requested": false,
+    "utc": "20261205T124807.868552Z"
+  },
+  "network": {
+    "channel": 11,
+    "pan_id": 5706,
+    "nwk": 0,
+    "nominal_center_mhz": 2405
+  },
+  "iq_status": "IQSTATUS supported=1 busy=0 cfg_n=64 cfg_rate=6 cfg_freq=2412 last_id=0 last_n=0 last_crc=00000000 last_valid=0 last_us=0 last_err=not_ready pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+  "flood_error": null,
+  "tx_ok_at_start": 12,
+  "tx_ok_at_stop": 41963,
+  "tx_fail": 0,
+  "zigbee_on": {
+    "before": false,
+    "requested": true,
+    "utc": "20261205T130152.390884Z"
+  },
+  "after": {
+    "00158d0004658ad3": {
+      "available": true,
+      "available_ts": 1796475707994,
+      "temperature": 23.99,
+      "temperature_ts": 1796474052014,
+      "link_quality": 10,
+      "link_quality_ts": 1796475707994
+    },
+    "00158d0005447a81": {
+      "available": true,
+      "available_ts": 1796475707988,
+      "temperature": 23.79,
+      "temperature_ts": 1796473985643,
+      "link_quality": 10,
+      "link_quality_ts": 1796475707990
+    },
+    "connection": true
+  },
+  "ended": "2026-12-05T13:01:52Z",
+  "lobe_tx": 3,
+  "lobe_idle": 0,
+  "n_tx": 100,
+  "n_idle": 20,
+  "peak": {
+    "15": {
+      "tx": 100,
+      "idle": 20,
+      "tx_pos": 15,
+      "idle_pos": 1,
+      "tpr": 0.15,
+      "fpr": 0.05,
+      "precision": 0.9375
+    },
+    "40": {
+      "tx": 100,
+      "idle": 20,
+      "tx_pos": 5,
+      "idle_pos": 1,
+      "tpr": 0.05,
+      "fpr": 0.05,
+      "precision": 0.8333333333333334
+    },
+    "80": {
+      "tx": 100,
+      "idle": 20,
+      "tx_pos": 1,
+      "idle_pos": 0,
+      "tpr": 0.01,
+      "fpr": 0.0,
+      "precision": 1.0
+    }
+  },
+  "power40": {
+    "tx": 100,
+    "idle": 20,
+    "tx_pos": 97,
+    "idle_pos": 20,
+    "tpr": 0.97,
+    "fpr": 1.0,
+    "precision": 0.8290598290598291
+  },
+  "band": {
+    "tx": 100,
+    "idle": 20,
+    "tx_pos": 98,
+    "idle_pos": 20,
+    "tpr": 0.98,
+    "fpr": 1.0,
+    "precision": 0.8305084745762712
+  }
+}

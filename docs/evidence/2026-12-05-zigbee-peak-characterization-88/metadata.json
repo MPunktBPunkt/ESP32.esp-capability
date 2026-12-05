@@ -1,0 +1,51 @@
+{
+  "gate": "zigbee-peak-characterization",
+  "rx": {
+    "board": "68:b6:b3:29:33:9c",
+    "port": "/dev/ttyACM0",
+    "usb_serial": "54CE026242",
+    "firmware": "esp-iq 0.3.4",
+    "sketch_used": 1286064,
+    "path": "IQ CFG 16380 6 2405 then CAP16 16380 6",
+    "n": 16380,
+    "rate_code": 6,
+    "fs_hz": 16000000,
+    "aperture_us": 1023.75,
+    "lobe_rule_hz": [-8000000, -6000000]
+  },
+  "tx": {
+    "device": "SLZB-06",
+    "socket": "192.168.178.133:6638",
+    "nib_channel": 11,
+    "nib_pan_id": 5706,
+    "nominal_center_mhz": 2405,
+    "accepts_start": 12,
+    "accepts_stop": 41963,
+    "accept_errors": 0,
+    "accepts_are_not_mac_ack": true
+  },
+  "counts": {
+    "tx_windows": 100,
+    "idle_windows": 20,
+    "lobe_tx": 3,
+    "lobe_idle": 0
+  },
+  "peak_min_rms": {
+    "15": {"tpr": 0.15, "fpr": 0.05, "precision": 0.9375},
+    "40": {"tpr": 0.05, "fpr": 0.05, "precision": 0.8333},
+    "80": {"tpr": 0.01, "fpr": 0.0, "precision": 1.0}
+  },
+  "other_board_opened": false,
+  "host_did_not_call": ["phy_force_rx_gain", "ram_enable_wifi_agc", "ram_disable_wifi_agc", "dump_once", "PLLPROBE"],
+  "registers_not_written_by_host": ["0x62", "0x63", "0x65", "0x67", "0x6001c02c"],
+  "pretrigger": "not present",
+  "sensors_used_as_tx": false,
+  "zigbee_restored": true,
+  "pass": {
+    "A": "PARTIAL",
+    "B": "PARTIAL",
+    "C": "FAIL",
+    "D": "FAIL",
+    "E": "FAIL"
+  }
+}

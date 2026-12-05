@@ -1,0 +1,11 @@
+timestamp,item,value
+2026-12-05T13:05:00Z,usb_id,0a12:0001
+2026-12-05T13:05:00Z,product,CSR8510 A10
+2026-12-05T13:05:00Z,bcdDevice,8891
+2026-12-05T13:05:00Z,hci,hci1
+2026-12-05T13:05:00Z,hci_socket,EAFNOSUPPORT
+2026-12-05T13:05:00Z,bluetoothd,failed
+2026-12-05T13:05:00Z,usbfs_node,absent
+2026-12-05T13:05:00Z,tx_windows,0
+2026-12-05T13:05:00Z,idle_windows,0
+2026-12-05T13:05:00Z,cap16,not_run

@@ -1,0 +1,26 @@
+{
+  "gate": "ble-real-rf-event",
+  "result": "NOT_EXECUTED",
+  "reason": "CSR8510 A10 is on the USB bus as hci1, but AF_BLUETOOTH returns EAFNOSUPPORT, bluetoothd is not running, and the usbfs node is absent. No advertising was started.",
+  "host": "DebianCursor",
+  "adapter": {
+    "usb": "0a12:0001",
+    "product": "CSR8510 A10",
+    "bcdDevice": "8891",
+    "hci": "hci1",
+    "driver": "btusb",
+    "bluetooth_version": "UNKNOWN",
+    "le_advertising": "UNKNOWN"
+  },
+  "other_adapter_not_used": {
+    "usb": "8087:0025",
+    "name": "Intel Wireless-AC 9260",
+    "hci": "hci0"
+  },
+  "tools_installed": ["bluez 5.82-1.1", "hcitool", "btmgmt", "bluetoothctl", "btmon"],
+  "tx_windows": 0,
+  "idle_windows": 0,
+  "board_88_flashed": false,
+  "board_89_opened": false,
+  "pass": {"A": "NOT_EXECUTED", "B": "NOT_EXECUTED", "C": "NOT_EXECUTED", "D": "NOT_EXECUTED", "E": "NOT_EXECUTED", "F": "NOT_EXECUTED"}
+}

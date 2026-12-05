@@ -1,0 +1,103 @@
+{
+  "started": "2026-12-05T13:05:49Z",
+  "serial": "54CE026242",
+  "external_rf_hz": "UNKNOWN",
+  "rtl": "R820T PLL did not lock; rtl_power at 2.4 GHz raised SIGFPE. Not used as a frequency reference.",
+  "path": "PLLPROBE product then IQ CFG and CAP16",
+  "offset_path": "not called",
+  "formula_note": "trunc(f_MHz*65536/30)-32*65536 is the previously recorded equality, not a measured LO",
+  "expected_trunc_word": {
+    "2400": "300000",
+    "2405": "302aaa",
+    "2410": "305555",
+    "2412": "306666",
+    "2417": "309111",
+    "2422": "30bbbb"
+  },
+  "zigbee_off": {
+    "before": true,
+    "requested": false,
+    "utc": "20261205T130553.517303Z"
+  },
+  "network": {
+    "channel": 11,
+    "pan_id": 5706,
+    "nwk": 0,
+    "nominal_center_mhz": 2405
+  },
+  "iq_status": "IQSTATUS supported=1 busy=0 cfg_n=64 cfg_rate=6 cfg_freq=2412 last_id=0 last_n=0 last_crc=00000000 last_valid=0 last_us=0 last_err=not_ready pin=ESPARGOS/esp-sdr@3ab3b65bb62f2d9427ee33c2c3b627427e729294",
+  "flood_error": null,
+  "tx_ok_at_start": 14,
+  "tx_ok_at_stop": 28858,
+  "tx_fail": 0,
+  "zigbee_on": {
+    "before": false,
+    "requested": true,
+    "utc": "20261205T131533.378886Z"
+  },
+  "after": {
+    "00158d0004658ad3": {
+      "available": true,
+      "available_ts": 1796476528975,
+      "temperature": 23.99,
+      "temperature_ts": 1796474052014,
+      "link_quality": 10,
+      "link_quality_ts": 1796476528975
+    },
+    "00158d0005447a81": {
+      "available": true,
+      "available_ts": 1796476528973,
+      "temperature": 23.79,
+      "temperature_ts": 1796473985643,
+      "link_quality": 10,
+      "link_quality_ts": 1796476528974
+    },
+    "connection": true
+  },
+  "probes": [
+    {
+      "when": "idle-before",
+      "mhz": 2405,
+      "line": "PLLPROBE path=product req=2405 chanfreq=2405 offset=0 w_h1=000000 w_h0=000000 r63_0_h1=00 r63_3_h1=00 r63_4_h1=00 r63_5_h1=00 r62_7_h1=00 r62_12_h1=00 r65_0_h1=00 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "when": "tx",
+      "mhz": 2400,
+      "line": "PLLPROBE path=product req=2400 chanfreq=2400 offset=0 w_h1=301111 w_h0=301111 r63_0_h1=17 r63_3_h1=30 r63_4_h1=11 r63_5_h1=11 r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "when": "tx",
+      "mhz": 2405,
+      "line": "PLLPROBE path=product req=2405 chanfreq=2405 offset=0 w_h1=306666 w_h0=306666 r63_0_h1=17 r63_3_h1=30 r63_4_h1=66 r63_5_h1=66 r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "when": "tx",
+      "mhz": 2410,
+      "line": "PLLPROBE path=product req=2410 chanfreq=2410 offset=0 w_h1=306666 w_h0=306666 r63_0_h1=17 r63_3_h1=30 r63_4_h1=66 r63_5_h1=66 r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "when": "tx",
+      "mhz": 2412,
+      "line": "PLLPROBE path=product req=2412 chanfreq=2412 offset=0 w_h1=306666 w_h0=306666 r63_0_h1=17 r63_3_h1=30 r63_4_h1=66 r63_5_h1=66 r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "when": "tx",
+      "mhz": 2417,
+      "line": "PLLPROBE path=product req=2417 chanfreq=2417 offset=0 w_h1=309111 w_h0=309111 r63_0_h1=17 r63_3_h1=30 r63_4_h1=91 r63_5_h1=11 r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "when": "tx",
+      "mhz": 2422,
+      "line": "PLLPROBE path=product req=2422 chanfreq=2422 offset=0 w_h1=30bbbb w_h0=30bbbb r63_0_h1=17 r63_3_h1=30 r63_4_h1=bb r63_5_h1=bb r62_7_h1=03 r62_12_h1=00 r65_0_h1=63 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    },
+    {
+      "when": "idle-after",
+      "mhz": 2405,
+      "line": "PLLPROBE path=product req=2405 chanfreq=2405 offset=0 w_h1=000000 w_h0=000000 r63_0_h1=00 r63_3_h1=00 r63_4_h1=00 r63_5_h1=00 r62_7_h1=00 r62_12_h1=00 r65_0_h1=00 bit4=0 r67_4_h0=20 r67_5_h0=20 r67_4_h1=20 r67_5_h1=20 edge=0 pre_w=000000 post_w=000000 pre_r62=00,00 post_r62=00,00 pre_s63=00,00,00,00 post_s63=00,00,00,00 pre_ck=00 post_ck=00 pre_b4=0 post_b4=0 pre67=00,00,00,00 post67=00,00,00,00"
+    }
+  ],
+  "ended": "2026-12-05T13:15:33Z",
+  "n": 88,
+  "lobe_tx": 8,
+  "lobe_idle": 0
+}
