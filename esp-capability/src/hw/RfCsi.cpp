@@ -1399,6 +1399,138 @@ const char* runPs(GainOut& out, const char* op, int action, wifi_ap_record_t& ap
     return out.buf;
 }
 
+/* One force under WIFI_PS_NONE, then only reads of 0x6001c02c for 2 s. */
+const char* runPsLong(GainOut& out, wifi_ap_record_t& ap, bool& assoc) {
+    rememberPs();
+    wifi_ps_type_t drvBefore = WIFI_PS_NONE;
+    const esp_err_t gotBefore = esp_wifi_get_ps(&drvBefore);
+    const int setOk = WiFi.setSleep(WIFI_PS_NONE) ? 1 : 0;
+    int settleDrops = 0;
+    int32_t rssi0 = assoc ? ap.rssi : 0;
+    if (setOk) {
+        for (int i = 0; i < 5; ++i) {
+            vTaskDelay(pdMS_TO_TICKS(200));
+            esp_task_wdt_reset();
+            wifi_ap_record_t mid = {};
+            if (!staAssoc(mid)) {
+                ++settleDrops;
+            }
+        }
+        assoc = staAssoc(ap);
+    }
+    wifi_ps_type_t drvAfter = WIFI_PS_NONE;
+    const esp_err_t gotAfter = esp_wifi_get_ps(&drvAfter);
+    if (!setOk || !assoc) {
+        out.add("{\"cmd\":\"rgain\",\"op\":\"psl\",\"ok\":0,\"err\":\"");
+        out.add(!setOk ? "ps_set" : "assoc");
+        out.add("\"");
+        appendSta(out, ap, assoc);
+        out.add(",\"set_ok\":");
+        out.u32(static_cast<unsigned>(setOk));
+        out.add(",\"settle_drops\":");
+        out.u32(static_cast<unsigned>(settleDrops));
+        appendTail(out);
+        return out.buf;
+    }
+
+    const uint32_t pre = mmioRead(kRxGainReg);
+    phy_force_rx_gain(1, 0);
+    const int64_t origin = esp_timer_get_time();
+    static const int64_t marks[13] = {0, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000,
+                                      1500000, 2000000};
+    PsHit hit[13];
+    PsHit extra[48];
+    int extraN = 0;
+    uint32_t last = 0;
+    bool haveLast = false;
+    auto noteChange = [&](uint32_t word, int64_t at) {
+        if (haveLast && word == last) {
+            return;
+        }
+        if (extraN < 48) {
+            extra[extraN].us = at;
+            extra[extraN].word = word;
+            ++extraN;
+        }
+        last = word;
+        haveLast = true;
+        const int64_t denseOrigin = esp_timer_get_time();
+        for (int k = 1; k <= 30 && extraN < 48; ++k) {
+            waitUntil(denseOrigin + static_cast<int64_t>(k) * 1000);
+            const uint32_t w = mmioRead(kRxGainReg);
+            extra[extraN].us = esp_timer_get_time() - origin;
+            extra[extraN].word = w;
+            ++extraN;
+            last = w;
+        }
+    };
+
+    for (int i = 0; i < 13; ++i) {
+        const int64_t deadline = origin + marks[i];
+        while (esp_timer_get_time() + 5000 < deadline) {
+            const int64_t next = esp_timer_get_time() + 5000;
+            waitUntil(next);
+            const uint32_t w = mmioRead(kRxGainReg);
+            if (haveLast && w != last) {
+                noteChange(w, esp_timer_get_time() - origin);
+            }
+        }
+        waitUntil(deadline);
+        hit[i].us = esp_timer_get_time() - origin;
+        hit[i].word = mmioRead(kRxGainReg);
+        if (!haveLast) {
+            last = hit[i].word;
+            haveLast = true;
+        } else if (hit[i].word != last) {
+            noteChange(hit[i].word, hit[i].us);
+        }
+    }
+
+    const uint32_t manual = (pre >> 23) & 1u;
+    const uint32_t index = (pre >> 24) & 0xffu;
+    phy_force_rx_gain(manual, index);
+    const uint32_t restored = mmioRead(kRxGainReg);
+    const int psBack = gPsRemembered && WiFi.setSleep(gPsOriginal) ? 1 : 0;
+    wifi_ps_type_t drvEnd = WIFI_PS_NONE;
+    const esp_err_t gotEnd = esp_wifi_get_ps(&drvEnd);
+    assoc = staAssoc(ap);
+
+    out.add("{\"cmd\":\"rgain\",\"op\":\"psl\",\"ok\":");
+    out.u32(assoc ? 1u : 0u);
+    out.add(",\"err\":\"");
+    out.add(assoc ? "" : "assoc_lost");
+    out.add("\"");
+    appendSta(out, ap, assoc);
+    out.add(",\"drv_before\":");
+    out.i32(gotBefore == ESP_OK ? static_cast<long>(drvBefore) : -1);
+    out.add(",\"drv_after\":");
+    out.i32(gotAfter == ESP_OK ? static_cast<long>(drvAfter) : -1);
+    out.add(",\"drv_end\":");
+    out.i32(gotEnd == ESP_OK ? static_cast<long>(drvEnd) : -1);
+    out.add(",\"set_ok\":1,\"ps_back\":");
+    out.u32(static_cast<unsigned>(psBack));
+    out.add(",\"settle_drops\":");
+    out.u32(static_cast<unsigned>(settleDrops));
+    out.add(",\"rssi0\":");
+    out.i32(rssi0);
+    out.add(",\"rssi1\":");
+    out.i32(assoc ? ap.rssi : 0);
+    appendGainWord(out, "pre", pre);
+    appendLo(out, "pre", pre);
+    appendHits(out, "s", hit, 13);
+    out.add(",\"changes\":");
+    out.u32(static_cast<unsigned>(extraN));
+    appendHits(out, "x", extra, extraN);
+    appendGainWord(out, "restored", restored);
+    appendLo(out, "restored", restored);
+    out.add(",\"restore_manual\":");
+    out.u32(manual);
+    out.add(",\"restore_index\":");
+    out.u32(index);
+    appendTail(out);
+    return out.buf;
+}
+
 }  // namespace
 
 const char* handleRxGain(const char* args) {
@@ -1794,6 +1926,9 @@ const char* handleRxGain(const char* args) {
     }
     if (strcmp(args, "PSR") == 0) {
         return runPs(out, "psr", 4, ap, assoc);
+    }
+    if (strcmp(args, "PSL") == 0) {
+        return runPsLong(out, ap, assoc);
     }
 
     return finishShort(out, "?", 0, "op", ap, assoc);
