@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0
+
+Serial `RGAIN STEP` accepts only `(0,0)` and `(1,0)`. It calls `phy_force_rx_gain` and reads `0x6001c02c` immediately and three more times before any restore. `RGAIN PEEK` reads that word four times and does not call the force function. `AGCOFF` records three snapshots of the AGC words before it restores them if the association drops. The command does not call `esp_wifi_set_channel` and does not write regi2c blocks `0x62`, `0x63`, `0x65`, or `0x67`. CAP16 is not started.
+
 ## 0.16.0
 
 Serial `RGAIN` and `GET /api/capability/rgain` read `phy_get_rx_gain(0)`, the word at `0x6001c02c`, the three AGC words, a 2 s CSI window, and the 28 known register bytes. `FORCE` accepts only `(0,0)` and `(1,0)`. `RESTORE` writes those two fields back to the values saved before the first change and, if this command disabled it, calls `ram_enable_wifi_agc`. The command does not call `esp_wifi_set_channel` and does not write regi2c blocks `0x62`, `0x63`, `0x65`, or `0x67`. CAP16 is not started.

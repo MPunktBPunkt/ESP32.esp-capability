@@ -1,6 +1,7 @@
 #include "RfCsi.h"
 
 #include "ProjectConfig.h"
+#include "../core/PanicTail.h"
 
 #include <errno.h>
 #include <fcntl.h>
@@ -1058,6 +1059,15 @@ void appendSta(GainOut& out, const wifi_ap_record_t& ap, bool assoc) {
     out.add(",\"bssid\":\"");
     out.add(mac);
     out.add("\"");
+    uint8_t self[6] = {};
+    esp_wifi_get_mac(WIFI_IF_STA, self);
+    char selfText[20];
+    snprintf(selfText, sizeof(selfText), "%02x:%02x:%02x:%02x:%02x:%02x", self[0], self[1], self[2], self[3], self[4],
+             self[5]);
+    out.add(",\"mac\":\"");
+    out.add(selfText);
+    out.add("\",\"boot\":");
+    out.u32(PanicTail::bootGeneration());
 }
 
 void appendGainWord(GainOut& out, const char* name, uint32_t word) {
@@ -1091,6 +1101,73 @@ void appendTail(GainOut& out) {
     out.add("\",\"git\":\"");
     out.add(FW_GIT);
     out.add("\"}");
+}
+
+struct MmSnap {
+    uint32_t word;
+    uint32_t a01c;
+    uint32_t a034;
+    uint32_t a080;
+};
+
+void takeSnap(MmSnap& snap) {
+    snap.word = mmioRead(kRxGainReg);
+    snap.a01c = mmioRead(kAgc01c);
+    snap.a034 = mmioRead(kAgc034);
+    snap.a080 = mmioRead(kAgc080);
+}
+
+void appendLo(GainOut& out, const char* name, uint32_t word) {
+    char tmp[12];
+    snprintf(tmp, sizeof(tmp), "%06lx", static_cast<unsigned long>(word & 0x7fffffu));
+    out.add(",\"lo_");
+    out.add(name);
+    out.add("\":\"");
+    out.add(tmp);
+    out.add("\"");
+}
+
+void appendSnap(GainOut& out, const char* name, const MmSnap& snap) {
+    appendGainWord(out, name, snap.word);
+    appendLo(out, name, snap.word);
+    out.add(",\"agc01c_");
+    out.add(name);
+    out.add("\":\"");
+    out.hex32(snap.a01c);
+    out.add("\",\"agc034_");
+    out.add(name);
+    out.add("\":\"");
+    out.hex32(snap.a034);
+    out.add("\",\"agc080_");
+    out.add(name);
+    out.add("\":\"");
+    out.hex32(snap.a080);
+    out.add("\"");
+}
+
+void appendRegs(GainOut& out) {
+    cap::RfReg regs[cap::kRfRegMax];
+    int regN = 0;
+    const uint8_t unst = reread(regs, regN);
+    out.add(",\"unst\":");
+    out.u32(unst);
+    out.add(",\"regs\":\"");
+    for (int i = 0; i < regN; ++i) {
+        char piece[24];
+        snprintf(piece, sizeof(piece), "%s%02x.%u.%u=%02x", i ? "," : "", regs[i].block, regs[i].host, regs[i].addr,
+                 regs[i].value);
+        out.add(piece);
+    }
+    out.add("\"");
+}
+
+void sampleFour(MmSnap snap[4]) {
+    takeSnap(snap[0]);
+    for (int i = 1; i < 4; ++i) {
+        vTaskDelay(pdMS_TO_TICKS(20));
+        esp_task_wdt_reset();
+        takeSnap(snap[i]);
+    }
 }
 
 const char* finishShort(GainOut& out, const char* op, int ok, const char* err, const wifi_ap_record_t& ap, bool assoc) {
@@ -1286,6 +1363,57 @@ const char* handleRxGain(const char* args) {
         return out.buf;
     }
 
+    if (strcmp(args, "PEEK") == 0) {
+        MmSnap snap[4];
+        sampleFour(snap);
+        assoc = staAssoc(ap);
+        out.add("{\"cmd\":\"rgain\",\"op\":\"peek\",\"ok\":1,\"err\":\"");
+        out.add(assoc ? "" : "assoc");
+        out.add("\"");
+        appendSta(out, ap, assoc);
+        appendSnap(out, "p0", snap[0]);
+        appendSnap(out, "p1", snap[1]);
+        appendSnap(out, "p2", snap[2]);
+        appendSnap(out, "p3", snap[3]);
+        appendRegs(out);
+        appendTail(out);
+        return out.buf;
+    }
+
+    if (strncmp(args, "STEP ", 5) == 0) {
+        unsigned manual = 99;
+        unsigned index = 99;
+        if (sscanf(args + 5, "%u %u", &manual, &index) != 2 ||
+            !((manual == 0 && index == 0) || (manual == 1 && index == 0))) {
+            return finishShort(out, "step", 0, "rejected", ap, assoc);
+        }
+        if (gGainAborted) {
+            return finishShort(out, "step", 0, "aborted", ap, assoc);
+        }
+        captureGainFields();
+        MmSnap pre;
+        takeSnap(pre);
+        phy_force_rx_gain(manual, index);
+        MmSnap snap[4];
+        sampleFour(snap);
+        assoc = staAssoc(ap);
+        out.add("{\"cmd\":\"rgain\",\"op\":\"step\",\"ok\":1,\"err\":\"");
+        out.add(assoc ? "" : "assoc_lost");
+        out.add("\",\"manual\":");
+        out.u32(manual);
+        out.add(",\"index\":");
+        out.u32(index);
+        appendSta(out, ap, assoc);
+        appendSnap(out, "pre", pre);
+        appendSnap(out, "s0", snap[0]);
+        appendSnap(out, "s1", snap[1]);
+        appendSnap(out, "s2", snap[2]);
+        appendSnap(out, "s3", snap[3]);
+        appendRegs(out);
+        appendTail(out);
+        return out.buf;
+    }
+
     if (strncmp(args, "FORCE ", 6) == 0) {
         unsigned manual = 99;
         unsigned index = 99;
@@ -1323,25 +1451,59 @@ const char* handleRxGain(const char* args) {
         captureGainFields();
         ram_disable_wifi_agc();
         gAgcOff = true;
-        vTaskDelay(pdMS_TO_TICKS(200));
+        MmSnap snap[3];
+        takeSnap(snap[0]);
+        vTaskDelay(pdMS_TO_TICKS(20));
         esp_task_wdt_reset();
+        takeSnap(snap[1]);
+        vTaskDelay(pdMS_TO_TICKS(20));
+        esp_task_wdt_reset();
+        takeSnap(snap[2]);
         assoc = staAssoc(ap);
-        if (!assoc) {
+        const bool lost = !assoc;
+        if (lost) {
             restoreGainFields();
             gGainAborted = true;
             assoc = staAssoc(ap);
-            return finishShort(out, "agcoff", 0, "assoc_lost", ap, assoc);
         }
-        return finishShort(out, "agcoff", 1, "", ap, assoc);
+        out.add("{\"cmd\":\"rgain\",\"op\":\"agcoff\",\"ok\":");
+        out.u32(lost ? 0u : 1u);
+        out.add(",\"err\":\"");
+        out.add(lost ? "assoc_lost" : "");
+        out.add("\"");
+        appendSta(out, ap, assoc);
+        appendSnap(out, "d0", snap[0]);
+        appendSnap(out, "d1", snap[1]);
+        appendSnap(out, "d2", snap[2]);
+        appendRegs(out);
+        appendTail(out);
+        return out.buf;
     }
 
     if (strcmp(args, "AGCON") == 0) {
         ram_enable_wifi_agc();
         gAgcOff = false;
-        vTaskDelay(pdMS_TO_TICKS(200));
+        MmSnap snap[3];
+        takeSnap(snap[0]);
+        vTaskDelay(pdMS_TO_TICKS(20));
         esp_task_wdt_reset();
+        takeSnap(snap[1]);
+        vTaskDelay(pdMS_TO_TICKS(20));
+        esp_task_wdt_reset();
+        takeSnap(snap[2]);
         assoc = staAssoc(ap);
-        return finishShort(out, "agcon", assoc ? 1 : 0, assoc ? "" : "assoc", ap, assoc);
+        out.add("{\"cmd\":\"rgain\",\"op\":\"agcon\",\"ok\":");
+        out.u32(assoc ? 1u : 0u);
+        out.add(",\"err\":\"");
+        out.add(assoc ? "" : "assoc");
+        out.add("\"");
+        appendSta(out, ap, assoc);
+        appendSnap(out, "e0", snap[0]);
+        appendSnap(out, "e1", snap[1]);
+        appendSnap(out, "e2", snap[2]);
+        appendRegs(out);
+        appendTail(out);
+        return out.buf;
     }
 
     if (strcmp(args, "RESTORE") == 0) {
