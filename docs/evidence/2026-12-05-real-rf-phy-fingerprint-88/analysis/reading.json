@@ -1,0 +1,60 @@
+{
+  "rules": {
+    "floor_ratio": 20,
+    "narrow_hz": 400000,
+    "mid_hz": 2500000,
+    "pm450_hz": 450000,
+    "pm450_tol_hz": 120000,
+    "loud_rms": 40,
+    "line_2400": "folded (2400 MHz - label), three bins",
+    "artifact_fs": "within two bins of ±Fs/4 or ±Fs/2"
+  },
+  "counts": {
+    "commanded": 348,
+    "valid": 332,
+    "invalid": 16,
+    "invalid_all_at_label_2462": true,
+    "shapes": {"NARROW": 324, "MID": 4, "FLOOR": 4, "WIDE": 0},
+    "aperture_us_at_16msps": 1023.75,
+    "median_capture_s": 5.422
+  },
+  "loud_pm450": {
+    "on_2400_r6": "22/24",
+    "on_2405_r6": "67/80",
+    "on_2410_r6": "23/24",
+    "coordinator_off_2405_r6": "12/12",
+    "on_2405_r1": "5/8",
+    "on_2405_r0": "7/8",
+    "abs_peak_median_hz_2405": 453236,
+    "abs_peak_p10_hz_2405": 444444,
+    "abs_peak_p90_hz_2405": 537241,
+    "rms_median_2405": 69.5,
+    "width_10db_median_hz_2405": 4884,
+    "sideband_ratio_median": 1.19,
+    "i_var_over_q_var_median": 23.0,
+    "minus_5mhz_over_floor_median": 0.44,
+    "coordinator_off_rms_median": 71.0
+  },
+  "label_2462_line": {
+    "r6": "63/67",
+    "peak_hz": 1257143,
+    "rms_median": 6.86,
+    "width_10db_hz": 977,
+    "i_var_over_q_var_median": 1.07,
+    "r1": "4/6 near the same hertz",
+    "r0": "5/7 near the same hertz",
+    "neighbor_2457_top5": "23/24 at +6.257 MHz",
+    "neighbor_2467_top5": "19/24 near -3.743 MHz",
+    "strongest_at_2457": "+7.000 MHz LINE_2400, 23/24",
+    "strongest_at_2467": "+6.22 MHz, 15/24"
+  },
+  "line_2400_strongest": {
+    "2442": "15/16 at +6.000 MHz",
+    "2457": "23/24 at +7.000 MHz",
+    "2472": "16/16 at -8.000 MHz, also ±Fs/2"
+  },
+  "sensor_timestamp_steps": 4,
+  "bluetooth_stimulus": "NOT_EXECUTED",
+  "wlan_radio_off": "NOT_EXECUTED",
+  "classifier": "NOT_USED"
+}
