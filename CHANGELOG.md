@@ -4,6 +4,8 @@
 
 Serial `RGAIN EDGE` calls `phy_force_rx_gain(0, 0)`, then `(1, 0)`, then `(0, 0)` again, and reads `0x6001c02c` between those calls. It then writes the pair saved before the first change and reads that word immediately and again after 20 ms, 50 ms, and 200 ms. No other gain value is used.
 
+- Desk reading of the same image, no board: `rom_rx_gain_force` is the field writer. `rom_phy_dig_reg_backup`, called from `esp_phy_enable` after a PHY power-down save, is the only linked full-word restore outside this firmware. The 20–60 ms call was not traced. AGC and CAP16 stay stopped. See `docs/evidence/2026-12-05-rx-gain-word-writers`.
+
 - Image `1a6da86b02ac` ran on `.88`, associated on channel 11. `phy_force_rx_gain(1, 0)` set bit 23 of `0x6001c02c` on the immediate read (`0x00c052ed`). The bit did not stay 1. One delay read the pre-test word `0x364052ed` again while the command was only reading. `phy_force_rx_gain(0, 0)`, issued while the bit was still 1, cleared it on the next read. `phy_force_rx_gain(0, 54)` then held `0x364052ed` through 200 ms and a later window. The 28 regi2c bytes matched the baseline after that restore. AGC disable and CAP16 were not run. `.89` was not opened. `.88` was restored to ESP32.esp-iq `0.3.4`. See `docs/evidence/2026-12-05-gate15a-rx-gain-force-88`.
 
 ## 0.17.0
