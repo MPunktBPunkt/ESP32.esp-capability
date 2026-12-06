@@ -1,0 +1,18 @@
+SELF {"probe_winner": "baseline", "probe_ratio": 3.707205741033905, "ack_sha256": "4f2350dd2276907f197449e60a1e373a72a33ba3b0b4c9679c1d16d55c852651", "psdu": "02006ae479"}
+flash
+esptool read-mac
+esptool write-flash --flash-mode keep --flash-freq keep --flash-size keep 0x10000 /home/martin/projects/esp-iq/lab/nco_iq_tx_idf/build/nco_iq_tx.bin
+w off 2427 #0 crc True peak 0.0 tone 0.010873363021709019 wide 0.07027638264381693 bins 119
+w tone 2427 #1 crc True peak 1014896.214896215 tone 0.5556775537276233 wide 0.9864501371310396 bins 5
+decide tone PASS
+w probe 2427 #2 crc True peak -1267887.667887668 tone 0.034073173472047046 wide 0.7909368823147387 bins 242
+w phy2427 2427 #3 crc False peak None tone None wide None bins None
+w phy2425 2425 #4 crc True peak 5120390.72039072 tone 0.05479250272293671 wide 0.003676846517840324 bins 204
+w shift2425 2425 #5 crc False peak None tone None wide None bins None
+w shift2425 2425 #6 crc False peak None tone None wide None bins None
+score probe baseline {'baseline': 3818677.244869092, 'q_invert': 827973.5097505543, 'i_invert': 827973.5097505543, 'iq_swap': 827973.5097505543, 'reverse': 967217.5738132708}
+score phy2425 baseline {'baseline': 2121.6355965510875, 'q_invert': 2082.7925170724693, 'i_invert': 2082.7925170724693, 'iq_swap': 2082.7925170724693, 'reverse': 2008.3645632628534}
+decide placement FAIL
+esptool read-mac
+esptool write-flash --flash-mode keep --flash-freq keep --flash-size keep 0x10000 /home/martin/projects/esp-iq/iq.0.3.8.esp32s3.bin
+done RUN NOT_EXECUTED

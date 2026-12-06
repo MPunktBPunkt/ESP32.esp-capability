@@ -1,0 +1,62 @@
+[
+  {
+    "layer": "DSSS",
+    "reference": "Table 21, 16 rows, c0 first",
+    "esp32": "phy170 chip_table",
+    "result": "PASS"
+  },
+  {
+    "layer": "FCS",
+    "reference": "2f41",
+    "esp32": "2f41",
+    "result": "PASS"
+  },
+  {
+    "layer": "FCS example",
+    "reference": "0010011110011110",
+    "esp32": "0010011110011110",
+    "result": "PASS"
+  },
+  {
+    "layer": "PSDU",
+    "reference": "02007e412f",
+    "esp32": "02007e412f",
+    "result": "PASS"
+  },
+  {
+    "layer": "PHR",
+    "reference": "00000000a70502007e412f",
+    "esp32": "00000000a70502007e412f",
+    "result": "PASS"
+  },
+  {
+    "layer": "symbols",
+    "reference": "[0, 0, 0, 0, 0, 0, 0, 0, 7, 10, 5, 0]",
+    "esp32": "[0, 0, 0, 0, 0, 0, 0, 0, 7, 10, 5, 0]",
+    "result": "PASS"
+  },
+  {
+    "layer": "O-QPSK",
+    "reference": "Tc delay, half-sine, amp 400, max |diff| 0.000",
+    "esp32": "phy170 samples 14336 sha 9534abacb30058ab",
+    "result": "PASS"
+  },
+  {
+    "layer": "Half-chip",
+    "reference": "standard delay is Tc, not Tc/2",
+    "esp32": "Tc/2 differs from phy170 by 306.1",
+    "result": "PASS"
+  },
+  {
+    "layer": "IQ packing",
+    "reference": "9534abacb30058ab1af73b72af8519990970caa0c56351c5158940fbd2e28871",
+    "esp32": "9534abacb30058ab1af73b72af8519990970caa0c56351c5158940fbd2e28871",
+    "result": "PASS"
+  },
+  {
+    "layer": "Sample timing",
+    "reference": "20 samples/chip at 40 MS/s, 704 chips",
+    "esp32": "phy170 chips 704 samples 14336",
+    "result": "PASS"
+  }
+]

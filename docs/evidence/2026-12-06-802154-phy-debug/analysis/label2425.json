@@ -1,0 +1,19 @@
+{
+  "file": "phy2425-2425-s4.cap16",
+  "note": "Band powers are from that capture. The chip search across ±8 MHz in 50 kHz steps was run after the strongest bin was already known, so the ratio is not the precommitted gate.",
+  "band_power_frac": {
+    "-2": 0.001,
+    "-1": 0.000,
+    "0": 0.002,
+    "1": 0.001,
+    "2": 0.003,
+    "4": 0.142,
+    "5": 0.676,
+    "6": 0.164
+  },
+  "search_best_hz": 5000000,
+  "baseline": 71342.19,
+  "q_invert": 35991.32,
+  "reverse": 40738.61,
+  "baseline_over_reverse": 1.75
+}

@@ -1,0 +1,103 @@
+{
+  "windows": [
+    {
+      "file": "amp100-2427-s9-d8938fed7566.cap16",
+      "rms": 43.78337798793268,
+      "peak_hz": 60561.66056166057,
+      "tone_frac": 0.05600757357658153,
+      "wide_frac": 0.9423650542950914,
+      "bins_10db": 197,
+      "artifact_fs": false,
+      "scores": {
+        "baseline": 158296.97396202263,
+        "q_invert": 42310.65818530413,
+        "i_invert": 42310.65818530413,
+        "iq_swap": 42310.65818530413,
+        "reverse": 42350.09309582062
+      },
+      "winner": "baseline",
+      "baseline_ratio": 3.7378187954359983
+    },
+    {
+      "file": "amp20-2427-s10-2950f177cc74.cap16",
+      "rms": 42.02448701837429,
+      "peak_hz": 241269.84126984127,
+      "tone_frac": 0.053998025852461266,
+      "wide_frac": 0.9317906455782707,
+      "bins_10db": 271,
+      "artifact_fs": false,
+      "scores": {
+        "baseline": 115125.64000099942,
+        "q_invert": 41093.48833783878,
+        "i_invert": 41093.48833783878,
+        "iq_swap": 41093.48833783878,
+        "reverse": 47167.447748386505
+      },
+      "winner": "baseline",
+      "baseline_ratio": 2.440785870270829
+    },
+    {
+      "file": "freq2425-2425-s5-a4d595fbec81.cap16",
+      "rms": 46.85725081139474,
+      "peak_hz": 5064713.064713065,
+      "tone_frac": 0.06895671796805711,
+      "wide_frac": 0.004220761357881677,
+      "bins_10db": 133,
+      "artifact_fs": false
+    },
+    {
+      "file": "off-2427-s0-7e3dc8d7b5c4.cap16",
+      "rms": 52.18578392585517,
+      "peak_hz": -6700854.700854701,
+      "tone_frac": 0.01440696555065364,
+      "wide_frac": 0.0017214207635571422,
+      "bins_10db": 1752,
+      "artifact_fs": false,
+      "scores": {
+        "baseline": 2006.7697935285398,
+        "q_invert": 2081.9034560709047,
+        "i_invert": 2081.9034560709047,
+        "iq_swap": 2081.9034560709047,
+        "reverse": 2060.4878812991665
+      },
+      "winner": "q_invert",
+      "baseline_ratio": 0.9639110726660872
+    },
+    {
+      "file": "on_ch4-2427-s1-bb51af027753.cap16",
+      "rms": 62.0492655501365,
+      "peak_hz": 437606.8376068376,
+      "tone_frac": 0.05477882916700493,
+      "wide_frac": 0.9372117676515378,
+      "bins_10db": 155,
+      "artifact_fs": false,
+      "scores": {
+        "baseline": 290722.6624377733,
+        "q_invert": 74688.81238956966,
+        "i_invert": 74688.81238956966,
+        "iq_swap": 74688.81238956966,
+        "reverse": 65860.15550794492
+      },
+      "winner": "baseline",
+      "baseline_ratio": 3.8924526061733564
+    },
+    {
+      "file": "on_ch4-2427-s2-a86ffe8db0b3.cap16",
+      "rms": 58.17661732533788,
+      "peak_hz": 58608.058608058614,
+      "tone_frac": 0.06626171853896051,
+      "wide_frac": 0.9549108000685893,
+      "bins_10db": 136,
+      "artifact_fs": false,
+      "scores": {
+        "baseline": 79266.93697160878,
+        "q_invert": 52264.56130624989,
+        "i_invert": 52264.56130624989,
+        "iq_swap": 52264.56130624989,
+        "reverse": 58891.80171858912
+      },
+      "winner": "baseline",
+      "baseline_ratio": 1.3459757497381555
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "source": "IEEE 802.15 document 15-05-0101-00-004b Table 21, plus the Microchip/AT86RF231 ACK FCS example",
+  "mhr_hex": "02006a",
+  "fcs_bits_published": "0010011110011110",
+  "fcs_bits_computed": "0010011110011110",
+  "published_fcs_example": "PASS",
+  "psdu": "02006ae479",
+  "fcs": "79e4",
+  "phr": "05",
+  "ppdu": "00000000a70502006ae479",
+  "symbol_head": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    10,
+    5,
+    0
+  ],
+  "chip_count": 704,
+  "chip_head": "1101100111000011010100100010111011011001110000110101001000101110",
+  "samples": 14336,
+  "sample_rate": 40000000,
+  "sha256": "4f2350dd2276907f197449e60a1e373a72a33ba3b0b4c9679c1d16d55c852651",
+  "deterministic": true,
+  "q_delay_tc": 1.0,
+  "first_20_q_peak": 0.0,
+  "reference_16msps": {
+    "peak_hz": 62322.94617563741,
+    "width_10db_hz": 14164.305949008507,
+    "power_frac_1p5mhz": 0.9947738513602788
+  }
+}

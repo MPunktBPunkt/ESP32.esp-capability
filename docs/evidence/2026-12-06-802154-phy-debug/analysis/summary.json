@@ -1,0 +1,152 @@
+{
+  "started": "2026-12-06T01:46:05Z",
+  "self_check": {
+    "probe_winner": "baseline",
+    "probe_ratio": 3.707205741033905,
+    "ack_sha256": "4f2350dd2276907f197449e60a1e373a72a33ba3b0b4c9679c1d16d55c852651",
+    "psdu": "02006ae479"
+  },
+  "slzb": "NOT_EXECUTED",
+  "http_88": {
+    "version": "0.3.4",
+    "sketchUsed": 1286064,
+    "name": "Esp-iq",
+    "mac": "68B6B329339C"
+  },
+  "http_89": {
+    "version": "0.3.8",
+    "sketchUsed": 1294304,
+    "name": "HuProbe",
+    "mac": "68B6B32BC568"
+  },
+  "flashed": true,
+  "tx_info": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000",
+  "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+  "tone_control": "PASS",
+  "placement": null,
+  "slzb_reason": "the -2 MHz waveform was not a baseband match at label 2425",
+  "rows": [
+    {
+      "utc": "2026-12-06T01:46:27Z",
+      "phase": "off",
+      "label_mhz": 2427,
+      "seq": 0,
+      "header": "DATA 16380 5fb7279b 1028",
+      "capture_s": 3.054,
+      "crc_ok": true,
+      "saved": "off-2427-s0.cap16",
+      "rms": 10.535497297076361,
+      "peak_hz": 0.0,
+      "tone_frac": 0.010873363021709019,
+      "wide_frac": 0.07027638264381693,
+      "bins_10db": 119,
+      "artifact_fs": false
+    },
+    {
+      "utc": "2026-12-06T01:46:31Z",
+      "phase": "tone",
+      "label_mhz": 2427,
+      "seq": 1,
+      "header": "DATA 16380 0126e630 1029",
+      "capture_s": 4.151,
+      "tx_sha": "e09331902540d821e69d5e3c843e09f4608bb27662b753db1d50a8aa6ea6444a",
+      "started": "STARTED nco=1 play=80080400",
+      "crc_ok": true,
+      "saved": "tone-2427-s1.cap16",
+      "rms": 63.70962342704685,
+      "peak_hz": 1014896.214896215,
+      "tone_frac": 0.5556775537276233,
+      "wide_frac": 0.9864501371310396,
+      "bins_10db": 5,
+      "artifact_fs": false
+    },
+    {
+      "utc": "2026-12-06T01:46:35Z",
+      "phase": "probe",
+      "label_mhz": 2427,
+      "seq": 2,
+      "header": "DATA 16380 5b4467fa 1028",
+      "capture_s": 4.031,
+      "tx_sha": "508fbdb5d6c9231817c7d1c595e941bacc3505b5d78bc5023103019530fe9b71",
+      "started": "STARTED nco=1 play=80080a00",
+      "crc_ok": true,
+      "saved": "probe-2427-s2.cap16",
+      "rms": 38.27266659833109,
+      "peak_hz": -1267887.667887668,
+      "tone_frac": 0.034073173472047046,
+      "wide_frac": 0.7909368823147387,
+      "bins_10db": 242,
+      "artifact_fs": false,
+      "scores": {
+        "baseline": 3818677.244869092,
+        "q_invert": 827973.5097505543,
+        "i_invert": 827973.5097505543,
+        "iq_swap": 827973.5097505543,
+        "reverse": 967217.5738132708
+      },
+      "winner": "baseline"
+    },
+    {
+      "utc": "2026-12-06T01:46:38Z",
+      "phase": "phy2427",
+      "label_mhz": 2427,
+      "seq": 3,
+      "header": "ERR incomplete",
+      "capture_s": 3.072,
+      "tx_sha": "4f2350dd2276907f197449e60a1e373a72a33ba3b0b4c9679c1d16d55c852651",
+      "started": "STARTED nco=1 play=80083800",
+      "crc_ok": false
+    },
+    {
+      "utc": "2026-12-06T01:46:43Z",
+      "phase": "phy2425",
+      "label_mhz": 2425,
+      "seq": 4,
+      "header": "DATA 16380 4a4006f0 1029",
+      "capture_s": 4.284,
+      "tx_sha": "4f2350dd2276907f197449e60a1e373a72a33ba3b0b4c9679c1d16d55c852651",
+      "started": "STARTED nco=1 play=80083800",
+      "crc_ok": true,
+      "saved": "phy2425-2425-s4.cap16",
+      "rms": 47.64518458526123,
+      "peak_hz": 5120390.72039072,
+      "tone_frac": 0.05479250272293671,
+      "wide_frac": 0.003676846517840324,
+      "bins_10db": 204,
+      "artifact_fs": false,
+      "scores": {
+        "baseline": 2121.6355965510875,
+        "q_invert": 2082.7925170724693,
+        "i_invert": 2082.7925170724693,
+        "iq_swap": 2082.7925170724693,
+        "reverse": 2008.3645632628534
+      },
+      "winner": "baseline"
+    },
+    {
+      "utc": "2026-12-06T01:46:46Z",
+      "phase": "shift2425",
+      "label_mhz": 2425,
+      "seq": 5,
+      "header": "ERR incomplete",
+      "capture_s": 3.073,
+      "tx_sha": "ce948e56524275c6548c3ebf6c4b152e6c03228ab9176b86d72730ea5c745c99",
+      "started": "STARTED nco=1 play=80083800",
+      "crc_ok": false
+    },
+    {
+      "utc": "2026-12-06T01:46:49Z",
+      "phase": "shift2425",
+      "label_mhz": 2425,
+      "seq": 6,
+      "header": "ERR incomplete",
+      "capture_s": 3.075,
+      "tx_sha": "ce948e56524275c6548c3ebf6c4b152e6c03228ab9176b86d72730ea5c745c99",
+      "started": "STARTED nco=1 play=80083800",
+      "crc_ok": false
+    }
+  ],
+  "result": "RUN",
+  "restored": true,
+  "ended": "2026-12-06T01:47:15Z"
+}
