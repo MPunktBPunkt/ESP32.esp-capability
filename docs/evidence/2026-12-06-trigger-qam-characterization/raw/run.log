@@ -1,0 +1,775 @@
+2026-12-06T10:22:41Z self-check qpsk direct SER 0.0 EVM 0.04139369157058951 iq10 SER 0.0 ok True
+2026-12-06T10:22:42Z self-check qam16 direct SER 0.0 EVM 0.04488876862609412 iq10 SER 0.0 ok True
+2026-12-06T10:22:43Z self-check qam64 direct SER 0.0 EVM 0.06605964852679573 iq10 SER 0.0 ok True
+2026-12-06T10:22:44Z self-check 8psk direct SER 0.0 EVM 0.03941855139906935 iq10 SER 0.0 ok True
+2026-12-06T10:22:45Z self-check bpsk direct SER 0.0 EVM 0.03763781591144938 iq10 SER 0.0 ok True
+2026-12-06T10:22:45Z self-check power quiet 2.91 loud 80.27 passed True
+2026-12-06T10:22:45Z zigbee read
+2026-12-06T10:23:31Z zigbee {'channel': 11, 'pan_id': 5706, 'nwk': 0, 'nominal_center_mhz': 2405} connection True
+2026-12-06T10:23:35Z flash tx image
+esptool read-mac
+esptool write-flash --flash-mode keep --flash-freq keep --flash-size keep 0x10000 /home/martin/projects/esp-iq/lab/nco_iq_tx_idf/build/nco_iq_tx.bin
+2026-12-06T10:23:52Z armed OK OK OK NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000
+2026-12-06T10:23:52Z loaded trigger:cw:100 LOADED 12800 rail 0 rms 400.0 min_counts 1.888705303265675e-12
+2026-12-06T10:23:56Z trigger:cw:100 on #0 valid True rms 101.54379352004732 peak 999023.4375 P True K True B True I True
+2026-12-06T10:24:00Z trigger:cw:100 off #0 valid True rms 40.55348222575862 peak -7923828.125 P True K True B True I True
+2026-12-06T10:24:08Z trigger:cw:100 on #1 valid True rms 94.24970632769708 peak 994140.625 P True K True B True I True
+2026-12-06T10:24:15Z trigger:cw:100 off #1 valid True rms 31.740844295342818 peak -7923828.125 P True K True B True I True
+2026-12-06T10:24:24Z trigger:cw:100 on #2 valid True rms 94.17919946422147 peak 1000976.5625 P True K True B True I True
+2026-12-06T10:24:29Z trigger:cw:100 on #3 valid True rms 92.92797767846363 peak 998046.875 P True K True B True I True
+2026-12-06T10:24:32Z capture incomplete trigger:cw:100 on attempt 1 ERR incomplete
+2026-12-06T10:24:36Z trigger:cw:100 on #4 valid True rms 92.57565199933157 peak 1000000.0 P True K True B True I True
+2026-12-06T10:24:41Z trigger:cw:100 on #5 valid True rms 92.15642459105383 peak 999023.4375 P True K True B True I True
+2026-12-06T10:24:47Z capture incomplete trigger:cw:100 on attempt 1 ERR incomplete
+2026-12-06T10:24:52Z trigger:cw:100 on #6 valid True rms 90.35763564803098 peak 998046.875 P True K True B True I True
+2026-12-06T10:24:59Z trigger:cw:100 off #2 valid True rms 6.744373135182319 peak 1160156.25 P False K False B True I False
+2026-12-06T10:25:07Z trigger:cw:100 on #7 valid True rms 89.43679086617297 peak 998046.875 P True K True B True I True
+2026-12-06T10:25:14Z trigger:cw:100 off #3 valid True rms 12.178883925681108 peak 1160156.25 P False K True B True I True
+2026-12-06T10:25:23Z trigger:cw:100 on #8 valid True rms 92.04856246046351 peak 998046.875 P True K True B True I True
+2026-12-06T10:25:30Z trigger:cw:100 off #4 valid True rms 10.313303285767594 peak 7199218.75 P False K False B True I False
+2026-12-06T10:25:39Z trigger:cw:100 on #9 valid True rms 90.53453897409953 peak 998046.875 P True K True B True I True
+2026-12-06T10:25:42Z trigger:cw:100 off #5 valid True rms 42.27306502800604 peak -4406250.0 P True K True B True I True
+2026-12-06T10:25:48Z capture incomplete trigger:cw:100 off attempt 1 ERR incomplete
+2026-12-06T10:25:53Z trigger:cw:100 off #6 valid True rms 12.497787349954738 peak 1597656.25 P True K True B True I True
+2026-12-06T10:25:56Z trigger:cw:100 off #7 valid True rms 5.4303391826462954 peak -1183593.75 P False K False B True I True
+2026-12-06T10:26:03Z trigger:cw:100 off #8 valid True rms 6.197985020554528 peak 1160156.25 P False K False B True I True
+2026-12-06T10:26:13Z trigger:cw:100 on #10 valid True rms 91.78689052519032 peak 999023.4375 P True K True B True I True
+2026-12-06T10:26:16Z capture incomplete trigger:cw:100 on attempt 1 ERR incomplete
+2026-12-06T10:26:20Z trigger:cw:100 on #11 valid True rms 90.23725071366822 peak 998046.875 P True K True B True I True
+2026-12-06T10:26:23Z capture incomplete trigger:cw:100 on attempt 1 ERR incomplete
+2026-12-06T10:26:25Z capture incomplete trigger:cw:100 on attempt 2 ERR incomplete
+2026-12-06T10:26:25Z trigger:cw:100 on #12 valid False rms None peak None P None K None B None I None
+2026-12-06T10:26:28Z trigger:cw:100 off #9 valid True rms 9.36371624565706 peak 4000000.0 P False K False B True I True
+2026-12-06T10:26:34Z capture incomplete trigger:cw:100 off attempt 1 ERR incomplete
+2026-12-06T10:26:39Z trigger:cw:100 off #10 valid True rms 7.392006374575055 peak -7335937.5 P False K False B True I False
+2026-12-06T10:26:44Z trigger:cw:100 on #13 valid True rms 92.803226058089 peak 999023.4375 P True K True B True I True
+2026-12-06T10:26:50Z trigger:cw:100 off #11 valid True rms 31.428552419796674 peak -7335937.5 P True K True B True I True
+2026-12-06T10:27:01Z capture incomplete trigger:cw:100 on attempt 1 ERR incomplete
+2026-12-06T10:27:05Z trigger:cw:100 on #14 valid True rms 89.81520337348658 peak 998046.875 P True K True B True I True
+2026-12-06T10:27:08Z capture incomplete trigger:cw:100 on attempt 1 ERR incomplete
+2026-12-06T10:27:13Z trigger:cw:100 on #15 valid True rms 88.81862718370812 peak 998046.875 P True K True B True I True
+2026-12-06T10:27:17Z trigger:cw:100 on #16 valid True rms 89.11284089680012 peak 998046.875 P True K True B True I True
+2026-12-06T10:27:24Z trigger:cw:100 off #12 valid True rms 3.0312575919117446 peak 7200195.3125 P False K False B True I True
+2026-12-06T10:27:31Z trigger:cw:100 off #13 valid True rms 7.269691375733409 peak 7200195.3125 P False K False B True I False
+2026-12-06T10:27:38Z trigger:cw:100 off #14 valid True rms 35.23286826395214 peak 868164.0625 P True K True B True I True
+2026-12-06T10:27:45Z trigger:cw:100 off #15 valid True rms 20.75567651145362 peak 7200195.3125 P True K True B True I True
+2026-12-06T10:27:55Z trigger:cw:100 on #17 valid True rms 90.4768917940816 peak 999023.4375 P True K True B True I True
+2026-12-06T10:28:08Z trigger:cw:100 on #18 valid True rms 88.80247971160716 peak 998046.875 P True K True B True I True
+2026-12-06T10:28:16Z trigger:cw:100 off #16 valid True rms 19.152970102212965 peak 7199218.75 P True K True B True I True
+2026-12-06T10:28:23Z trigger:cw:100 off #17 valid True rms 10.593882285561884 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:28:37Z trigger:cw:100 on #19 valid True rms 88.87058988232128 peak 998046.875 P True K True B True I True
+2026-12-06T10:28:44Z trigger:cw:100 off #18 valid True rms 4.144475705885954 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:28:51Z trigger:cw:100 off #19 valid True rms 6.576227212221635 peak -4405273.4375 P False K False B True I False
+2026-12-06T10:28:51Z GATE path PASS on_rms 90.53453897409953 off_rms 10.453592785664739 near 19/19
+2026-12-06T10:28:51Z loaded trigger:bpsk:100 LOADED 12800 rail 0 rms 400.0 min_counts 5.368383237946976e-12
+2026-12-06T10:29:05Z trigger:bpsk:100 on #0 valid True rms 51.09284206597349 peak 1048828.125 P True K True B True I True
+2026-12-06T10:29:12Z trigger:bpsk:100 off #0 valid True rms 7.292037405541028 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:29:22Z trigger:bpsk:100 on #1 valid True rms 75.53186868344505 peak 1048828.125 P True K True B True I True
+2026-12-06T10:29:24Z capture incomplete trigger:bpsk:100 off attempt 1 ERR incomplete
+2026-12-06T10:29:30Z trigger:bpsk:100 off #1 valid True rms 6.829530792264637 peak -4405273.4375 P False K False B True I False
+2026-12-06T10:29:34Z trigger:bpsk:100 on #2 valid True rms 61.655968778038726 peak 949218.75 P True K True B True I True
+2026-12-06T10:29:39Z capture incomplete trigger:bpsk:100 on attempt 1 ERR incomplete
+2026-12-06T10:29:44Z trigger:bpsk:100 on #3 valid True rms 77.16118897638297 peak 1048828.125 P True K True B True I True
+2026-12-06T10:29:48Z trigger:bpsk:100 on #4 valid True rms 73.21709235515033 peak 1048828.125 P True K True B True I True
+2026-12-06T10:29:56Z trigger:bpsk:100 on #5 valid True rms 72.34469070708833 peak 1048828.125 P True K True B True I True
+2026-12-06T10:30:07Z trigger:bpsk:100 on #6 valid True rms 62.931141992487575 peak 949218.75 P True K True B True I True
+2026-12-06T10:30:12Z trigger:bpsk:100 off #2 valid True rms 6.365419013588911 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:30:17Z trigger:bpsk:100 on #7 valid True rms 79.08540344368889 peak 949218.75 P True K True B True I True
+2026-12-06T10:30:22Z capture incomplete trigger:bpsk:100 off attempt 1 ERR incomplete
+2026-12-06T10:30:28Z trigger:bpsk:100 off #3 valid True rms 6.862792747702957 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:30:32Z trigger:bpsk:100 on #8 valid True rms 56.9730046607449 peak 949218.75 P True K True B True I True
+2026-12-06T10:30:35Z capture incomplete trigger:bpsk:100 off attempt 1 ERR incomplete
+2026-12-06T10:30:37Z capture incomplete trigger:bpsk:100 off attempt 2 ERR incomplete
+2026-12-06T10:30:37Z trigger:bpsk:100 off #4 valid False rms None peak None P None K None B None I None
+2026-12-06T10:30:43Z trigger:bpsk:100 on #9 valid True rms 77.10492906079406 peak 949218.75 P True K True B True I True
+2026-12-06T10:30:46Z trigger:bpsk:100 off #5 valid True rms 35.45882494074312 peak -303710.9375 P True K True B True I True
+2026-12-06T10:30:53Z trigger:bpsk:100 off #6 valid True rms 7.9922581587552886 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:31:00Z trigger:bpsk:100 off #7 valid True rms 6.901672922783949 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:31:06Z trigger:bpsk:100 off #8 valid True rms 6.789913873012706 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:31:28Z trigger:bpsk:100 on #10 valid True rms 46.18630385974466 peak 949218.75 P True K True B True I False
+2026-12-06T10:31:44Z trigger:bpsk:100 on #11 valid True rms 63.818019088965464 peak 949218.75 P True K True B True I True
+2026-12-06T10:31:47Z capture incomplete trigger:bpsk:100 on attempt 1 ERR incomplete
+2026-12-06T10:31:50Z capture incomplete trigger:bpsk:100 on attempt 2 ERR incomplete
+2026-12-06T10:31:50Z trigger:bpsk:100 on #12 valid False rms None peak None P None K None B None I None
+2026-12-06T10:31:53Z trigger:bpsk:100 off #9 valid True rms 6.5643801452297605 peak 2625976.5625 P False K False B True I True
+2026-12-06T10:31:56Z capture incomplete trigger:bpsk:100 off attempt 1 ERR incomplete
+2026-12-06T10:32:01Z trigger:bpsk:100 off #10 valid True rms 6.720297103729355 peak 7200195.3125 P False K False B True I False
+2026-12-06T10:32:05Z trigger:bpsk:100 on #13 valid True rms 57.077114043169246 peak 1049804.6875 P True K True B True I True
+2026-12-06T10:32:12Z trigger:bpsk:100 off #11 valid True rms 38.31435905623517 peak -7920898.4375 P True K True B True I True
+2026-12-06T10:32:25Z trigger:bpsk:100 on #14 valid True rms 73.9075491690519 peak 949218.75 P True K True B True I True
+2026-12-06T10:32:29Z trigger:bpsk:100 on #15 valid True rms 72.23236737235528 peak 949218.75 P True K True B True I True
+2026-12-06T10:32:37Z trigger:bpsk:100 on #16 valid True rms 52.98581029668314 peak 949218.75 P True K True B True I True
+2026-12-06T10:32:44Z trigger:bpsk:100 off #12 valid True rms 6.689598837055374 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:32:51Z trigger:bpsk:100 off #13 valid True rms 10.057636101790717 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:32:58Z trigger:bpsk:100 off #14 valid True rms 43.90662544812295 peak -7334960.9375 P True K True B True I True
+2026-12-06T10:33:04Z trigger:bpsk:100 off #15 valid True rms 6.944749688041192 peak -7334960.9375 P False K False B True I False
+2026-12-06T10:33:12Z trigger:bpsk:100 on #17 valid True rms 57.33373636880232 peak 949218.75 P True K True B True I True
+2026-12-06T10:33:23Z trigger:bpsk:100 on #18 valid True rms 73.3345654242151 peak 949218.75 P True K True B True I True
+2026-12-06T10:33:29Z trigger:bpsk:100 off #16 valid True rms 4.832051111972839 peak 4000000.0 P False K False B True I True
+2026-12-06T10:33:36Z trigger:bpsk:100 off #17 valid True rms 15.494646363633665 peak -7920898.4375 P True K True B True I True
+2026-12-06T10:33:44Z trigger:bpsk:100 on #19 valid True rms 74.79342613763988 peak 949218.75 P True K True B True I True
+2026-12-06T10:33:51Z trigger:bpsk:100 off #18 valid True rms 40.68999210955266 peak -7920898.4375 P True K True B True I True
+2026-12-06T10:33:58Z trigger:bpsk:100 off #19 valid True rms 9.596473711333122 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:33:58Z loaded trigger:qpsk:100 LOADED 12800 rail 0 rms 400.0 min_counts 5.546822638038041e-12
+2026-12-06T10:34:07Z trigger:qpsk:100 on #0 valid True rms 47.39044431585562 peak 1021484.375 P True K True B True I False
+2026-12-06T10:34:13Z trigger:qpsk:100 off #0 valid True rms 18.394821960798506 peak 7200195.3125 P False K True B True I True
+2026-12-06T10:34:28Z trigger:qpsk:100 on #1 valid True rms 75.31478344665545 peak 1021484.375 P True K True B True I True
+2026-12-06T10:34:35Z trigger:qpsk:100 off #1 valid True rms 9.110306257073914 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:34:44Z trigger:qpsk:100 on #2 valid True rms 46.35691483601506 peak 1021484.375 P True K True B True I False
+2026-12-06T10:34:53Z trigger:qpsk:100 on #3 valid True rms 72.80711802204806 peak 1021484.375 P True K True B True I True
+2026-12-06T10:35:01Z trigger:qpsk:100 on #4 valid True rms 82.3389670478413 peak 1021484.375 P True K True B True I True
+2026-12-06T10:35:11Z trigger:qpsk:100 on #5 valid True rms 71.27301504772106 peak 1021484.375 P True K True B True I True
+2026-12-06T10:35:21Z trigger:qpsk:100 on #6 valid True rms 70.35988726727564 peak 1021484.375 P True K True B True I True
+2026-12-06T10:35:28Z trigger:qpsk:100 off #2 valid True rms 6.744644689695076 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:35:44Z trigger:qpsk:100 on #7 valid True rms 44.16102597196101 peak 1022460.9375 P True K True B True I False
+2026-12-06T10:35:50Z trigger:qpsk:100 off #3 valid True rms 10.074014856837135 peak 7200195.3125 P False K False B True I True
+2026-12-06T10:36:01Z capture incomplete trigger:qpsk:100 on attempt 1 ERR incomplete
+2026-12-06T10:36:07Z trigger:qpsk:100 on #8 valid True rms 51.96621072761663 peak 1022460.9375 P True K True B True I True
+2026-12-06T10:36:10Z trigger:qpsk:100 off #4 valid True rms 33.43687764018624 peak 869140.625 P True K True B True I True
+2026-12-06T10:36:18Z trigger:qpsk:100 on #9 valid True rms 83.88588569772521 peak 1022460.9375 P True K True B True I True
+2026-12-06T10:36:25Z trigger:qpsk:100 off #5 valid True rms 34.2839895781098 peak 1161132.8125 P True K True B True I True
+2026-12-06T10:36:32Z trigger:qpsk:100 off #6 valid True rms 24.29813048979582 peak -7920898.4375 P True K True B True I True
+2026-12-06T10:36:38Z trigger:qpsk:100 off #7 valid True rms 6.699848739932353 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:36:45Z trigger:qpsk:100 off #8 valid True rms 5.69048002206869 peak 1161132.8125 P False K False B True I True
+2026-12-06T10:36:53Z trigger:qpsk:100 on #10 valid True rms 66.68203165428709 peak 1021484.375 P True K True B True I True
+2026-12-06T10:37:02Z trigger:qpsk:100 on #11 valid True rms 81.67277879497425 peak 1021484.375 P True K True B True I True
+2026-12-06T10:37:11Z trigger:qpsk:100 on #12 valid True rms 72.23413379746506 peak 1021484.375 P True K True B True I True
+2026-12-06T10:37:18Z trigger:qpsk:100 off #9 valid True rms 6.726988996005639 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:37:24Z trigger:qpsk:100 off #10 valid True rms 9.34097018803315 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:37:34Z trigger:qpsk:100 on #13 valid True rms 69.06824278329485 peak 1021484.375 P True K True B True I True
+2026-12-06T10:37:37Z capture incomplete trigger:qpsk:100 off attempt 1 ERR incomplete
+2026-12-06T10:37:42Z trigger:qpsk:100 off #11 valid True rms 6.804876869301105 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:37:46Z trigger:qpsk:100 on #14 valid True rms 59.01809029174853 peak 1021484.375 P True K True B True I True
+2026-12-06T10:37:52Z capture incomplete trigger:qpsk:100 on attempt 1 ERR incomplete
+2026-12-06T10:37:56Z trigger:qpsk:100 on #15 valid True rms 70.2395556438477 peak 1021484.375 P True K True B True I True
+2026-12-06T10:38:00Z trigger:qpsk:100 on #16 valid True rms 78.44960936034805 peak 1021484.375 P True K True B True I True
+2026-12-06T10:38:07Z trigger:qpsk:100 off #12 valid True rms 3.903436074385385 peak 4000000.0 P False K False B True I True
+2026-12-06T10:38:14Z trigger:qpsk:100 off #13 valid True rms 34.98777913278705 peak 868164.0625 P True K True B True I True
+2026-12-06T10:38:21Z trigger:qpsk:100 off #14 valid True rms 6.640645186890239 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:38:28Z trigger:qpsk:100 off #15 valid True rms 3.6529797828979693 peak 4000000.0 P False K False B True I True
+2026-12-06T10:38:37Z trigger:qpsk:100 on #17 valid True rms 81.86398380064242 peak 1021484.375 P True K True B True I True
+2026-12-06T10:38:39Z capture incomplete trigger:qpsk:100 on attempt 1 ERR incomplete
+2026-12-06T10:38:43Z trigger:qpsk:100 on #18 valid True rms 74.26420799094667 peak 1021484.375 P True K True B True I True
+2026-12-06T10:38:50Z trigger:qpsk:100 off #16 valid True rms 27.278806284060018 peak 1161132.8125 P False K True B True I True
+2026-12-06T10:38:57Z trigger:qpsk:100 off #17 valid True rms 9.409202364339345 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:39:07Z trigger:qpsk:100 on #19 valid True rms 46.86370165017412 peak 1021484.375 P True K True B True I False
+2026-12-06T10:39:10Z trigger:qpsk:100 off #18 valid True rms 5.284338830377635 peak -1182617.1875 P False K False B True I False
+2026-12-06T10:39:15Z capture incomplete trigger:qpsk:100 off attempt 1 ERR incomplete
+2026-12-06T10:39:21Z trigger:qpsk:100 off #19 valid True rms 6.818316385988431 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:39:21Z loaded trigger:8psk:100 LOADED 12800 rail 0 rms 400.0 min_counts 5.546822638038041e-12
+2026-12-06T10:39:26Z trigger:8psk:100 on #0 valid True rms 50.981981063532565 peak 1022460.9375 P True K True B True I True
+2026-12-06T10:39:33Z trigger:8psk:100 off #0 valid True rms 40.29301181317675 peak 7200195.3125 P True K True B True I True
+2026-12-06T10:39:44Z trigger:8psk:100 on #1 valid True rms 46.976247472715684 peak 1021484.375 P True K True B True I False
+2026-12-06T10:39:49Z capture incomplete trigger:8psk:100 off attempt 1 ERR incomplete
+2026-12-06T10:39:55Z trigger:8psk:100 off #1 valid True rms 44.60824866093544 peak 3797851.5625 P True K True B True I True
+2026-12-06T10:39:59Z trigger:8psk:100 on #2 valid True rms 50.19962044230905 peak 1022460.9375 P True K True B True I False
+2026-12-06T10:40:09Z trigger:8psk:100 on #3 valid True rms 68.9645128258297 peak 1021484.375 P True K True B True I True
+2026-12-06T10:40:17Z trigger:8psk:100 on #4 valid True rms 73.79761164656675 peak 1021484.375 P True K True B True I True
+2026-12-06T10:40:33Z trigger:8psk:100 on #5 valid True rms 71.75250120080435 peak 1021484.375 P True K True B True I True
+2026-12-06T10:40:50Z trigger:8psk:100 on #6 valid True rms 75.95039871332516 peak 1022460.9375 P True K True B True I True
+2026-12-06T10:40:52Z capture incomplete trigger:8psk:100 off attempt 1 ERR incomplete
+2026-12-06T10:40:55Z capture incomplete trigger:8psk:100 off attempt 2 ERR incomplete
+2026-12-06T10:40:55Z trigger:8psk:100 off #2 valid False rms None peak None P None K None B None I None
+2026-12-06T10:40:58Z capture incomplete trigger:8psk:100 on attempt 1 ERR incomplete
+2026-12-06T10:41:02Z trigger:8psk:100 on #7 valid True rms 62.93514065434294 peak 1022460.9375 P True K True B True I True
+2026-12-06T10:41:09Z trigger:8psk:100 off #3 valid True rms 9.990184437926313 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:41:28Z trigger:8psk:100 on #8 valid True rms 44.246795100649685 peak 1022460.9375 P True K True B True I False
+2026-12-06T10:41:31Z capture incomplete trigger:8psk:100 off attempt 1 ERR incomplete
+2026-12-06T10:41:33Z capture incomplete trigger:8psk:100 off attempt 2 ERR incomplete
+2026-12-06T10:41:33Z trigger:8psk:100 off #4 valid False rms None peak None P None K None B None I None
+2026-12-06T10:41:39Z trigger:8psk:100 on #9 valid True rms 44.75125526032591 peak 1022460.9375 P True K True B True I False
+2026-12-06T10:41:42Z trigger:8psk:100 off #5 valid True rms 33.65849010344873 peak 7201171.875 P True K True B True I True
+2026-12-06T10:41:49Z trigger:8psk:100 off #6 valid True rms 9.382305456424646 peak -7919921.875 P False K False B True I False
+2026-12-06T10:41:56Z trigger:8psk:100 off #7 valid True rms 42.098760999056466 peak 967773.4375 P True K True B True I True
+2026-12-06T10:42:02Z trigger:8psk:100 off #8 valid True rms 6.683385629128658 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:42:18Z trigger:8psk:100 on #10 valid True rms 72.61089409580315 peak 1021484.375 P True K True B True I True
+2026-12-06T10:42:21Z capture incomplete trigger:8psk:100 on attempt 1 ERR incomplete
+2026-12-06T10:42:25Z trigger:8psk:100 on #11 valid True rms 72.102430615136 peak 1021484.375 P True K True B True I True
+2026-12-06T10:42:28Z capture incomplete trigger:8psk:100 on attempt 1 ERR incomplete
+2026-12-06T10:42:32Z trigger:8psk:100 on #12 valid True rms 58.99574651996623 peak 1022460.9375 P True K True B True I True
+2026-12-06T10:42:35Z trigger:8psk:100 off #9 valid True rms 10.0552078002995 peak -7333984.375 P False K False B True I False
+2026-12-06T10:42:42Z trigger:8psk:100 off #10 valid True rms 9.490519657530001 peak 1162109.375 P False K False B True I False
+2026-12-06T10:42:50Z trigger:8psk:100 on #13 valid True rms 73.32039596169993 peak 1021484.375 P True K True B True I True
+2026-12-06T10:42:57Z trigger:8psk:100 off #11 valid True rms 27.054004689124486 peak 6076171.875 P True K True B True I True
+2026-12-06T10:43:05Z trigger:8psk:100 on #14 valid True rms 45.59086982584793 peak 1021484.375 P True K True B True I False
+2026-12-06T10:43:22Z trigger:8psk:100 on #15 valid True rms 49.92762038358405 peak 1022460.9375 P True K True B True I True
+2026-12-06T10:43:31Z trigger:8psk:100 on #16 valid True rms 60.78945529824951 peak 1022460.9375 P True K True B True I True
+2026-12-06T10:43:38Z trigger:8psk:100 off #12 valid True rms 6.6887956905550485 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:43:44Z trigger:8psk:100 off #13 valid True rms 6.89446434348881 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:43:51Z trigger:8psk:100 off #14 valid True rms 23.22521523496871 peak 940429.6875 P True K True B True I True
+2026-12-06T10:43:58Z trigger:8psk:100 off #15 valid True rms 6.8590109889131785 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:44:09Z capture incomplete trigger:8psk:100 on attempt 1 ERR incomplete
+2026-12-06T10:44:12Z trigger:8psk:100 on #17 valid True rms 73.00520746809995 peak 1021484.375 P True K True B True I True
+2026-12-06T10:44:15Z capture incomplete trigger:8psk:100 on attempt 1 ERR incomplete
+2026-12-06T10:44:21Z trigger:8psk:100 on #18 valid True rms 60.977855325100116 peak 1021484.375 P True K True B True I True
+2026-12-06T10:44:24Z trigger:8psk:100 off #16 valid True rms 26.659315607665338 peak 1161132.8125 P True K True B True I True
+2026-12-06T10:44:30Z trigger:8psk:100 off #17 valid True rms 35.94106558465115 peak 6036132.8125 P True K True B True I True
+2026-12-06T10:44:41Z trigger:8psk:100 on #19 valid True rms 74.4509061307344 peak 1021484.375 P True K True B True I True
+2026-12-06T10:44:48Z trigger:8psk:100 off #18 valid True rms 9.796429166794624 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:44:55Z trigger:8psk:100 off #19 valid True rms 37.035435791597 peak 868164.0625 P False K True B True I True
+2026-12-06T10:44:55Z loaded trigger:qam16:100 LOADED 12800 rail 0 rms 298.1 min_counts 4.119971628815293e-12
+2026-12-06T10:45:04Z trigger:qam16:100 on #0 valid True rms 72.52753424350799 peak 1021484.375 P True K True B True I True
+2026-12-06T10:45:10Z trigger:qam16:100 off #0 valid True rms 8.97750886636518 peak 6021484.375 P False K False B True I False
+2026-12-06T10:45:21Z capture incomplete trigger:qam16:100 on attempt 1 ERR incomplete
+2026-12-06T10:45:25Z trigger:qam16:100 on #1 valid True rms 57.26881432347883 peak 1021484.375 P True K True B True I True
+2026-12-06T10:45:28Z capture incomplete trigger:qam16:100 off attempt 1 ERR incomplete
+2026-12-06T10:45:33Z trigger:qam16:100 off #1 valid True rms 7.117700510815313 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:45:38Z trigger:qam16:100 on #2 valid True rms 67.05909363443588 peak 1021484.375 P True K True B True I True
+2026-12-06T10:45:47Z trigger:qam16:100 on #3 valid True rms 36.563219040026915 peak 1021484.375 P True K True B True I False
+2026-12-06T10:45:56Z trigger:qam16:100 on #4 valid True rms 68.02957277296963 peak 1021484.375 P True K True B True I True
+2026-12-06T10:46:05Z trigger:qam16:100 on #5 valid True rms 68.61656881893408 peak 1021484.375 P True K True B True I True
+2026-12-06T10:46:10Z trigger:qam16:100 on #6 valid True rms 50.23290079563714 peak 1021484.375 P True K True B True I True
+2026-12-06T10:46:15Z capture incomplete trigger:qam16:100 off attempt 1 ERR incomplete
+2026-12-06T10:46:21Z trigger:qam16:100 off #2 valid True rms 32.93563023088732 peak -7920898.4375 P True K True B True I True
+2026-12-06T10:46:25Z trigger:qam16:100 on #7 valid True rms 40.42453059706042 peak 997070.3125 P True K True B True I True
+2026-12-06T10:46:32Z trigger:qam16:100 off #3 valid True rms 11.19771529548898 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:46:40Z trigger:qam16:100 on #8 valid True rms 53.015650694480954 peak 1021484.375 P True K True B True I True
+2026-12-06T10:46:47Z trigger:qam16:100 off #4 valid True rms 33.425189371090845 peak -1182617.1875 P True K True B True I True
+2026-12-06T10:46:57Z trigger:qam16:100 on #9 valid True rms 56.46648275936509 peak 1021484.375 P True K True B True I True
+2026-12-06T10:47:03Z trigger:qam16:100 off #5 valid True rms 7.098620650550017 peak 4000000.0 P False K False B True I True
+2026-12-06T10:47:10Z trigger:qam16:100 off #6 valid True rms 7.0093387905586555 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:47:17Z trigger:qam16:100 off #7 valid True rms 6.750082530133551 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:47:24Z trigger:qam16:100 off #8 valid True rms 47.56642036946176 peak 7200195.3125 P True K True B True I True
+2026-12-06T10:47:32Z trigger:qam16:100 on #10 valid True rms 38.04352144333544 peak 1022460.9375 P True K True B True I False
+2026-12-06T10:47:41Z trigger:qam16:100 on #11 valid True rms 47.96509274566372 peak 1021484.375 P True K True B True I True
+2026-12-06T10:47:49Z trigger:qam16:100 on #12 valid True rms 37.13843274578488 peak 1021484.375 P True K True B True I False
+2026-12-06T10:47:56Z trigger:qam16:100 off #9 valid True rms 8.073392739714222 peak 1161132.8125 P False K False B True I True
+2026-12-06T10:48:03Z trigger:qam16:100 off #10 valid True rms 32.949755474606874 peak 2625976.5625 P True K True B True I True
+2026-12-06T10:48:11Z trigger:qam16:100 on #13 valid True rms 67.9805235880218 peak 1021484.375 P True K True B True I True
+2026-12-06T10:48:18Z trigger:qam16:100 off #11 valid True rms 7.273125301295974 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:48:25Z trigger:qam16:100 on #14 valid True rms 37.866726158184704 peak 1021484.375 P True K True B True I False
+2026-12-06T10:48:33Z trigger:qam16:100 on #15 valid True rms 44.272287834326676 peak 1021484.375 P True K True B True I True
+2026-12-06T10:48:41Z trigger:qam16:100 on #16 valid True rms 58.79034841838469 peak 1021484.375 P True K True B True I True
+2026-12-06T10:48:48Z trigger:qam16:100 off #12 valid True rms 7.020117611696493 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:48:55Z trigger:qam16:100 off #13 valid True rms 37.81034866835357 peak -7920898.4375 P True K True B True I True
+2026-12-06T10:49:03Z trigger:qam16:100 off #14 valid True rms 37.33053282928977 peak 868164.0625 P True K True B True I True
+2026-12-06T10:49:10Z trigger:qam16:100 off #15 valid True rms 7.201114077421907 peak -7334960.9375 P False K False B True I False
+2026-12-06T10:49:18Z trigger:qam16:100 on #17 valid True rms 38.47167900508224 peak 997070.3125 P True K True B True I False
+2026-12-06T10:49:28Z trigger:qam16:100 on #18 valid True rms 60.11126740357808 peak 1021484.375 P True K True B True I True
+2026-12-06T10:49:34Z trigger:qam16:100 off #16 valid True rms 52.75898155110781 peak -2201171.875 P True K True B True I True
+2026-12-06T10:49:41Z trigger:qam16:100 off #17 valid True rms 9.492529676441347 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:49:49Z trigger:qam16:100 on #19 valid True rms 60.28642510966339 peak 1021484.375 P True K True B True I True
+2026-12-06T10:49:56Z trigger:qam16:100 off #18 valid True rms 6.747649163284145 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:50:03Z trigger:qam16:100 off #19 valid True rms 49.339946096750865 peak -1182617.1875 P True K True B True I True
+2026-12-06T10:50:03Z loaded trigger:cw:50 LOADED 12800 rail 0 rms 200.1 min_counts 9.440155601669853e-13
+2026-12-06T10:50:11Z trigger:cw:50 on #0 valid True rms 75.00120878146778 peak 1000000.0 P True K True B True I True
+2026-12-06T10:50:18Z trigger:cw:50 off #0 valid True rms 6.675433795748136 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:50:34Z trigger:cw:50 on #1 valid True rms 75.37320535488779 peak 1000000.0 P True K True B True I True
+2026-12-06T10:50:40Z trigger:cw:50 off #1 valid True rms 20.15010823858924 peak -7920898.4375 P False K True B True I True
+2026-12-06T10:50:49Z trigger:cw:50 on #2 valid True rms 75.20259490755808 peak 1000000.0 P True K True B True I True
+2026-12-06T10:50:57Z trigger:cw:50 on #3 valid True rms 74.8233760721715 peak 1000000.0 P True K True B True I True
+2026-12-06T10:51:06Z trigger:cw:50 on #4 valid True rms 74.74550553906634 peak 1000000.0 P True K True B True I True
+2026-12-06T10:51:16Z trigger:cw:50 on #5 valid True rms 74.63823986279989 peak 1000000.0 P True K True B True I True
+2026-12-06T10:51:33Z trigger:cw:50 on #6 valid True rms 74.32270575648192 peak 1000000.0 P True K True B True I True
+2026-12-06T10:51:40Z trigger:cw:50 off #2 valid True rms 7.010083440392835 peak -7334960.9375 P False K False B True I False
+2026-12-06T10:51:49Z trigger:cw:50 on #7 valid True rms 74.75425960070321 peak 1000000.0 P True K True B True I True
+2026-12-06T10:51:55Z trigger:cw:50 off #3 valid True rms 6.773196474057908 peak 2625976.5625 P False K False B True I False
+2026-12-06T10:52:03Z trigger:cw:50 on #8 valid True rms 74.68092322032645 peak 1000000.0 P True K True B True I True
+2026-12-06T10:52:10Z trigger:cw:50 off #4 valid True rms 6.629696022659663 peak -7334960.9375 P False K False B True I False
+2026-12-06T10:52:18Z trigger:cw:50 on #9 valid True rms 75.23083605496282 peak 1000000.0 P True K True B True I True
+2026-12-06T10:52:25Z trigger:cw:50 off #5 valid True rms 6.937383467654746 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:52:31Z trigger:cw:50 off #6 valid True rms 7.177694046091114 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:52:38Z trigger:cw:50 off #7 valid True rms 6.634312516312641 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:52:45Z trigger:cw:50 off #8 valid True rms 6.910552706241282 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:52:53Z trigger:cw:50 on #10 valid True rms 75.64171741783375 peak 1000976.5625 P True K True B True I True
+2026-12-06T10:53:00Z trigger:cw:50 on #11 valid True rms 75.25785709774797 peak 1000000.0 P True K True B True I True
+2026-12-06T10:53:08Z trigger:cw:50 on #12 valid True rms 75.61182033814141 peak 1000000.0 P True K True B True I True
+2026-12-06T10:53:15Z trigger:cw:50 off #9 valid True rms 23.750695639192198 peak 7200195.3125 P False K True B True I True
+2026-12-06T10:53:22Z trigger:cw:50 off #10 valid True rms 9.492825515289757 peak 7200195.3125 P False K False B True I False
+2026-12-06T10:53:33Z trigger:cw:50 on #13 valid True rms 74.96646869482001 peak 1000000.0 P True K True B True I True
+2026-12-06T10:53:39Z trigger:cw:50 off #11 valid True rms 6.692732924050831 peak 3797851.5625 P False K False B True I False
+2026-12-06T10:53:57Z trigger:cw:50 on #14 valid True rms 75.37234516147429 peak 1000000.0 P True K True B True I True
+2026-12-06T10:54:05Z trigger:cw:50 on #15 valid True rms 74.20851229275046 peak 1000000.0 P True K True B True I True
+2026-12-06T10:54:14Z trigger:cw:50 on #16 valid True rms 74.88030171453362 peak 1000000.0 P True K True B True I True
+2026-12-06T10:54:21Z trigger:cw:50 off #12 valid True rms 6.70126097513734 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:54:27Z trigger:cw:50 off #13 valid True rms 7.106863524615423 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:54:34Z trigger:cw:50 off #14 valid True rms 7.674112485623497 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:54:41Z trigger:cw:50 off #15 valid True rms 6.870350020319882 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:54:52Z capture incomplete trigger:cw:50 on attempt 1 ERR incomplete
+2026-12-06T10:54:57Z trigger:cw:50 on #17 valid True rms 75.20672851980743 peak 1000000.0 P True K True B True I True
+2026-12-06T10:55:02Z trigger:cw:50 on #18 valid True rms 75.07433312727788 peak 1000000.0 P True K True B True I True
+2026-12-06T10:55:08Z trigger:cw:50 off #16 valid True rms 7.795685385051826 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:55:15Z trigger:cw:50 off #17 valid True rms 6.628710631774828 peak -4991210.9375 P False K False B True I False
+2026-12-06T10:55:25Z trigger:cw:50 on #19 valid True rms 75.29199326013523 peak 1000976.5625 P True K True B True I True
+2026-12-06T10:55:31Z trigger:cw:50 off #18 valid True rms 3.653982389337324 peak 4000000.0 P False K False B True I True
+2026-12-06T10:55:38Z trigger:cw:50 off #19 valid True rms 6.667669338518101 peak 1161132.8125 P False K False B True I True
+2026-12-06T10:55:38Z loaded trigger:cw:25 LOADED 12800 rail 0 rms 100.1 min_counts 4.73526458927736e-13
+2026-12-06T10:55:46Z trigger:cw:25 on #0 valid True rms 65.03389601782774 peak 783203.125 P True K True B True I True
+2026-12-06T10:55:53Z trigger:cw:25 off #0 valid True rms 6.695500831135142 peak 1161132.8125 P False K False B True I False
+2026-12-06T10:56:01Z trigger:cw:25 on #1 valid True rms 64.92599055142901 peak 783203.125 P True K True B True I True
+2026-12-06T10:56:07Z trigger:cw:25 off #1 valid True rms 15.221668973841414 peak 1161132.8125 P False K True B True I True
+2026-12-06T10:56:16Z trigger:cw:25 on #2 valid True rms 64.835269799795 peak 783203.125 P True K True B True I True
+2026-12-06T10:56:23Z trigger:cw:25 on #3 valid True rms 65.0152555592413 peak 783203.125 P True K True B True I True
+2026-12-06T10:56:31Z trigger:cw:25 on #4 valid True rms 64.87032664947264 peak 709960.9375 P True K True B True I True
+2026-12-06T10:56:39Z trigger:cw:25 on #5 valid True rms 64.87123387239512 peak 709960.9375 P True K True B True I True
+2026-12-06T10:56:46Z trigger:cw:25 on #6 valid True rms 64.74216732198752 peak 782226.5625 P True K True B True I True
+2026-12-06T10:56:53Z trigger:cw:25 off #2 valid True rms 27.784831949228817 peak 7200195.3125 P False K True B True I True
+2026-12-06T10:57:01Z trigger:cw:25 on #7 valid True rms 64.92228377377778 peak 709960.9375 P True K True B True I True
+2026-12-06T10:57:08Z trigger:cw:25 off #3 valid True rms 6.788317732049497 peak 7200195.3125 P False K False B True I False
+2026-12-06T10:57:16Z trigger:cw:25 on #8 valid True rms 64.7969793647708 peak 709960.9375 P True K True B True I True
+2026-12-06T10:57:23Z trigger:cw:25 off #4 valid True rms 28.10853072270942 peak -6901367.1875 P True K True B True I True
+2026-12-06T10:57:30Z trigger:cw:25 on #9 valid True rms 65.03988820244895 peak 783203.125 P True K True B True I True
+2026-12-06T10:57:37Z trigger:cw:25 off #5 valid True rms 5.088874359486806 peak 7200195.3125 P False K False B True I True
+2026-12-06T10:57:44Z trigger:cw:25 off #6 valid True rms 7.372870442318823 peak 7200195.3125 P False K False B True I False
+2026-12-06T10:57:51Z trigger:cw:25 off #7 valid True rms 6.818616332770799 peak 7200195.3125 P False K False B True I False
+2026-12-06T10:57:58Z trigger:cw:25 off #8 valid True rms 6.763978426296476 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:58:05Z trigger:cw:25 on #10 valid True rms 65.65868055415318 peak 711914.0625 P True K True B True I True
+2026-12-06T10:58:13Z trigger:cw:25 on #11 valid True rms 65.16376008807065 peak 783203.125 P True K True B True I True
+2026-12-06T10:58:21Z trigger:cw:25 on #12 valid True rms 64.86878274146181 peak 783203.125 P True K True B True I True
+2026-12-06T10:58:27Z trigger:cw:25 off #9 valid True rms 10.937613072850024 peak 1161132.8125 P False K True B True I False
+2026-12-06T10:58:34Z trigger:cw:25 off #10 valid True rms 6.773214500990994 peak 7200195.3125 P False K False B True I False
+2026-12-06T10:58:42Z trigger:cw:25 on #13 valid True rms 65.0347732664744 peak 710937.5 P True K True B True I True
+2026-12-06T10:58:49Z trigger:cw:25 off #11 valid True rms 48.755173796397976 peak 3796875.0 P True K True B True I True
+2026-12-06T10:58:57Z trigger:cw:25 on #14 valid True rms 65.21895497408777 peak 710937.5 P True K True B True I True
+2026-12-06T10:59:04Z trigger:cw:25 on #15 valid True rms 64.99118893976814 peak 783203.125 P True K True B True I True
+2026-12-06T10:59:12Z trigger:cw:25 on #16 valid True rms 64.96023156502511 peak 783203.125 P True K True B True I True
+2026-12-06T10:59:19Z trigger:cw:25 off #12 valid True rms 6.792754525339043 peak -7920898.4375 P False K False B True I False
+2026-12-06T10:59:26Z trigger:cw:25 off #13 valid True rms 37.838724987360614 peak -7920898.4375 P True K True B True I True
+2026-12-06T10:59:34Z trigger:cw:25 off #14 valid True rms 6.7512943633036455 peak 7200195.3125 P False K False B True I False
+2026-12-06T10:59:40Z trigger:cw:25 off #15 valid True rms 6.78526378557272 peak -7921875.0 P False K False B True I False
+2026-12-06T10:59:48Z trigger:cw:25 on #17 valid True rms 65.59883910792699 peak 785156.25 P True K True B True I True
+2026-12-06T10:59:56Z trigger:cw:25 on #18 valid True rms 65.26574351960818 peak 856445.3125 P True K True B True I True
+2026-12-06T11:00:02Z trigger:cw:25 off #16 valid True rms 6.835472728618513 peak 1160156.25 P False K False B True I False
+2026-12-06T11:00:09Z trigger:cw:25 off #17 valid True rms 36.2854533798894 peak 1160156.25 P True K True B True I True
+2026-12-06T11:00:17Z trigger:cw:25 on #19 valid True rms 65.74810498343895 peak 711914.0625 P True K True B True I True
+2026-12-06T11:00:24Z trigger:cw:25 off #18 valid True rms 8.01423870233611 peak 1160156.25 P False K False B True I False
+2026-12-06T11:00:31Z trigger:cw:25 off #19 valid True rms 6.8381739310010765 peak 1160156.25 P False K False B True I False
+2026-12-06T11:00:31Z loaded trigger:cw:10 LOADED 12800 rail 0 rms 40.1 min_counts 1.8839096949108125e-13
+2026-12-06T11:00:38Z trigger:cw:10 on #0 valid True rms 67.4431701255301 peak 859375.0 P True K True B True I True
+2026-12-06T11:00:45Z trigger:cw:10 off #0 valid True rms 6.850844176746829 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:00:53Z trigger:cw:10 on #1 valid True rms 67.3346276124111 peak 859375.0 P True K True B True I True
+2026-12-06T11:00:59Z trigger:cw:10 off #1 valid True rms 9.669359862292858 peak 1160156.25 P False K False B True I False
+2026-12-06T11:01:07Z trigger:cw:10 on #2 valid True rms 67.26790287366448 peak 859375.0 P True K True B True I True
+2026-12-06T11:01:15Z trigger:cw:10 on #3 valid True rms 67.08928454024607 peak 787109.375 P True K True B True I True
+2026-12-06T11:01:22Z trigger:cw:10 on #4 valid True rms 66.89367714152094 peak 858398.4375 P True K True B True I True
+2026-12-06T11:01:30Z trigger:cw:10 on #5 valid True rms 66.81330027784209 peak 786132.8125 P True K True B True I True
+2026-12-06T11:01:38Z trigger:cw:10 on #6 valid True rms 66.70144193743008 peak 786132.8125 P True K True B True I True
+2026-12-06T11:01:44Z trigger:cw:10 off #2 valid True rms 6.758452402486746 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:01:52Z trigger:cw:10 on #7 valid True rms 66.9788788169092 peak 786132.8125 P True K True B True I True
+2026-12-06T11:01:59Z trigger:cw:10 off #3 valid True rms 6.738151541979907 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:02:06Z trigger:cw:10 on #8 valid True rms 66.9651632502534 peak 858398.4375 P True K True B True I True
+2026-12-06T11:02:13Z trigger:cw:10 off #4 valid True rms 7.809874467245885 peak 1160156.25 P False K False B True I False
+2026-12-06T11:02:21Z trigger:cw:10 on #9 valid True rms 66.88456879838236 peak 858398.4375 P True K True B True I True
+2026-12-06T11:02:28Z trigger:cw:10 off #5 valid True rms 9.935272815058775 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:02:34Z trigger:cw:10 off #6 valid True rms 11.717729697137976 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:02:41Z trigger:cw:10 off #7 valid True rms 6.90698713669508 peak 1160156.25 P False K False B True I False
+2026-12-06T11:02:48Z trigger:cw:10 off #8 valid True rms 6.735292392625848 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:02:56Z trigger:cw:10 on #10 valid True rms 67.55423814665585 peak 787109.375 P True K True B True I True
+2026-12-06T11:03:03Z trigger:cw:10 on #11 valid True rms 67.48297257309866 peak 859375.0 P True K True B True I True
+2026-12-06T11:03:11Z trigger:cw:10 on #12 valid True rms 67.08091309082563 peak 787109.375 P True K True B True I True
+2026-12-06T11:03:18Z trigger:cw:10 off #9 valid True rms 6.665645526191014 peak -7334960.9375 P False K False B True I False
+2026-12-06T11:03:24Z trigger:cw:10 off #10 valid True rms 6.7445994313688855 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:03:32Z trigger:cw:10 on #13 valid True rms 67.70387967882877 peak 859375.0 P True K True B True I True
+2026-12-06T11:03:39Z trigger:cw:10 off #11 valid True rms 27.34376978457334 peak -7334960.9375 P True K True B True I True
+2026-12-06T11:03:47Z trigger:cw:10 on #14 valid True rms 67.50214078819288 peak 859375.0 P True K True B True I True
+2026-12-06T11:03:55Z trigger:cw:10 on #15 valid True rms 67.1669947910072 peak 787109.375 P True K True B True I True
+2026-12-06T11:04:03Z trigger:cw:10 on #16 valid True rms 67.32416205265979 peak 858398.4375 P True K True B True I True
+2026-12-06T11:04:09Z trigger:cw:10 off #12 valid True rms 9.512991566642354 peak 1160156.25 P False K False B True I False
+2026-12-06T11:04:16Z trigger:cw:10 off #13 valid True rms 6.781254237632522 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:04:23Z trigger:cw:10 off #14 valid True rms 18.601493697162272 peak 1160156.25 P False K True B True I True
+2026-12-06T11:04:30Z trigger:cw:10 off #15 valid True rms 27.25392064412367 peak 1160156.25 P False K True B True I True
+2026-12-06T11:04:38Z trigger:cw:10 on #17 valid True rms 67.71348999805525 peak 787109.375 P True K True B True I True
+2026-12-06T11:04:45Z trigger:cw:10 on #18 valid True rms 67.33810005613256 peak 859375.0 P True K True B True I True
+2026-12-06T11:04:52Z trigger:cw:10 off #16 valid True rms 49.37014454264006 peak 1160156.25 P True K True B True I True
+2026-12-06T11:04:59Z trigger:cw:10 off #17 valid True rms 7.2281205368841555 peak 1160156.25 P False K False B True I False
+2026-12-06T11:05:07Z trigger:cw:10 on #19 valid True rms 67.90332809083783 peak 787109.375 P True K True B True I True
+2026-12-06T11:05:13Z trigger:cw:10 off #18 valid True rms 21.825964139590962 peak 5793945.3125 P True K True B True I True
+2026-12-06T11:05:20Z trigger:cw:10 off #19 valid True rms 6.821042283010554 peak 1160156.25 P False K False B True I False
+2026-12-06T11:05:20Z loaded trigger:cw:5 LOADED 12800 rail 0 rms 20.0 min_counts 9.419548474554063e-14
+2026-12-06T11:05:29Z trigger:cw:5 on #0 valid True rms 61.75627189555016 peak 929687.5 P True K True B True I True
+2026-12-06T11:05:36Z trigger:cw:5 off #0 valid True rms 6.963444581495601 peak 1160156.25 P False K False B True I False
+2026-12-06T11:05:43Z trigger:cw:5 on #1 valid True rms 61.774669801301485 peak 929687.5 P True K True B True I True
+2026-12-06T11:05:50Z trigger:cw:5 off #1 valid True rms 29.447080076478297 peak 6116210.9375 P True K True B True I True
+2026-12-06T11:05:58Z trigger:cw:5 on #2 valid True rms 61.730389806326556 peak 1073242.1875 P True K True B True I True
+2026-12-06T11:06:05Z trigger:cw:5 on #3 valid True rms 61.67956898981405 peak 1074218.75 P True K True B True I True
+2026-12-06T11:06:13Z trigger:cw:5 on #4 valid True rms 61.546312113712666 peak 930664.0625 P True K True B True I True
+2026-12-06T11:06:20Z trigger:cw:5 on #5 valid True rms 61.4123127814949 peak 858398.4375 P True K True B True I True
+2026-12-06T11:06:28Z trigger:cw:5 on #6 valid True rms 61.47469177586601 peak 1073242.1875 P True K True B True I True
+2026-12-06T11:06:35Z trigger:cw:5 off #2 valid True rms 9.617260378699184 peak 1160156.25 P False K False B True I False
+2026-12-06T11:06:42Z trigger:cw:5 on #7 valid True rms 61.72489875052956 peak 858398.4375 P True K True B True I True
+2026-12-06T11:06:49Z trigger:cw:5 off #3 valid True rms 7.582678190917016 peak -7921875.0 P False K False B True I False
+2026-12-06T11:06:57Z trigger:cw:5 on #8 valid True rms 61.51043668950678 peak 1145507.8125 P True K True B True I True
+2026-12-06T11:07:04Z trigger:cw:5 off #4 valid True rms 6.607835656513566 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:07:11Z trigger:cw:5 on #9 valid True rms 61.49083188063409 peak 1145507.8125 P True K True B True I True
+2026-12-06T11:07:18Z trigger:cw:5 off #5 valid True rms 8.752637837170523 peak 1788085.9375 P False K False B True I True
+2026-12-06T11:07:25Z trigger:cw:5 off #6 valid True rms 6.793626259469809 peak 2625000.0 P False K False B True I False
+2026-12-06T11:07:32Z trigger:cw:5 off #7 valid True rms 30.989658167022643 peak 1746093.75 P True K True B True I True
+2026-12-06T11:07:39Z trigger:cw:5 off #8 valid True rms 6.83075087447621 peak 1160156.25 P False K False B True I False
+2026-12-06T11:07:47Z trigger:cw:5 on #10 valid True rms 61.73321129901941 peak 1144531.25 P True K True B True I True
+2026-12-06T11:07:54Z trigger:cw:5 on #11 valid True rms 61.687056326209294 peak 1074218.75 P True K True B True I True
+2026-12-06T11:08:02Z trigger:cw:5 on #12 valid True rms 61.60442606952289 peak 930664.0625 P True K True B True I True
+2026-12-06T11:08:09Z trigger:cw:5 off #9 valid True rms 9.961651132442517 peak -1183593.75 P False K False B True I True
+2026-12-06T11:08:15Z trigger:cw:5 off #10 valid True rms 34.2042052338255 peak 6122070.3125 P True K True B True I True
+2026-12-06T11:08:23Z trigger:cw:5 on #13 valid True rms 61.67664209981102 peak 1074218.75 P True K True B True I True
+2026-12-06T11:08:30Z trigger:cw:5 off #11 valid True rms 5.016097408467385 peak -1183593.75 P False K False B True I True
+2026-12-06T11:08:38Z trigger:cw:5 on #14 valid True rms 61.72179201286698 peak 1074218.75 P True K True B True I True
+2026-12-06T11:08:45Z trigger:cw:5 on #15 valid True rms 61.53488840359175 peak 930664.0625 P True K True B True I True
+2026-12-06T11:08:53Z trigger:cw:5 on #16 valid True rms 61.76969217824282 peak 858398.4375 P True K True B True I True
+2026-12-06T11:09:00Z trigger:cw:5 off #12 valid True rms 5.499983349958148 peak 4000000.0 P False K False B True I True
+2026-12-06T11:09:07Z trigger:cw:5 off #13 valid True rms 6.7882367909611645 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:09:14Z trigger:cw:5 off #14 valid True rms 36.01767813134458 peak 574218.75 P False K True B True I True
+2026-12-06T11:09:21Z trigger:cw:5 off #15 valid True rms 34.44617999487485 peak 868164.0625 P True K True B True I True
+2026-12-06T11:09:28Z trigger:cw:5 on #17 valid True rms 61.73075869440265 peak 929687.5 P True K True B True I True
+2026-12-06T11:09:36Z trigger:cw:5 on #18 valid True rms 61.71121546991369 peak 1074218.75 P True K True B True I True
+2026-12-06T11:09:43Z trigger:cw:5 off #16 valid True rms 5.888084240186788 peak 1160156.25 P False K False B True I True
+2026-12-06T11:09:50Z trigger:cw:5 off #17 valid True rms 7.00505660725294 peak 2625000.0 P False K False B True I False
+2026-12-06T11:09:57Z trigger:cw:5 on #19 valid True rms 62.105604948798025 peak 1073242.1875 P True K True B True I True
+2026-12-06T11:10:04Z trigger:cw:5 off #18 valid True rms 49.24859009528726 peak 867187.5 P True K True B True I True
+2026-12-06T11:10:12Z trigger:cw:5 off #19 valid True rms 11.161036796317015 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:10:12Z loaded trigger:cw:2 LOADED 12800 rail 0 rms 8.1 min_counts 3.853778407503231e-14
+2026-12-06T11:10:20Z trigger:cw:2 on #0 valid True rms 57.99551633126404 peak 1072265.625 P True K True B True I True
+2026-12-06T11:10:26Z trigger:cw:2 off #0 valid True rms 6.855930651908981 peak 1160156.25 P False K False B True I False
+2026-12-06T11:10:34Z trigger:cw:2 on #1 valid True rms 57.46420980954501 peak 1072265.625 P True K True B True I True
+2026-12-06T11:10:41Z trigger:cw:2 off #1 valid True rms 37.63117716077315 peak 1879882.8125 P True K True B True I True
+2026-12-06T11:10:49Z trigger:cw:2 on #2 valid True rms 58.20270879740316 peak 1073242.1875 P True K True B True I True
+2026-12-06T11:10:56Z trigger:cw:2 on #3 valid True rms 59.30445339869674 peak 1075195.3125 P True K True B True I True
+2026-12-06T11:11:04Z trigger:cw:2 on #4 valid True rms 57.965067793017234 peak 1074218.75 P True K True B True I True
+2026-12-06T11:11:12Z trigger:cw:2 on #5 valid True rms 59.05415552264959 peak 1075195.3125 P True K True B True I True
+2026-12-06T11:11:19Z trigger:cw:2 on #6 valid True rms 58.77121729984826 peak 928710.9375 P True K True B True I True
+2026-12-06T11:11:26Z trigger:cw:2 off #2 valid True rms 9.833817582910935 peak 1160156.25 P False K False B True I False
+2026-12-06T11:11:34Z trigger:cw:2 on #7 valid True rms 59.104298759634496 peak 1075195.3125 P True K True B True I True
+2026-12-06T11:11:40Z trigger:cw:2 off #3 valid True rms 33.87536049756591 peak -7921875.0 P True K True B True I True
+2026-12-06T11:11:49Z trigger:cw:2 on #8 valid True rms 58.882356688416685 peak 1074218.75 P True K True B True I True
+2026-12-06T11:11:55Z trigger:cw:2 off #4 valid True rms 37.89483552172458 peak 7199218.75 P True K True B True I True
+2026-12-06T11:12:03Z trigger:cw:2 on #9 valid True rms 59.47854550043549 peak 1075195.3125 P True K True B True I True
+2026-12-06T11:12:10Z trigger:cw:2 off #5 valid True rms 7.151320992753154 peak 1160156.25 P False K False B True I False
+2026-12-06T11:12:17Z trigger:cw:2 off #6 valid True rms 41.119141792282356 peak 1161132.8125 P True K True B True I True
+2026-12-06T11:12:23Z trigger:cw:2 off #7 valid True rms 6.774219426623914 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:12:31Z trigger:cw:2 off #8 valid True rms 6.88315173287483 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:12:39Z trigger:cw:2 on #10 valid True rms 57.89216112654908 peak 1073242.1875 P True K True B True I True
+2026-12-06T11:12:47Z trigger:cw:2 on #11 valid True rms 58.211120014001565 peak 1074218.75 P True K True B True I True
+2026-12-06T11:12:55Z trigger:cw:2 on #12 valid True rms 59.13013266112794 peak 1075195.3125 P True K True B True I True
+2026-12-06T11:13:02Z trigger:cw:2 off #9 valid True rms 3.2126790177835183 peak 1160156.25 P False K False B True I True
+2026-12-06T11:13:08Z trigger:cw:2 off #10 valid True rms 8.084678525583245 peak 1160156.25 P False K False B True I False
+2026-12-06T11:13:16Z trigger:cw:2 on #13 valid True rms 58.257262277407165 peak 1074218.75 P True K True B True I True
+2026-12-06T11:13:23Z trigger:cw:2 off #11 valid True rms 34.208555577885406 peak 7199218.75 P True K True B True I True
+2026-12-06T11:13:31Z trigger:cw:2 on #14 valid True rms 58.423975626115414 peak 1075195.3125 P True K True B True I True
+2026-12-06T11:13:39Z trigger:cw:2 on #15 valid True rms 58.71882463316484 peak 1076171.875 P True K True B True I True
+2026-12-06T11:13:48Z trigger:cw:2 on #16 valid True rms 58.142311514751356 peak 1074218.75 P True K True B True I True
+2026-12-06T11:13:55Z trigger:cw:2 off #12 valid True rms 5.516398021412807 peak -7921875.0 P False K False B True I True
+2026-12-06T11:14:02Z trigger:cw:2 off #13 valid True rms 9.516632827124328 peak -7921875.0 P False K False B True I False
+2026-12-06T11:14:08Z trigger:cw:2 off #14 valid True rms 6.5369523504264615 peak -1183593.75 P False K False B True I False
+2026-12-06T11:14:15Z trigger:cw:2 off #15 valid True rms 7.014066626938373 peak 1160156.25 P False K False B True I True
+2026-12-06T11:14:23Z trigger:cw:2 on #17 valid True rms 57.463886307386396 peak 929687.5 P True K True B True I True
+2026-12-06T11:14:31Z trigger:cw:2 on #18 valid True rms 57.910619627922 peak 1074218.75 P True K True B True I True
+2026-12-06T11:14:37Z trigger:cw:2 off #16 valid True rms 6.882264726495761 peak 2625000.0 P False K False B True I False
+2026-12-06T11:14:44Z trigger:cw:2 off #17 valid True rms 6.636847229501456 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:14:52Z trigger:cw:2 on #19 valid True rms 57.968515937954116 peak 1073242.1875 P True K True B True I True
+2026-12-06T11:14:59Z trigger:cw:2 off #18 valid True rms 5.283235401965004 peak 4000000.0 P False K False B True I True
+2026-12-06T11:15:06Z trigger:cw:2 off #19 valid True rms 7.077108879017624 peak 1160156.25 P False K False B True I False
+2026-12-06T11:15:06Z loaded trigger:cw:1 LOADED 12800 rail 0 rms 4.1 min_counts 1.9174426874198263e-14
+2026-12-06T11:15:13Z trigger:cw:1 on #0 valid True rms 56.53185698967313 peak 1000976.5625 P True K True B True I True
+2026-12-06T11:15:22Z trigger:cw:1 off #0 valid True rms 6.692737484970933 peak -1183593.75 P False K False B True I False
+2026-12-06T11:15:30Z trigger:cw:1 on #1 valid True rms 56.83567610351862 peak 1000976.5625 P True K True B True I True
+2026-12-06T11:15:36Z trigger:cw:1 off #1 valid True rms 7.4604696942356155 peak 1160156.25 P False K False B True I False
+2026-12-06T11:15:44Z trigger:cw:1 on #2 valid True rms 56.38001674490961 peak 1000976.5625 P True K True B True I True
+2026-12-06T11:15:51Z trigger:cw:1 on #3 valid True rms 56.33437966386363 peak 1002929.6875 P True K True B True I True
+2026-12-06T11:15:59Z trigger:cw:1 on #4 valid True rms 56.46170593308563 peak 1002929.6875 P True K True B True I True
+2026-12-06T11:16:07Z trigger:cw:1 on #5 valid True rms 56.37232053577822 peak 1001953.125 P True K True B True I True
+2026-12-06T11:16:15Z trigger:cw:1 on #6 valid True rms 56.64217473301991 peak 1001953.125 P True K True B True I True
+2026-12-06T11:16:22Z trigger:cw:1 off #2 valid True rms 38.61750853967622 peak -7312500.0 P False K True B False I False
+2026-12-06T11:16:30Z trigger:cw:1 on #7 valid True rms 56.60172318185258 peak 1001953.125 P True K True B True I True
+2026-12-06T11:16:37Z trigger:cw:1 off #3 valid True rms 32.578339883244965 peak 5797851.5625 P True K True B True I True
+2026-12-06T11:16:44Z trigger:cw:1 on #8 valid True rms 56.437630762250876 peak 1001953.125 P True K True B True I True
+2026-12-06T11:16:51Z trigger:cw:1 off #4 valid True rms 7.266037375715814 peak 4000000.0 P False K False B True I True
+2026-12-06T11:16:59Z trigger:cw:1 on #9 valid True rms 56.6454646826087 peak 1001953.125 P True K True B True I True
+2026-12-06T11:17:06Z trigger:cw:1 off #5 valid True rms 9.330055677751282 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:17:12Z trigger:cw:1 off #6 valid True rms 7.122729272074875 peak 4000000.0 P False K False B True I False
+2026-12-06T11:17:19Z trigger:cw:1 off #7 valid True rms 7.346645426533053 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:17:26Z trigger:cw:1 off #8 valid True rms 6.836946244035706 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:17:34Z trigger:cw:1 on #10 valid True rms 56.01577104366775 peak 1000976.5625 P True K True B True I True
+2026-12-06T11:17:41Z trigger:cw:1 on #11 valid True rms 56.70233525133531 peak 1002929.6875 P True K True B True I True
+2026-12-06T11:17:49Z trigger:cw:1 on #12 valid True rms 56.269690624954414 peak 1001953.125 P True K True B True I True
+2026-12-06T11:17:56Z trigger:cw:1 off #9 valid True rms 36.073899019598514 peak -7858398.4375 P True K True B True I True
+2026-12-06T11:18:03Z trigger:cw:1 off #10 valid True rms 6.689726601471992 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:18:10Z trigger:cw:1 on #13 valid True rms 56.54336941810795 peak 1002929.6875 P True K True B True I True
+2026-12-06T11:18:17Z trigger:cw:1 off #11 valid True rms 11.11692491366293 peak 1160156.25 P False K False B True I False
+2026-12-06T11:18:25Z trigger:cw:1 on #14 valid True rms 56.917699726223496 peak 1002929.6875 P True K True B True I True
+2026-12-06T11:18:32Z trigger:cw:1 on #15 valid True rms 55.91381602926796 peak 1001953.125 P True K True B True I True
+2026-12-06T11:18:40Z trigger:cw:1 on #16 valid True rms 56.92438700931119 peak 1001953.125 P True K True B True I True
+2026-12-06T11:18:47Z trigger:cw:1 off #12 valid True rms 6.636732245330898 peak -7334960.9375 P False K False B True I False
+2026-12-06T11:18:54Z trigger:cw:1 off #13 valid True rms 48.343163709168614 peak 2625000.0 P True K True B True I True
+2026-12-06T11:19:01Z trigger:cw:1 off #14 valid True rms 6.641467944596018 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:19:08Z trigger:cw:1 off #15 valid True rms 6.841761977715021 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:19:15Z trigger:cw:1 on #17 valid True rms 56.536978833149334 peak 1000976.5625 P True K True B True I True
+2026-12-06T11:19:23Z trigger:cw:1 on #18 valid True rms 59.64283140677795 peak 1002929.6875 P True K True B True I True
+2026-12-06T11:19:30Z trigger:cw:1 off #16 valid True rms 6.6954643587463725 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:19:37Z trigger:cw:1 off #17 valid True rms 7.108340901962312 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:19:45Z trigger:cw:1 on #19 valid True rms 56.900860595494834 peak 1001953.125 P True K True B True I True
+2026-12-06T11:19:51Z trigger:cw:1 off #18 valid True rms 6.534649826245348 peak 4675781.25 P False K False B True I False
+2026-12-06T11:19:58Z trigger:cw:1 off #19 valid True rms 7.864826412928292 peak 2625976.5625 P False K False B True I False
+2026-12-06T11:19:58Z loaded trigger:qpsk:50 LOADED 12800 rail 0 rms 200.1 min_counts 2.7734113190190204e-12
+2026-12-06T11:20:07Z trigger:qpsk:50 on #0 valid True rms 53.16358689852456 peak 1023437.5 P True K True B True I True
+2026-12-06T11:20:14Z trigger:qpsk:50 off #0 valid True rms 6.703064558921873 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:20:34Z trigger:qpsk:50 on #1 valid True rms 44.68208825680612 peak 1023437.5 P True K True B True I False
+2026-12-06T11:20:41Z trigger:qpsk:50 off #1 valid True rms 6.702827752366898 peak -7334960.9375 P False K False B True I False
+2026-12-06T11:20:51Z trigger:qpsk:50 on #2 valid True rms 56.033143100874916 peak 1023437.5 P True K True B True I True
+2026-12-06T11:20:55Z trigger:qpsk:50 on #3 valid True rms 43.8829577451655 peak 1022460.9375 P True K True B True I False
+2026-12-06T11:21:00Z capture incomplete trigger:qpsk:50 on attempt 1 ERR incomplete
+2026-12-06T11:21:05Z trigger:qpsk:50 on #4 valid True rms 27.19007059479506 peak 1022460.9375 P False K True B True I False
+2026-12-06T11:21:07Z capture incomplete trigger:qpsk:50 on attempt 1 ERR incomplete
+2026-12-06T11:21:12Z trigger:qpsk:50 on #5 valid True rms 42.999454805300886 peak 1021484.375 P True K True B True I False
+2026-12-06T11:21:21Z trigger:qpsk:50 on #6 valid True rms 42.61740946777021 peak 1021484.375 P True K True B True I False
+2026-12-06T11:21:28Z trigger:qpsk:50 off #2 valid True rms 7.8018031164681325 peak -1182617.1875 P False K False B True I False
+2026-12-06T11:21:48Z trigger:qpsk:50 on #7 valid True rms 56.01662113794301 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:21:55Z trigger:qpsk:50 off #3 valid True rms 5.363974480012207 peak -4405273.4375 P False K False B True I True
+2026-12-06T11:22:04Z trigger:qpsk:50 on #8 valid True rms 71.21630450158185 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:22:10Z trigger:qpsk:50 off #4 valid True rms 6.631716997103414 peak 2625976.5625 P False K False B True I False
+2026-12-06T11:22:27Z trigger:qpsk:50 on #9 valid True rms 37.84402150102395 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:22:33Z trigger:qpsk:50 off #5 valid True rms 6.542875404531142 peak -7334960.9375 P False K False B True I False
+2026-12-06T11:22:40Z trigger:qpsk:50 off #6 valid True rms 6.653962253816419 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:22:47Z trigger:qpsk:50 off #7 valid True rms 6.665847019210423 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:22:54Z trigger:qpsk:50 off #8 valid True rms 6.76644201074224 peak 7200195.3125 P False K False B True I True
+2026-12-06T11:23:02Z trigger:qpsk:50 on #10 valid True rms 43.72856041921568 peak 1022460.9375 P True K True B True I False
+2026-12-06T11:23:09Z trigger:qpsk:50 on #11 valid True rms 60.802291743968674 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:23:19Z trigger:qpsk:50 on #12 valid True rms 70.3388072275739 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:23:26Z trigger:qpsk:50 off #9 valid True rms 5.304794292980878 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:23:32Z trigger:qpsk:50 off #10 valid True rms 4.206570823751586 peak 4000000.0 P False K False B True I True
+2026-12-06T11:23:41Z trigger:qpsk:50 on #13 valid True rms 59.24487685408278 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:23:47Z trigger:qpsk:50 off #11 valid True rms 6.828033323881707 peak 1161132.8125 P False K False B True I False
+2026-12-06T11:24:07Z trigger:qpsk:50 on #14 valid True rms 51.05775477186911 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:24:16Z trigger:qpsk:50 on #15 valid True rms 50.345288224401365 peak 1021484.375 P True K True B True I True
+2026-12-06T11:24:26Z trigger:qpsk:50 on #16 valid True rms 53.59161475605276 peak 1021484.375 P True K True B True I True
+2026-12-06T11:24:32Z trigger:qpsk:50 off #12 valid True rms 5.544123157659973 peak 1161132.8125 P False K False B True I True
+2026-12-06T11:24:39Z trigger:qpsk:50 off #13 valid True rms 8.445035243776088 peak -7334960.9375 P False K False B True I False
+2026-12-06T11:24:46Z trigger:qpsk:50 off #14 valid True rms 7.524441249502591 peak 1161132.8125 P False K False B True I False
+2026-12-06T11:24:53Z trigger:qpsk:50 off #15 valid True rms 8.318407879270508 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:25:02Z trigger:qpsk:50 on #17 valid True rms 27.240999230425434 peak 1022460.9375 P False K True B True I False
+2026-12-06T11:25:10Z trigger:qpsk:50 on #18 valid True rms 52.46550875841775 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:25:17Z trigger:qpsk:50 off #16 valid True rms 6.834615264370469 peak -7334960.9375 P False K False B True I False
+2026-12-06T11:25:24Z trigger:qpsk:50 off #17 valid True rms 3.873999930030389 peak 4000000.0 P False K False B True I True
+2026-12-06T11:25:33Z trigger:qpsk:50 on #19 valid True rms 43.189725409550604 peak 1022460.9375 P True K True B True I False
+2026-12-06T11:25:40Z trigger:qpsk:50 off #18 valid True rms 8.10884441541196 peak 1161132.8125 P False K False B True I False
+2026-12-06T11:25:47Z trigger:qpsk:50 off #19 valid True rms 7.0057058552236215 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:25:47Z loaded trigger:qpsk:25 LOADED 12800 rail 0 rms 100.1 min_counts 1.3766937409779251e-12
+2026-12-06T11:25:54Z trigger:qpsk:25 on #0 valid True rms 14.750447521200911 peak 1023437.5 P False K False B True I False
+2026-12-06T11:26:01Z trigger:qpsk:25 off #0 valid True rms 6.918759337426817 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:26:09Z trigger:qpsk:25 on #1 valid True rms 31.349697620607778 peak 1023437.5 P True K True B True I True
+2026-12-06T11:26:16Z trigger:qpsk:25 off #1 valid True rms 6.742304436071477 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:26:23Z trigger:qpsk:25 on #2 valid True rms 24.52903265975736 peak 1023437.5 P True K True B True I True
+2026-12-06T11:26:31Z trigger:qpsk:25 on #3 valid True rms 28.44568974303954 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:26:39Z trigger:qpsk:25 on #4 valid True rms 20.75987488816841 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:26:46Z trigger:qpsk:25 on #5 valid True rms 14.539011140130711 peak 1022460.9375 P False K False B True I False
+2026-12-06T11:26:54Z trigger:qpsk:25 on #6 valid True rms 38.999517858076054 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:27:01Z trigger:qpsk:25 off #2 valid True rms 6.622887388642311 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:27:09Z trigger:qpsk:25 on #7 valid True rms 14.659765692490796 peak 1022460.9375 P False K False B True I False
+2026-12-06T11:27:15Z trigger:qpsk:25 off #3 valid True rms 33.74703713309533 peak 6152343.75 P True K True B True I True
+2026-12-06T11:27:24Z trigger:qpsk:25 on #8 valid True rms 50.01149501564249 peak 806640.625 P True K True B True I True
+2026-12-06T11:27:31Z trigger:qpsk:25 off #4 valid True rms 20.539254830956963 peak -7334960.9375 P False K True B True I True
+2026-12-06T11:27:38Z trigger:qpsk:25 on #9 valid True rms 54.76118927705872 peak 660156.25 P True K True B True I True
+2026-12-06T11:27:45Z trigger:qpsk:25 off #5 valid True rms 7.305825865368786 peak 1161132.8125 P False K False B True I False
+2026-12-06T11:27:52Z trigger:qpsk:25 off #6 valid True rms 6.882016344222743 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:27:59Z trigger:qpsk:25 off #7 valid True rms 6.8748892764976635 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:28:06Z trigger:qpsk:25 off #8 valid True rms 7.511346728139347 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:28:13Z trigger:qpsk:25 on #10 valid True rms 37.24732947626652 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:28:21Z trigger:qpsk:25 on #11 valid True rms 14.931851705672521 peak 1023437.5 P False K False B True I False
+2026-12-06T11:28:29Z trigger:qpsk:25 on #12 valid True rms 29.548915385990068 peak 1023437.5 P False K True B True I False
+2026-12-06T11:28:36Z trigger:qpsk:25 off #9 valid True rms 54.20563320864974 peak 868164.0625 P True K True B True I True
+2026-12-06T11:28:42Z trigger:qpsk:25 off #10 valid True rms 6.774971896638701 peak -7334960.9375 P False K False B True I False
+2026-12-06T11:28:50Z trigger:qpsk:25 on #13 valid True rms 15.036794513964379 peak 1023437.5 P False K True B True I False
+2026-12-06T11:28:57Z trigger:qpsk:25 off #11 valid True rms 6.813605042502367 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:29:05Z trigger:qpsk:25 on #14 valid True rms 19.75796310926575 peak 1023437.5 P True K True B True I True
+2026-12-06T11:29:12Z trigger:qpsk:25 on #15 valid True rms 22.259877285199412 peak 1023437.5 P True K True B True I True
+2026-12-06T11:29:20Z trigger:qpsk:25 on #16 valid True rms 34.62156565354618 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:29:27Z trigger:qpsk:25 off #12 valid True rms 6.597627871340845 peak -7334960.9375 P False K False B True I False
+2026-12-06T11:29:33Z trigger:qpsk:25 off #13 valid True rms 6.828297080944928 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:29:40Z trigger:qpsk:25 off #14 valid True rms 5.963569703974593 peak 7200195.3125 P False K False B True I True
+2026-12-06T11:29:47Z trigger:qpsk:25 off #15 valid True rms 10.854931977195815 peak 1160156.25 P True K True B True I True
+2026-12-06T11:29:55Z trigger:qpsk:25 on #17 valid True rms 45.15835858871922 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:30:02Z trigger:qpsk:25 on #18 valid True rms 42.24674453360192 peak 952148.4375 P True K True B True I True
+2026-12-06T11:30:10Z trigger:qpsk:25 off #16 valid True rms 9.336449636735145 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:30:17Z trigger:qpsk:25 off #17 valid True rms 6.9604455459260794 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:30:25Z trigger:qpsk:25 on #19 valid True rms 31.700623782972286 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:30:31Z trigger:qpsk:25 off #18 valid True rms 9.505910377882389 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:30:38Z trigger:qpsk:25 off #19 valid True rms 9.467691349382884 peak 1160156.25 P False K False B True I False
+2026-12-06T11:30:38Z loaded trigger:qpsk:10 LOADED 12800 rail 0 rms 40.1 min_counts 5.526725454566888e-13
+2026-12-06T11:30:46Z trigger:qpsk:10 on #0 valid True rms 48.029253778912896 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:30:53Z trigger:qpsk:10 off #0 valid True rms 7.379231159345295 peak 867187.5 P False K False B True I False
+2026-12-06T11:31:01Z trigger:qpsk:10 on #1 valid True rms 32.9848144658718 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:31:07Z trigger:qpsk:10 off #1 valid True rms 10.057356876954668 peak 1160156.25 P False K False B True I False
+2026-12-06T11:31:15Z trigger:qpsk:10 on #2 valid True rms 46.66569530647881 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:31:23Z trigger:qpsk:10 on #3 valid True rms 49.88591685891621 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:31:31Z trigger:qpsk:10 on #4 valid True rms 31.598290358846214 peak 1023437.5 P True K True B True I True
+2026-12-06T11:31:38Z trigger:qpsk:10 on #5 valid True rms 65.97930355928666 peak 1023437.5 P True K True B True I True
+2026-12-06T11:31:46Z trigger:qpsk:10 on #6 valid True rms 29.55533396136416 peak 1022460.9375 P False K True B True I False
+2026-12-06T11:31:53Z trigger:qpsk:10 off #2 valid True rms 7.567022469890588 peak 1160156.25 P False K False B True I False
+2026-12-06T11:32:00Z trigger:qpsk:10 on #7 valid True rms 37.16665434714558 peak 1023437.5 P True K True B True I True
+2026-12-06T11:32:07Z trigger:qpsk:10 off #3 valid True rms 10.275345387514857 peak 2625000.0 P False K False B True I False
+2026-12-06T11:32:15Z trigger:qpsk:10 on #8 valid True rms 46.65237680219799 peak 1023437.5 P True K True B True I True
+2026-12-06T11:32:22Z trigger:qpsk:10 off #4 valid True rms 6.698144550182566 peak 1160156.25 P False K False B True I False
+2026-12-06T11:32:29Z trigger:qpsk:10 on #9 valid True rms 65.14395208524344 peak 955078.125 P True K True B True I True
+2026-12-06T11:32:36Z trigger:qpsk:10 off #5 valid True rms 52.235983625734335 peak 1160156.25 P True K True B True I True
+2026-12-06T11:32:43Z trigger:qpsk:10 off #6 valid True rms 16.54203400095916 peak -2015625.0 P True K True B True I True
+2026-12-06T11:32:50Z trigger:qpsk:10 off #7 valid True rms 9.3527727960407 peak -7921875.0 P False K False B True I False
+2026-12-06T11:32:57Z trigger:qpsk:10 off #8 valid True rms 5.989877501137438 peak -7921875.0 P False K False B True I False
+2026-12-06T11:33:04Z trigger:qpsk:10 on #10 valid True rms 53.1510954726142 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:33:12Z trigger:qpsk:10 on #11 valid True rms 48.96340488890676 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:33:20Z trigger:qpsk:10 on #12 valid True rms 30.097317734285472 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:33:26Z trigger:qpsk:10 off #9 valid True rms 9.436106712522378 peak 1160156.25 P False K False B True I False
+2026-12-06T11:33:33Z trigger:qpsk:10 off #10 valid True rms 25.800258869890392 peak -977539.0625 P True K True B True I True
+2026-12-06T11:33:41Z trigger:qpsk:10 on #13 valid True rms 46.01354780058348 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:33:48Z trigger:qpsk:10 off #11 valid True rms 41.81590416659481 peak -7920898.4375 P True K True B True I True
+2026-12-06T11:33:55Z trigger:qpsk:10 on #14 valid True rms 30.451869588193784 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:34:03Z trigger:qpsk:10 on #15 valid True rms 48.931682209071084 peak 1023437.5 P True K True B True I True
+2026-12-06T11:34:11Z trigger:qpsk:10 on #16 valid True rms 41.477868968446465 peak 1023437.5 P True K True B True I True
+2026-12-06T11:34:18Z trigger:qpsk:10 off #12 valid True rms 9.802353882417306 peak 1160156.25 P False K False B True I False
+2026-12-06T11:34:25Z trigger:qpsk:10 off #13 valid True rms 85.89106632662838 peak 74218.75 P True K True B True I True
+2026-12-06T11:34:32Z trigger:qpsk:10 off #14 valid True rms 6.8261286060278525 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:34:39Z trigger:qpsk:10 off #15 valid True rms 6.504943175331028 peak 1160156.25 P False K False B True I False
+2026-12-06T11:34:46Z trigger:qpsk:10 on #17 valid True rms 42.146184343316946 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:34:54Z trigger:qpsk:10 on #18 valid True rms 40.57510183460898 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:35:01Z trigger:qpsk:10 off #16 valid True rms 6.924981762096736 peak 1160156.25 P False K False B True I False
+2026-12-06T11:35:08Z trigger:qpsk:10 off #17 valid True rms 37.66891950862802 peak 1160156.25 P True K True B True I True
+2026-12-06T11:35:16Z trigger:qpsk:10 on #19 valid True rms 27.463046544746735 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:35:22Z trigger:qpsk:10 off #18 valid True rms 6.832774925812586 peak -7921875.0 P False K False B True I False
+2026-12-06T11:35:29Z trigger:qpsk:10 off #19 valid True rms 6.7429337136853915 peak 2625000.0 P False K False B True I False
+2026-12-06T11:35:30Z loaded trigger:qpsk:5 LOADED 12800 rail 0 rms 20.0 min_counts 2.763362727283444e-13
+2026-12-06T11:35:37Z trigger:qpsk:5 on #0 valid True rms 39.57345683609768 peak 1023437.5 P True K True B True I True
+2026-12-06T11:35:44Z trigger:qpsk:5 off #0 valid True rms 33.30698134182992 peak 2625000.0 P True K True B True I True
+2026-12-06T11:35:52Z trigger:qpsk:5 on #1 valid True rms 43.454427168439814 peak 1023437.5 P True K True B True I True
+2026-12-06T11:35:58Z trigger:qpsk:5 off #1 valid True rms 10.975118935721637 peak 1160156.25 P False K False B True I False
+2026-12-06T11:36:06Z trigger:qpsk:5 on #2 valid True rms 45.107947449168236 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:36:14Z trigger:qpsk:5 on #3 valid True rms 28.799754950795766 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:36:21Z trigger:qpsk:5 on #4 valid True rms 47.7323793313306 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:36:29Z trigger:qpsk:5 on #5 valid True rms 37.63987669294784 peak 1023437.5 P True K True B True I True
+2026-12-06T11:36:37Z trigger:qpsk:5 on #6 valid True rms 28.257701252891753 peak 1023437.5 P False K True B True I False
+2026-12-06T11:36:43Z trigger:qpsk:5 off #2 valid True rms 49.98082171876069 peak -1182617.1875 P True K True B True I True
+2026-12-06T11:36:51Z trigger:qpsk:5 on #7 valid True rms 35.50975377192319 peak 1023437.5 P True K True B True I True
+2026-12-06T11:36:58Z trigger:qpsk:5 off #3 valid True rms 9.610945251132618 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:37:06Z trigger:qpsk:5 on #8 valid True rms 35.34812220740648 peak 1023437.5 P True K True B True I True
+2026-12-06T11:37:13Z trigger:qpsk:5 off #4 valid True rms 9.748754655760772 peak 4000000.0 P False K False B True I True
+2026-12-06T11:37:21Z trigger:qpsk:5 on #9 valid True rms 46.493088356843586 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:37:28Z trigger:qpsk:5 off #5 valid True rms 6.6165838564308945 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:37:35Z trigger:qpsk:5 off #6 valid True rms 5.267890616809687 peak 1160156.25 P False K False B True I True
+2026-12-06T11:37:42Z trigger:qpsk:5 off #7 valid True rms 6.779327371449148 peak 1160156.25 P False K False B True I False
+2026-12-06T11:37:48Z trigger:qpsk:5 off #8 valid True rms 5.041609526512998 peak -7920898.4375 P False K False B True I True
+2026-12-06T11:37:56Z trigger:qpsk:5 on #10 valid True rms 60.34386102066691 peak 1167968.75 P True K True B True I True
+2026-12-06T11:38:04Z trigger:qpsk:5 on #11 valid True rms 28.790541834868257 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:38:12Z trigger:qpsk:5 on #12 valid True rms 60.49374633417363 peak 1095703.125 P True K True B True I True
+2026-12-06T11:38:18Z trigger:qpsk:5 off #9 valid True rms 6.985913787973013 peak 1160156.25 P False K False B True I False
+2026-12-06T11:38:25Z trigger:qpsk:5 off #10 valid True rms 9.470154261352965 peak 2625000.0 P False K False B True I False
+2026-12-06T11:38:33Z trigger:qpsk:5 on #13 valid True rms 39.67232621921063 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:38:40Z trigger:qpsk:5 off #11 valid True rms 7.130143753035414 peak -7921875.0 P False K False B True I False
+2026-12-06T11:38:47Z trigger:qpsk:5 on #14 valid True rms 41.66563295421023 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:38:55Z trigger:qpsk:5 on #15 valid True rms 35.02310418306502 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:39:03Z trigger:qpsk:5 on #16 valid True rms 32.29739515536406 peak 1023437.5 P True K True B True I True
+2026-12-06T11:39:10Z trigger:qpsk:5 off #12 valid True rms 6.823382373027838 peak -1183593.75 P False K False B True I False
+2026-12-06T11:39:17Z trigger:qpsk:5 off #13 valid True rms 6.681444244450236 peak -7335937.5 P False K False B True I False
+2026-12-06T11:39:24Z trigger:qpsk:5 off #14 valid True rms 9.571994406761682 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:39:31Z trigger:qpsk:5 off #15 valid True rms 6.690963052430238 peak 1160156.25 P False K False B True I False
+2026-12-06T11:39:39Z trigger:qpsk:5 on #17 valid True rms 41.34476386907415 peak 1023437.5 P True K True B True I True
+2026-12-06T11:39:47Z trigger:qpsk:5 on #18 valid True rms 58.26979637616018 peak 956054.6875 P True K True B True I True
+2026-12-06T11:39:54Z trigger:qpsk:5 off #16 valid True rms 7.078333723610967 peak -1183593.75 P False K False B True I False
+2026-12-06T11:40:01Z trigger:qpsk:5 off #17 valid True rms 32.81501134351426 peak -858398.4375 P False K True B True I False
+2026-12-06T11:40:09Z trigger:qpsk:5 on #19 valid True rms 60.75670521289999 peak 810546.875 P True K True B True I True
+2026-12-06T11:40:16Z trigger:qpsk:5 off #18 valid True rms 6.744508913805399 peak -1183593.75 P False K False B True I False
+2026-12-06T11:40:23Z trigger:qpsk:5 off #19 valid True rms 14.3418962410829 peak -1183593.75 P True K True B True I True
+2026-12-06T11:40:23Z loaded trigger:qpsk:2 LOADED 12800 rail 0 rms 8.1 min_counts 1.1179763943090082e-13
+2026-12-06T11:40:30Z trigger:qpsk:2 on #0 valid True rms 47.67127657720748 peak 951171.875 P True K True B True I True
+2026-12-06T11:40:37Z trigger:qpsk:2 off #0 valid True rms 9.427323057179064 peak -7921875.0 P False K False B True I False
+2026-12-06T11:40:45Z trigger:qpsk:2 on #1 valid True rms 50.8460717840918 peak 950195.3125 P True K True B True I True
+2026-12-06T11:40:52Z trigger:qpsk:2 off #1 valid True rms 6.131435842810842 peak 1160156.25 P False K False B True I True
+2026-12-06T11:40:59Z trigger:qpsk:2 on #2 valid True rms 27.05490844224151 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:41:07Z trigger:qpsk:2 on #3 valid True rms 36.7406654230227 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:41:15Z trigger:qpsk:2 on #4 valid True rms 33.24868739777878 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:41:22Z trigger:qpsk:2 on #5 valid True rms 56.40552032232947 peak 1098632.8125 P True K True B True I True
+2026-12-06T11:41:30Z trigger:qpsk:2 on #6 valid True rms 29.23159805392659 peak 1023437.5 P False K True B True I False
+2026-12-06T11:41:37Z trigger:qpsk:2 off #2 valid True rms 9.448323558749355 peak 1160156.25 P False K False B True I False
+2026-12-06T11:41:44Z trigger:qpsk:2 on #7 valid True rms 43.83294056844326 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:41:51Z trigger:qpsk:2 off #3 valid True rms 9.511261880744456 peak 1160156.25 P False K False B True I False
+2026-12-06T11:41:59Z trigger:qpsk:2 on #8 valid True rms 53.019059166686795 peak 1026367.1875 P True K True B True I True
+2026-12-06T11:42:06Z trigger:qpsk:2 off #4 valid True rms 6.811848651524933 peak -7334960.9375 P False K False B True I False
+2026-12-06T11:42:13Z trigger:qpsk:2 on #9 valid True rms 39.048848591380725 peak 1023437.5 P True K True B True I True
+2026-12-06T11:42:20Z trigger:qpsk:2 off #5 valid True rms 9.442396531540723 peak 1160156.25 P False K False B True I False
+2026-12-06T11:42:27Z trigger:qpsk:2 off #6 valid True rms 9.650517013739659 peak 1160156.25 P False K False B True I False
+2026-12-06T11:42:34Z trigger:qpsk:2 off #7 valid True rms 6.711233816569003 peak 1160156.25 P False K False B True I False
+2026-12-06T11:42:41Z trigger:qpsk:2 off #8 valid True rms 6.642745545033949 peak -1183593.75 P False K False B True I False
+2026-12-06T11:42:48Z trigger:qpsk:2 on #10 valid True rms 57.2225172769993 peak 1096679.6875 P True K True B True I True
+2026-12-06T11:42:56Z trigger:qpsk:2 on #11 valid True rms 43.42648623777552 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:43:04Z trigger:qpsk:2 on #12 valid True rms 47.35407312743268 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:43:10Z trigger:qpsk:2 off #9 valid True rms 7.580705377278161 peak 1160156.25 P False K False B True I False
+2026-12-06T11:43:17Z trigger:qpsk:2 off #10 valid True rms 10.604155197285046 peak 1160156.25 P False K False B True I False
+2026-12-06T11:43:25Z trigger:qpsk:2 on #13 valid True rms 42.15345968736331 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:43:32Z trigger:qpsk:2 off #11 valid True rms 6.645488338904467 peak 2625000.0 P False K False B True I False
+2026-12-06T11:43:40Z trigger:qpsk:2 on #14 valid True rms 37.818622787566305 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:43:47Z trigger:qpsk:2 on #15 valid True rms 33.255361186116254 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:43:55Z trigger:qpsk:2 on #16 valid True rms 44.29706922450222 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:44:02Z trigger:qpsk:2 off #12 valid True rms 38.679747850430644 peak 867187.5 P True K True B True I True
+2026-12-06T11:44:08Z trigger:qpsk:2 off #13 valid True rms 5.537401964172415 peak 867187.5 P False K False B True I False
+2026-12-06T11:44:15Z trigger:qpsk:2 off #14 valid True rms 3.6183125337905224 peak 1160156.25 P False K False B True I True
+2026-12-06T11:44:22Z trigger:qpsk:2 off #15 valid True rms 37.484887471710366 peak 763671.875 P False K True B True I True
+2026-12-06T11:44:30Z trigger:qpsk:2 on #17 valid True rms 34.5342170746949 peak 1023437.5 P True K True B True I True
+2026-12-06T11:44:37Z trigger:qpsk:2 on #18 valid True rms 35.49020226280003 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:44:44Z trigger:qpsk:2 off #16 valid True rms 6.807222516436376 peak 1160156.25 P False K False B True I False
+2026-12-06T11:44:51Z trigger:qpsk:2 off #17 valid True rms 6.963514718914382 peak 1160156.25 P False K False B True I False
+2026-12-06T11:44:59Z trigger:qpsk:2 on #19 valid True rms 56.07126984104517 peak 1098632.8125 P True K True B True I True
+2026-12-06T11:45:05Z trigger:qpsk:2 off #18 valid True rms 14.280815704703187 peak -2127929.6875 P False K True B True I False
+2026-12-06T11:45:12Z trigger:qpsk:2 off #19 valid True rms 6.877739214545482 peak 1160156.25 P False K False B True I False
+2026-12-06T11:45:13Z loaded trigger:qpsk:1 LOADED 12800 rail 0 rms 4.1 min_counts 5.715136549608941e-14
+2026-12-06T11:45:20Z trigger:qpsk:1 on #0 valid True rms 36.186739251832265 peak 1022460.9375 P True K True B True I True
+2026-12-06T11:45:27Z trigger:qpsk:1 off #0 valid True rms 34.608903341137385 peak 1160156.25 P True K True B True I True
+2026-12-06T11:45:35Z trigger:qpsk:1 on #1 valid True rms 39.88847930719823 peak 1023437.5 P True K True B True I True
+2026-12-06T11:45:41Z trigger:qpsk:1 off #1 valid True rms 9.362421965225934 peak -7921875.0 P False K False B True I False
+2026-12-06T11:45:49Z trigger:qpsk:1 on #2 valid True rms 24.452268422652143 peak 1023437.5 P False K True B True I False
+2026-12-06T11:45:57Z trigger:qpsk:1 on #3 valid True rms 44.10479043916363 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:46:04Z trigger:qpsk:1 on #4 valid True rms 46.86359743283441 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:46:12Z trigger:qpsk:1 on #5 valid True rms 23.579654834202348 peak 1023437.5 P False K True B True I False
+2026-12-06T11:46:20Z trigger:qpsk:1 on #6 valid True rms 47.81574895989655 peak 1023437.5 P True K True B True I True
+2026-12-06T11:46:26Z trigger:qpsk:1 off #2 valid True rms 6.932682591326961 peak -7921875.0 P False K False B True I False
+2026-12-06T11:46:34Z trigger:qpsk:1 on #7 valid True rms 42.324588811597664 peak 1023437.5 P True K True B True I True
+2026-12-06T11:46:41Z trigger:qpsk:1 off #3 valid True rms 10.630154427391126 peak -1183593.75 P False K True B True I True
+2026-12-06T11:46:49Z trigger:qpsk:1 on #8 valid True rms 24.516350976470076 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:46:56Z trigger:qpsk:1 off #4 valid True rms 6.669477429448966 peak 3796875.0 P False K False B True I False
+2026-12-06T11:47:03Z trigger:qpsk:1 on #9 valid True rms 23.761755011383336 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:47:10Z trigger:qpsk:1 off #5 valid True rms 6.814308368044297 peak -1183593.75 P False K False B True I False
+2026-12-06T11:47:17Z trigger:qpsk:1 off #6 valid True rms 6.453841933459147 peak -7921875.0 P False K False B True I True
+2026-12-06T11:47:24Z trigger:qpsk:1 off #7 valid True rms 5.73266351824621 peak 2625000.0 P False K False B True I True
+2026-12-06T11:47:30Z trigger:qpsk:1 off #8 valid True rms 5.512489980720671 peak 7200195.3125 P False K False B True I True
+2026-12-06T11:47:38Z trigger:qpsk:1 on #10 valid True rms 40.340484638322096 peak 1023437.5 P True K True B True I True
+2026-12-06T11:47:46Z trigger:qpsk:1 on #11 valid True rms 37.40656654921995 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:47:54Z trigger:qpsk:1 on #12 valid True rms 24.792789628890443 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:48:01Z trigger:qpsk:1 off #9 valid True rms 9.384943648054968 peak 2625000.0 P False K False B True I False
+2026-12-06T11:48:08Z trigger:qpsk:1 off #10 valid True rms 6.674473451036857 peak 867187.5 P False K False B True I False
+2026-12-06T11:48:15Z trigger:qpsk:1 on #13 valid True rms 24.399200831605146 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:48:22Z trigger:qpsk:1 off #11 valid True rms 6.045245561182266 peak 2625000.0 P False K False B True I True
+2026-12-06T11:48:30Z trigger:qpsk:1 on #14 valid True rms 25.677665214004385 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:48:37Z trigger:qpsk:1 on #15 valid True rms 43.974597229141295 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:48:45Z trigger:qpsk:1 on #16 valid True rms 43.591794015554186 peak 1023437.5 P True K True B True I True
+2026-12-06T11:48:52Z trigger:qpsk:1 off #12 valid True rms 10.081290472078344 peak -7920898.4375 P False K False B True I False
+2026-12-06T11:48:59Z trigger:qpsk:1 off #13 valid True rms 6.649836815315822 peak 2625000.0 P False K False B True I False
+2026-12-06T11:49:06Z trigger:qpsk:1 off #14 valid True rms 78.59167981887228 peak 62500.0 P True K True B True I True
+2026-12-06T11:49:12Z trigger:qpsk:1 off #15 valid True rms 14.277949049489884 peak 1160156.25 P False K True B True I False
+2026-12-06T11:49:20Z trigger:qpsk:1 on #17 valid True rms 49.59077467478133 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:49:28Z trigger:qpsk:1 on #18 valid True rms 43.44526400645949 peak 1024414.0625 P True K True B True I True
+2026-12-06T11:49:34Z trigger:qpsk:1 off #16 valid True rms 6.662407064092368 peak -3234375.0 P False K False B True I False
+2026-12-06T11:49:41Z trigger:qpsk:1 off #17 valid True rms 20.471912620690972 peak 7200195.3125 P True K True B True I True
+2026-12-06T11:49:49Z trigger:qpsk:1 on #19 valid True rms 24.72030229474036 peak 1024414.0625 P False K True B True I False
+2026-12-06T11:49:56Z trigger:qpsk:1 off #18 valid True rms 6.771645978282478 peak 7200195.3125 P False K False B True I False
+2026-12-06T11:50:03Z trigger:qpsk:1 off #19 valid True rms 7.089201404726526 peak 1160156.25 P False K False B True I False
+2026-12-06T11:50:03Z GATE trigger-air PASS
+2026-12-06T11:50:03Z loopback demod:qpsk:100000:16:0 SER 0.0 EVM 0.00033195954658448215 corr 1.000 rail 0
+2026-12-06T11:50:03Z loaded demod:qpsk:100000:16:0 LOADED 12800 n 12800 peak_i 400 min_counts 5.546822638038041e-12
+2026-12-06T11:50:10Z demod:qpsk:100000:16:0 off #0 SER None EVM None corr 0.7780021497035973 carrier -1370000.0 diag ['rx_capture']
+2026-12-06T11:50:19Z demod:qpsk:100000:16:0 on #0 SER 0.0 EVM 0.29610319537802743 corr 0.9999931954357698 carrier 1002071.8674652539 diag ['sync']
+2026-12-06T11:50:35Z demod:qpsk:100000:16:0 on #1 SER 0.0 EVM 0.005295571666193427 corr 0.9999835779652381 carrier 1000303.7705264433 diag ['none']
+2026-12-06T11:50:50Z demod:qpsk:100000:16:0 on #2 SER 0.0 EVM 0.27957206092835774 corr 0.9882328912355406 carrier 999533.2434276242 diag ['sync']
+2026-12-06T11:50:58Z demod:qpsk:100000:16:0 on #3 SER 0.0 EVM 0.004179129616873866 corr 0.9999914039171731 carrier 999289.137882912 diag ['none']
+2026-12-06T11:51:05Z demod:qpsk:100000:16:0 off #1 SER None EVM None corr 0.752875468186234 carrier 1012988.0458210086 diag ['rx_capture']
+2026-12-06T11:51:05Z GATE qpsk PASS clean_windows 4
+2026-12-06T11:51:05Z loopback demod:qam16:100000:16:1 SER 0.0 EVM 0.0011077522324190166 corr 1.000 rail 0
+2026-12-06T11:51:05Z loaded demod:qam16:100000:16:1 LOADED 12800 n 12800 peak_i 400 min_counts 4.119971628815293e-12
+2026-12-06T11:51:12Z demod:qam16:100000:16:1 off #0 SER 0.875 EVM 1.5461325233330232 corr 0.7684269399280883 carrier -929348.3881041048 diag ['noise_snr', 'iq10_quantization']
+2026-12-06T11:51:22Z demod:qam16:100000:16:1 on #0 SER 0.125 EVM 0.2496739769345989 corr 0.9998690125396913 carrier 999783.7978098801 diag ['sync']
+2026-12-06T11:51:34Z demod:qam16:100000:16:1 on #1 SER 0.09375 EVM 0.17450351450197987 corr 0.9837805006279337 carrier 999600.9924703296 diag ['sync']
+2026-12-06T11:51:39Z capture incomplete demod:qam16:100000:16:1 on attempt 1 ERR incomplete
+2026-12-06T11:51:44Z demod:qam16:100000:16:1 on #2 SER 0.375 EVM 0.3464133837315479 corr 0.9505374102224813 carrier 999509.4377303809 diag ['sync']
+2026-12-06T11:51:48Z demod:qam16:100000:16:1 on #3 SER 0.0625 EVM 0.24999725538385648 corr 0.9995966455320683 carrier 999530.2694457894 diag ['sync']
+2026-12-06T11:52:01Z demod:qam16:100000:16:1 on #4 SER 0.0 EVM 0.0885341685438428 corr 0.9998064250835481 carrier 999702.677876019 diag ['none']
+2026-12-06T11:52:08Z demod:qam16:100000:16:1 off #1 SER 1.0 EVM 1.7386703618048855 corr 0.7490983427885206 carrier 703543.8995714126 diag ['sync']
+2026-12-06T11:52:08Z GATE qam16 FAIL clean_windows 1
+2026-12-06T11:52:12Z analyze wrote /home/martin/projects/esp-capability/docs/evidence/2026-12-06-trigger-qam-characterization/results/summary.json
+2026-12-06T11:52:12Z DONE char172 qam16-gate
+2026-12-06T11:52:13Z restore .89 to esp-iq 0.3.8
+esptool read-mac
+esptool write-flash --flash-mode keep --flash-freq keep --flash-size keep 0x10000 /home/martin/projects/esp-iq/iq.0.3.8.esp32s3.bin
+2026-12-06T11:52:47Z restored {'version': '0.3.8', 'sketchUsed': 1294304, 'name': 'HuProbe', 'mac': '68B6B32BC568', 'wifiStatus': 'connected', 'sysState': 'ready'} zigbee True

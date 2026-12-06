@@ -1,0 +1,1436 @@
+{
+  "trigger": [
+    {
+      "signal": "8psk",
+      "amp_pct": 100,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 18,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 8,
+          "pd": 1.0,
+          "pfa": 0.4444444444444444,
+          "median_first_sample": 192.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 18,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 9,
+          "pd": 1.0,
+          "pfa": 0.5,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 18,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 18,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 18,
+          "detections": 15,
+          "misses": 5,
+          "false_positives": 9,
+          "pd": 0.75,
+          "pfa": 0.5,
+          "median_first_sample": 128.0
+        }
+      },
+      "on_rms_median": 61.95649798972153,
+      "off_rms_median": 16.640211517634107,
+      "on_n": 20,
+      "off_n": 18,
+      "power_detection_n": 20,
+      "power_localized_n": 20
+    },
+    {
+      "signal": "bpsk",
+      "amp_pct": 100,
+      "triggers": {
+        "POWER": {
+          "on": 19,
+          "off": 19,
+          "detections": 19,
+          "misses": 0,
+          "false_positives": 5,
+          "pd": 1.0,
+          "pfa": 0.2631578947368421,
+          "median_first_sample": 128.0
+        },
+        "PEAK": {
+          "on": 19,
+          "off": 19,
+          "detections": 19,
+          "misses": 0,
+          "false_positives": 5,
+          "pd": 1.0,
+          "pfa": 0.2631578947368421,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 19,
+          "off": 19,
+          "detections": 19,
+          "misses": 0,
+          "false_positives": 19,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 19,
+          "off": 19,
+          "detections": 18,
+          "misses": 1,
+          "false_positives": 7,
+          "pd": 0.9473684210526315,
+          "pfa": 0.3684210526315789,
+          "median_first_sample": 96.0
+        }
+      },
+      "on_rms_median": 72.23236737235528,
+      "off_rms_median": 6.944749688041192,
+      "on_n": 19,
+      "off_n": 19,
+      "power_detection_n": 19,
+      "power_localized_n": 19
+    },
+    {
+      "signal": "cw",
+      "amp_pct": 100,
+      "triggers": {
+        "POWER": {
+          "on": 19,
+          "off": 20,
+          "detections": 19,
+          "misses": 0,
+          "false_positives": 8,
+          "pd": 1.0,
+          "pfa": 0.4,
+          "median_first_sample": 128.0
+        },
+        "PEAK": {
+          "on": 19,
+          "off": 20,
+          "detections": 19,
+          "misses": 0,
+          "false_positives": 9,
+          "pd": 1.0,
+          "pfa": 0.45,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 19,
+          "off": 20,
+          "detections": 19,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 19,
+          "off": 20,
+          "detections": 19,
+          "misses": 0,
+          "false_positives": 13,
+          "pd": 1.0,
+          "pfa": 0.65,
+          "median_first_sample": 64.0
+        }
+      },
+      "on_rms_median": 90.53453897409953,
+      "off_rms_median": 10.453592785664739,
+      "on_n": 19,
+      "off_n": 20,
+      "power_detection_n": 19,
+      "power_localized_n": 19
+    },
+    {
+      "signal": "cw",
+      "amp_pct": 50,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 0,
+          "pd": 1.0,
+          "pfa": 0.0,
+          "median_first_sample": 256.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 2,
+          "pd": 1.0,
+          "pfa": 0.1,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 4,
+          "pd": 1.0,
+          "pfa": 0.2,
+          "median_first_sample": 64.0
+        }
+      },
+      "on_rms_median": 75.03777095437283,
+      "off_rms_median": 6.890451363280582,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 20,
+      "power_localized_n": 20
+    },
+    {
+      "signal": "cw",
+      "amp_pct": 25,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 4,
+          "pd": 1.0,
+          "pfa": 0.2,
+          "median_first_sample": 256.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 7,
+          "pd": 1.0,
+          "pfa": 0.35,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 7,
+          "pd": 1.0,
+          "pfa": 0.35,
+          "median_first_sample": 64.0
+        }
+      },
+      "on_rms_median": 65.00322224950472,
+      "off_rms_median": 6.8368233298097945,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 20,
+      "power_localized_n": 20
+    },
+    {
+      "signal": "cw",
+      "amp_pct": 10,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 3,
+          "pd": 1.0,
+          "pfa": 0.15,
+          "median_first_sample": 256.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 5,
+          "pd": 1.0,
+          "pfa": 0.25,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 5,
+          "pd": 1.0,
+          "pfa": 0.25,
+          "median_first_sample": 128.0
+        }
+      },
+      "on_rms_median": 67.29603246316213,
+      "off_rms_median": 7.51899750206502,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 20,
+      "power_localized_n": 20
+    },
+    {
+      "signal": "cw",
+      "amp_pct": 5,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 5,
+          "pd": 1.0,
+          "pfa": 0.25,
+          "median_first_sample": 256.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 6,
+          "pd": 1.0,
+          "pfa": 0.3,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 11,
+          "pd": 1.0,
+          "pfa": 0.55,
+          "median_first_sample": 128.0
+        }
+      },
+      "on_rms_median": 61.69913589806149,
+      "off_rms_median": 8.16765801404377,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 20,
+      "power_localized_n": 20
+    },
+    {
+      "signal": "cw",
+      "amp_pct": 2,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 5,
+          "pd": 1.0,
+          "pfa": 0.25,
+          "median_first_sample": 256.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 5,
+          "pd": 1.0,
+          "pfa": 0.25,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 9,
+          "pd": 1.0,
+          "pfa": 0.45,
+          "median_first_sample": 64.0
+        }
+      },
+      "on_rms_median": 58.234191145704365,
+      "off_rms_median": 7.045587752977998,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 20,
+      "power_localized_n": 20
+    },
+    {
+      "signal": "cw",
+      "amp_pct": 1,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 3,
+          "pd": 1.0,
+          "pfa": 0.15,
+          "median_first_sample": 128.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 4,
+          "pd": 1.0,
+          "pfa": 0.2,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 19,
+          "pd": 1.0,
+          "pfa": 0.95,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 4,
+          "pd": 1.0,
+          "pfa": 0.2,
+          "median_first_sample": 64.0
+        }
+      },
+      "on_rms_median": 56.54017412562864,
+      "off_rms_median": 7.1943833238953445,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 20,
+      "power_localized_n": 20
+    },
+    {
+      "signal": "qam16",
+      "amp_pct": 100,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 8,
+          "pd": 1.0,
+          "pfa": 0.4,
+          "median_first_sample": 384.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 8,
+          "pd": 1.0,
+          "pfa": 0.4,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 15,
+          "misses": 5,
+          "false_positives": 10,
+          "pd": 0.75,
+          "pfa": 0.5,
+          "median_first_sample": 128.0
+        }
+      },
+      "on_rms_median": 54.74106672692302,
+      "off_rms_median": 9.235019271403264,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 20,
+      "power_localized_n": 12
+    },
+    {
+      "signal": "qpsk",
+      "amp_pct": 100,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 4,
+          "pd": 1.0,
+          "pfa": 0.2,
+          "median_first_sample": 128.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 6,
+          "pd": 1.0,
+          "pfa": 0.3,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 16,
+          "misses": 4,
+          "false_positives": 10,
+          "pd": 0.8,
+          "pfa": 0.5,
+          "median_first_sample": 128.0
+        }
+      },
+      "on_rms_median": 70.81645115749835,
+      "off_rms_median": 7.964311321531172,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 20,
+      "power_localized_n": 20
+    },
+    {
+      "signal": "qpsk",
+      "amp_pct": 50,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 18,
+          "misses": 2,
+          "false_positives": 0,
+          "pd": 0.9,
+          "pfa": 0.0,
+          "median_first_sample": 256.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 0,
+          "pd": 1.0,
+          "pfa": 0.0,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 12,
+          "misses": 8,
+          "false_positives": 5,
+          "pd": 0.6,
+          "pfa": 0.25,
+          "median_first_sample": 2784.0
+        }
+      },
+      "on_rms_median": 50.701521498135236,
+      "off_rms_median": 6.702946155644385,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 18,
+      "power_localized_n": 18
+    },
+    {
+      "signal": "qpsk",
+      "amp_pct": 25,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 14,
+          "misses": 6,
+          "false_positives": 3,
+          "pd": 0.7,
+          "pfa": 0.15,
+          "median_first_sample": 9280.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 16,
+          "misses": 4,
+          "false_positives": 4,
+          "pd": 0.8,
+          "pfa": 0.2,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 14,
+          "misses": 6,
+          "false_positives": 5,
+          "pd": 0.7,
+          "pfa": 0.25,
+          "median_first_sample": 9120.0
+        }
+      },
+      "on_rms_median": 28.997302564514804,
+      "off_rms_median": 6.939602441676448,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 14,
+      "power_localized_n": 0
+    },
+    {
+      "signal": "qpsk",
+      "amp_pct": 10,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 16,
+          "misses": 4,
+          "false_positives": 6,
+          "pd": 0.8,
+          "pfa": 0.3,
+          "median_first_sample": 7680.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 6,
+          "pd": 1.0,
+          "pfa": 0.3,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 16,
+          "misses": 4,
+          "false_positives": 6,
+          "pd": 0.8,
+          "pfa": 0.3,
+          "median_first_sample": 7552.0
+        }
+      },
+      "on_rms_median": 44.079866071950214,
+      "off_rms_median": 9.394439754281539,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 16,
+      "power_localized_n": 3
+    },
+    {
+      "signal": "qpsk",
+      "amp_pct": 5,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 17,
+          "misses": 3,
+          "false_positives": 3,
+          "pd": 0.85,
+          "pfa": 0.15,
+          "median_first_sample": 6400.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 4,
+          "pd": 1.0,
+          "pfa": 0.2,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 17,
+          "misses": 3,
+          "false_positives": 6,
+          "pd": 0.85,
+          "pfa": 0.3,
+          "median_first_sample": 6464.0
+        }
+      },
+      "on_rms_median": 40.508545044142394,
+      "off_rms_median": 7.104238738323191,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 17,
+      "power_localized_n": 4
+    },
+    {
+      "signal": "qpsk",
+      "amp_pct": 2,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 16,
+          "misses": 4,
+          "false_positives": 1,
+          "pd": 0.8,
+          "pfa": 0.05,
+          "median_first_sample": 2624.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 3,
+          "pd": 1.0,
+          "pfa": 0.15,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 16,
+          "misses": 4,
+          "false_positives": 4,
+          "pd": 0.8,
+          "pfa": 0.2,
+          "median_first_sample": 2400.0
+        }
+      },
+      "on_rms_median": 42.789972962569415,
+      "off_rms_median": 7.2721100480962715,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 16,
+      "power_localized_n": 5
+    },
+    {
+      "signal": "qpsk",
+      "amp_pct": 1,
+      "triggers": {
+        "POWER": {
+          "on": 20,
+          "off": 20,
+          "detections": 14,
+          "misses": 6,
+          "false_positives": 3,
+          "pd": 0.7,
+          "pfa": 0.15,
+          "median_first_sample": 384.0
+        },
+        "PEAK": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 5,
+          "pd": 1.0,
+          "pfa": 0.25,
+          "median_first_sample": 512.0
+        },
+        "BAND": {
+          "on": 20,
+          "off": 20,
+          "detections": 20,
+          "misses": 0,
+          "false_positives": 20,
+          "pd": 1.0,
+          "pfa": 1.0,
+          "median_first_sample": 512.0
+        },
+        "IQ": {
+          "on": 20,
+          "off": 20,
+          "detections": 14,
+          "misses": 6,
+          "false_positives": 8,
+          "pd": 0.7,
+          "pfa": 0.4,
+          "median_first_sample": 128.0
+        }
+      },
+      "on_rms_median": 38.64752292820909,
+      "off_rms_median": 6.873495479685629,
+      "on_n": 20,
+      "off_n": 20,
+      "power_detection_n": 14,
+      "power_localized_n": 6
+    }
+  ],
+  "held_out_qpsk100": {
+    "POWER": {
+      "on": 10,
+      "off": 10,
+      "detections": 9,
+      "misses": 1,
+      "false_positives": 0,
+      "pd": 0.9,
+      "pfa": 0.0,
+      "threshold": 70,
+      "selection": "first half of QPSK 100%, scored on the second half"
+    },
+    "IQ": {
+      "on": 10,
+      "off": 10,
+      "detections": 9,
+      "misses": 1,
+      "false_positives": 0,
+      "pd": 0.9,
+      "pfa": 0.0,
+      "threshold": 180,
+      "selection": "first half of QPSK 100%, scored on the second half"
+    },
+    "BAND": {
+      "on": 10,
+      "off": 10,
+      "detections": 10,
+      "misses": 0,
+      "false_positives": 2,
+      "pd": 1.0,
+      "pfa": 0.2,
+      "threshold": 0.7,
+      "selection": "first half of QPSK 100%, scored on the second half"
+    },
+    "PEAK": {
+      "on": 10,
+      "off": 10,
+      "detections": 9,
+      "misses": 1,
+      "false_positives": 0,
+      "pd": 0.9,
+      "pfa": 0.0,
+      "threshold": 60,
+      "selection": "first half of QPSK 100%, scored on the second half"
+    }
+  },
+  "demod": [
+    {
+      "key": "demod:qpsk:100000:16:0",
+      "signal": "qpsk",
+      "state": "off",
+      "sym_rate": 100000,
+      "seq": 0,
+      "rms": 7.070333902272331,
+      "ser": null,
+      "errors": 0,
+      "n": 0,
+      "evm": null,
+      "train_ser": null,
+      "train_corr": 0.7780021497035973,
+      "carrier_hz": -1370000.0,
+      "carrier_estimate_hz": null,
+      "narrow_hz": null,
+      "timing": 103.0,
+      "phase": 0.0,
+      "amplitude": 1.0,
+      "frames": 0,
+      "occupied": [],
+      "diagnosis": [
+        "rx_capture"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 5.546822638038041e-12,
+      "file": "d3c748618e38c0ec.cap16"
+    },
+    {
+      "key": "demod:qpsk:100000:16:0",
+      "signal": "qpsk",
+      "state": "on",
+      "sym_rate": 100000,
+      "seq": 0,
+      "rms": 86.5657188927793,
+      "ser": 0.0,
+      "errors": 0,
+      "n": 48,
+      "evm": 0.29610319537802743,
+      "train_ser": 0.0,
+      "train_corr": 0.9999931954357698,
+      "carrier_hz": 1002071.8674652539,
+      "carrier_estimate_hz": 0.0,
+      "narrow_hz": 1002071.8674652539,
+      "timing": 92.75,
+      "phase": 0.3973019937970748,
+      "amplitude": 60.934853316593596,
+      "frames": 3,
+      "occupied": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "diagnosis": [
+        "sync"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 5.546822638038041e-12,
+      "file": "baef0cedd77e2b68.cap16"
+    },
+    {
+      "key": "demod:qpsk:100000:16:0",
+      "signal": "qpsk",
+      "state": "on",
+      "sym_rate": 100000,
+      "seq": 1,
+      "rms": 48.78559656532276,
+      "ser": 0.0,
+      "errors": 0,
+      "n": 32,
+      "evm": 0.005295571666193427,
+      "train_ser": 0.0,
+      "train_corr": 0.9999835779652381,
+      "carrier_hz": 1000303.7705264433,
+      "carrier_estimate_hz": 1000303.7705264433,
+      "narrow_hz": 1000303.7705264433,
+      "timing": 119.0,
+      "phase": 2.54857439096328,
+      "amplitude": 48.70567103737224,
+      "frames": 2,
+      "occupied": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "diagnosis": [
+        "none"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 5.546822638038041e-12,
+      "file": "aa1f4251e1964d7f.cap16"
+    },
+    {
+      "key": "demod:qpsk:100000:16:0",
+      "signal": "qpsk",
+      "state": "on",
+      "sym_rate": 100000,
+      "seq": 2,
+      "rms": 82.51438731987359,
+      "ser": 0.0,
+      "errors": 0,
+      "n": 48,
+      "evm": 0.27957206092835774,
+      "train_ser": 0.0,
+      "train_corr": 0.9882328912355406,
+      "carrier_hz": 999533.2434276242,
+      "carrier_estimate_hz": 0.0,
+      "narrow_hz": 999564.9098318344,
+      "timing": 131.0,
+      "phase": -1.6177954371515595,
+      "amplitude": 56.22761354165655,
+      "frames": 3,
+      "occupied": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "diagnosis": [
+        "sync"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 5.546822638038041e-12,
+      "file": "4fbdc75da0089b28.cap16"
+    },
+    {
+      "key": "demod:qpsk:100000:16:0",
+      "signal": "qpsk",
+      "state": "on",
+      "sym_rate": 100000,
+      "seq": 3,
+      "rms": 74.68239834599999,
+      "ser": 0.0,
+      "errors": 0,
+      "n": 32,
+      "evm": 0.004179129616873866,
+      "train_ser": 0.0,
+      "train_corr": 0.9999914039171731,
+      "carrier_hz": 999289.137882912,
+      "carrier_estimate_hz": 999289.137882912,
+      "narrow_hz": 999289.137882912,
+      "timing": 103.75,
+      "phase": 0.44287662173468856,
+      "amplitude": 74.45569005431244,
+      "frames": 2,
+      "occupied": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "diagnosis": [
+        "none"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 5.546822638038041e-12,
+      "file": "53e7a06e072984c0.cap16"
+    },
+    {
+      "key": "demod:qpsk:100000:16:0",
+      "signal": "qpsk",
+      "state": "off",
+      "sym_rate": 100000,
+      "seq": 1,
+      "rms": 7.013818560074875,
+      "ser": null,
+      "errors": 0,
+      "n": 0,
+      "evm": null,
+      "train_ser": null,
+      "train_corr": 0.752875468186234,
+      "carrier_hz": 1012988.0458210086,
+      "carrier_estimate_hz": null,
+      "narrow_hz": null,
+      "timing": 150.0,
+      "phase": 0.0,
+      "amplitude": 1.0,
+      "frames": 0,
+      "occupied": [],
+      "diagnosis": [
+        "rx_capture"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 5.546822638038041e-12,
+      "file": "376776eb0df96264.cap16"
+    },
+    {
+      "key": "demod:qam16:100000:16:1",
+      "signal": "qam16",
+      "state": "off",
+      "sym_rate": 100000,
+      "seq": 0,
+      "rms": 6.667696806857725,
+      "ser": 0.875,
+      "errors": 14,
+      "n": 16,
+      "evm": 1.5461325233330232,
+      "train_ser": 0.08333333333333333,
+      "train_corr": 0.7684269399280883,
+      "carrier_hz": -929348.3881041048,
+      "carrier_estimate_hz": 43637.784194421976,
+      "narrow_hz": null,
+      "timing": 26.0,
+      "phase": 2.047687471274636,
+      "amplitude": 0.43773549167878606,
+      "frames": 1,
+      "occupied": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "diagnosis": [
+        "noise_snr",
+        "iq10_quantization"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 4.119971628815293e-12,
+      "file": "ebe3715f43ece3ba.cap16"
+    },
+    {
+      "key": "demod:qam16:100000:16:1",
+      "signal": "qam16",
+      "state": "on",
+      "sym_rate": 100000,
+      "seq": 0,
+      "rms": 56.03114812708696,
+      "ser": 0.125,
+      "errors": 6,
+      "n": 48,
+      "evm": 0.2496739769345989,
+      "train_ser": 0.0,
+      "train_corr": 0.9998690125396913,
+      "carrier_hz": 999783.7978098801,
+      "carrier_estimate_hz": 0.0,
+      "narrow_hz": 999714.1187044492,
+      "timing": 34.25,
+      "phase": 2.732949596687692,
+      "amplitude": 37.32660512830622,
+      "frames": 3,
+      "occupied": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "diagnosis": [
+        "sync"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 4.119971628815293e-12,
+      "file": "b61d5d57d1172fe1.cap16"
+    },
+    {
+      "key": "demod:qam16:100000:16:1",
+      "signal": "qam16",
+      "state": "on",
+      "sym_rate": 100000,
+      "seq": 1,
+      "rms": 46.55900519331319,
+      "ser": 0.09375,
+      "errors": 3,
+      "n": 32,
+      "evm": 0.17450351450197987,
+      "train_ser": 0.0,
+      "train_corr": 0.9837805006279337,
+      "carrier_hz": 999600.9924703296,
+      "carrier_estimate_hz": 0.0,
+      "narrow_hz": 999576.5625525838,
+      "timing": 105.0,
+      "phase": 1.3521144904682374,
+      "amplitude": 37.321865349764764,
+      "frames": 2,
+      "occupied": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "diagnosis": [
+        "sync"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 4.119971628815293e-12,
+      "file": "24ff3742bc2262a3.cap16"
+    },
+    {
+      "key": "demod:qam16:100000:16:1",
+      "signal": "qam16",
+      "state": "on",
+      "sym_rate": 100000,
+      "seq": 2,
+      "rms": 73.61217466460462,
+      "ser": 0.375,
+      "errors": 12,
+      "n": 32,
+      "evm": 0.3464133837315479,
+      "train_ser": 0.0,
+      "train_corr": 0.9505374102224813,
+      "carrier_hz": 999509.4377303809,
+      "carrier_estimate_hz": 0.0,
+      "narrow_hz": 999406.9965548333,
+      "timing": 159.0,
+      "phase": -0.9596946271132655,
+      "amplitude": 40.89028413227798,
+      "frames": 2,
+      "occupied": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "diagnosis": [
+        "sync"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 4.119971628815293e-12,
+      "file": "d5db5f4a00834c65.cap16"
+    },
+    {
+      "key": "demod:qam16:100000:16:1",
+      "signal": "qam16",
+      "state": "on",
+      "sym_rate": 100000,
+      "seq": 3,
+      "rms": 66.29478420432797,
+      "ser": 0.0625,
+      "errors": 2,
+      "n": 32,
+      "evm": 0.24999725538385648,
+      "train_ser": 0.0,
+      "train_corr": 0.9995966455320683,
+      "carrier_hz": 999530.2694457894,
+      "carrier_estimate_hz": 0.0,
+      "narrow_hz": 998063.6513268217,
+      "timing": 40.25,
+      "phase": -2.589956835861894,
+      "amplitude": 48.195132727634515,
+      "frames": 2,
+      "occupied": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "diagnosis": [
+        "sync"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 4.119971628815293e-12,
+      "file": "fc7a03f2b8267722.cap16"
+    },
+    {
+      "key": "demod:qam16:100000:16:1",
+      "signal": "qam16",
+      "state": "on",
+      "sym_rate": 100000,
+      "seq": 4,
+      "rms": 35.43403991039103,
+      "ser": 0.0,
+      "errors": 0,
+      "n": 32,
+      "evm": 0.0885341685438428,
+      "train_ser": 0.0,
+      "train_corr": 0.9998064250835481,
+      "carrier_hz": 999702.677876019,
+      "carrier_estimate_hz": 999702.677876019,
+      "narrow_hz": 999702.677876019,
+      "timing": 77.0,
+      "phase": -2.702528846328559,
+      "amplitude": 35.94915732871808,
+      "frames": 2,
+      "occupied": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "diagnosis": [
+        "none"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 4.119971628815293e-12,
+      "file": "69486ecb82216216.cap16"
+    },
+    {
+      "key": "demod:qam16:100000:16:1",
+      "signal": "qam16",
+      "state": "off",
+      "sym_rate": 100000,
+      "seq": 1,
+      "rms": 6.812323638653213,
+      "ser": 1.0,
+      "errors": 16,
+      "n": 16,
+      "evm": 1.7386703618048855,
+      "train_ser": 0.25,
+      "train_corr": 0.7490983427885206,
+      "carrier_hz": 703543.8995714126,
+      "carrier_estimate_hz": 696506.4226753876,
+      "narrow_hz": null,
+      "timing": 143.0,
+      "phase": -2.5757252280049636,
+      "amplitude": 0.3379796103436326,
+      "frames": 1,
+      "occupied": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15
+      ],
+      "diagnosis": [
+        "sync"
+      ],
+      "wave_rail": 0,
+      "wave_min_counts": 4.119971628815293e-12,
+      "file": "92b502cd30116864.cap16"
+    }
+  ],
+  "plots": {
+    "qam16": "69486ecb82216216.cap16",
+    "qpsk": "53e7a06e072984c0.cap16"
+  }
+}

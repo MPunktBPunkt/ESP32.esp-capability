@@ -1,0 +1,50 @@
+{
+  "file": "53e7a06e072984c0.cap16",
+  "sha256": "53e7a06e072984c00d7c98c004cf1ab406a0d395ab2379ab77aabf19ec8aec39",
+  "signal": "qpsk",
+  "sym_rate": 100000,
+  "demod": {
+    "carrier_estimate_hz": 999289.137882912,
+    "carrier_narrow_40k_hz": 999289.137882912,
+    "carrier_correction_hz": 999289.137882912,
+    "residual_hz": 0.0,
+    "hypothesis": "direct",
+    "hypothesis_kind": "wide",
+    "symbol_rate": 100000,
+    "samples_per_symbol": 160,
+    "timing_offset_samples": 103.75,
+    "training_length": 12,
+    "preamble_length": 4,
+    "frame_start_symbol": 18,
+    "frame_start_sample": 2983.75,
+    "phase_correction_rad": 0.44287662173468856,
+    "amplitude_normalization": 74.45569005431244,
+    "train_corr": 0.9999914039171731,
+    "n_frames": 2,
+    "payload_n": 32,
+    "payload_errors": 0,
+    "payload_ser": 0.0,
+    "train_n": 24,
+    "train_errors": 0,
+    "train_ser": 0.0,
+    "evm": 0.004179129616873866,
+    "train_evm": 0.004947705923325279,
+    "occupied_symbols": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "alphabet_size": 4,
+    "rms": 74.68239834599999,
+    "sync_stage": "synchronized"
+  },
+  "spectrum": {
+    "peak_hz": 1021484.375,
+    "obw_lo_hz": 855468.75,
+    "obw_hi_hz": 1124023.4375
+  },
+  "diagnosis": [
+    "none"
+  ]
+}

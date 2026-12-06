@@ -1,0 +1,120 @@
+{
+  "started": "2026-12-06T10:22:45Z",
+  "audit": "A-2026-172",
+  "rx": "esp-iq 0.3.4 CAP16 IQ CFG 16380 6 2412, 16 MS/s",
+  "tx": "existing nco_iq_tx, CH 1, RATE 40, NCO 1, 1 MHz carrier in the IQ buffer",
+  "triggers": "host POWER PEAK BAND IQ on one window. No freeze-on-trigger.",
+  "latency": "Trigger latency against the TX edge is not measurable. CAP16 waits for STA association before the snapshot.",
+  "sync": "Wide M-power carrier, timing search, known QPSK training, least-squares gain. The \u00b140 kHz span is recorded and not applied.",
+  "amplitude": "Peak |I| or |Q| sample equals the stated amplitude. 100% is 400. Not dBm.",
+  "flashed": true,
+  "http_before": {
+    "88": {
+      "version": "0.3.4",
+      "sketchUsed": 1286064,
+      "name": "Esp-iq",
+      "mac": "68B6B329339C",
+      "wifiStatus": "connected",
+      "sysState": "ready"
+    },
+    "89": {
+      "version": "0.3.8",
+      "sketchUsed": 1294304,
+      "name": "HuProbe",
+      "mac": "68B6B32BC568",
+      "wifiStatus": "connected",
+      "sysState": "ready"
+    }
+  },
+  "zigbee_off": {
+    "before": true,
+    "requested": false,
+    "utc": "20261206T102250.214082Z"
+  },
+  "network": {
+    "channel": 11,
+    "pan_id": 5706,
+    "nwk": 0,
+    "nominal_center_mhz": 2405
+  },
+  "zigbee_on": {
+    "before": false,
+    "requested": true,
+    "utc": "20261206T102331.652176Z"
+  },
+  "zigbee_connection": true,
+  "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+  "wifi_chan": 11,
+  "wifi_mhz": 2462,
+  "tx_info": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000",
+  "tx_ch": "OK",
+  "tx_rate": "OK",
+  "tx_nco": "OK",
+  "tx_info_armed": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000",
+  "order_seed": 2026172,
+  "order": [
+    "on",
+    "off",
+    "on",
+    "off",
+    "on",
+    "on",
+    "on",
+    "on",
+    "on",
+    "off",
+    "on",
+    "off",
+    "on",
+    "off",
+    "on",
+    "off",
+    "off",
+    "off",
+    "off",
+    "on",
+    "on",
+    "on",
+    "off",
+    "off",
+    "on",
+    "off",
+    "on",
+    "on",
+    "on",
+    "off",
+    "off",
+    "off",
+    "off",
+    "on",
+    "on",
+    "off",
+    "off",
+    "on",
+    "off",
+    "off"
+  ],
+  "result": "PARTIAL",
+  "reason": "QAM16 was not clean enough to start QAM64.",
+  "tx_info_end": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=12800 run=0 play=00000000",
+  "http_after": {
+    "88": {
+      "version": "0.3.4",
+      "sketchUsed": 1286064,
+      "name": "Esp-iq",
+      "mac": "68B6B329339C",
+      "wifiStatus": "connected",
+      "sysState": "ready"
+    },
+    "89": {
+      "version": "0.3.8",
+      "sketchUsed": 1294304,
+      "name": "HuProbe",
+      "mac": "68B6B32BC568",
+      "wifiStatus": "connected",
+      "sysState": "ready"
+    }
+  },
+  "zigbee_after": true,
+  "finished": "2026-12-06T11:52:47Z"
+}
