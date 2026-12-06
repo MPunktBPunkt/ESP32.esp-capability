@@ -1,0 +1,137 @@
+{
+  "started": "2026-12-06T00:41:40Z",
+  "digital": {
+    "psdu": "02007e412f",
+    "ppdu": "00000000a70502007e412f",
+    "ppdu_bytes": 11,
+    "symbols": 22,
+    "chips": 704,
+    "samples": 14336,
+    "amp": 400,
+    "shift_hz": 0.0,
+    "i_peak": 400,
+    "q_peak": 400,
+    "sha256": "9534abacb30058ab1af73b72af8519990970caa0c56351c5158940fbd2e28871",
+    "fcs": "2f41",
+    "symbol0": "11011001110000110101001000101110",
+    "symbol8": "10001100100101100000011101111011",
+    "reference": "known_802154_reference.iq",
+    "reference_sha256": "5dba57fbcf929719d4aaffffc7529046af8c7d929299faeee799794e7aa8b53d",
+    "data_frame_9byte_psdu": "DOES_NOT_FIT",
+    "loader_max": 16128,
+    "samples_per_chip": 20,
+    "frame_us": 352.0
+  },
+  "tx_channel": 4,
+  "tx_label_mhz": 2427,
+  "zigbee_test_channel": 15,
+  "zigbee_test_mhz": 2425,
+  "live_zigbee_mhz": 2405,
+  "wlan_mhz": 2462,
+  "slzb": "ATTEMPTED",
+  "http_88": {
+    "version": "0.3.4",
+    "sketchUsed": 1286064,
+    "name": "Esp-iq",
+    "mac": "68B6B329339C"
+  },
+  "http_89": {
+    "version": "0.3.8",
+    "sketchUsed": 1294304,
+    "name": "HuProbe",
+    "mac": "68B6B32BC568"
+  },
+  "flashed": true,
+  "tx_info": "NCO-IQ-TX iq_tx ch=1 rate=40000000 nco=1 loaded=0 run=0 play=00000000",
+  "wifich": "WIFICH ok=1 chan=11 mhz=2462 sec=0 mode=1",
+  "placement_chosen": {
+    "phase": "on_ch4",
+    "label": 2427,
+    "rms": 62.0492655501365,
+    "peak_hz": 437606.8376068376,
+    "corr_ratio": 3.1865606276145604
+  },
+  "zigbee_off": {
+    "before": true,
+    "requested": false,
+    "utc": "20261206T004248.083162Z"
+  },
+  "slzb_detail": {
+    "nib_before": 11,
+    "nib_after": 11,
+    "set": "AF.InterPanCtl.Rsp(Status=<Status.SUCCESS: 0>)",
+    "clr": "AF.InterPanCtl.Rsp(Status=<Status.SUCCESS: 0>)",
+    "error": null,
+    "holds": [
+      {
+        "name": "valid",
+        "ms": 200,
+        "reply": "HOLD 200 nco=1 play=80083800",
+        "utc": "2026-12-06T00:42:49Z"
+      },
+      {
+        "name": "valid",
+        "ms": 200,
+        "reply": "HOLD 200 nco=1 play=80083800",
+        "utc": "2026-12-06T00:42:49Z"
+      },
+      {
+        "name": "invalid_fcs",
+        "ms": 200,
+        "reply": "HOLD 200 nco=1 play=80083800",
+        "utc": "2026-12-06T00:42:50Z"
+      }
+    ],
+    "frames": [
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x10, subsystem=Subsystem.AF, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x33, subsystem=Subsystem.SYS, type=CommandType.SRSP)",
+      "CommandHeader(id=0x32, subsystem=Subsystem.SYS, type=CommandType.SRSP)"
+    ]
+  },
+  "rows": 11,
+  "result": "RUN",
+  "restored": true,
+  "zigbee_on": {
+    "before": false,
+    "requested": true,
+    "utc": "20261206T004324.589256Z"
+  },
+  "ended": "2026-12-06T00:43:24Z"
+}

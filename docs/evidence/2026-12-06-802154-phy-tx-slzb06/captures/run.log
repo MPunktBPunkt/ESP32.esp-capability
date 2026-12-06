@@ -1,0 +1,31 @@
+SELF {"psdu": "02007e412f", "ppdu": "00000000a70502007e412f", "ppdu_bytes": 11, "symbols": 22, "chips": 704, "samples": 14336, "amp": 400, "shift_hz": 0.0, "i_peak": 400, "q_peak": 400, "sha256": "9534abacb30058ab1af73b72af8519990970caa0c56351c5158940fbd2e28871", "fcs": "2f41", "symbol0": "11011001110000110101001000101110", "symbol8": "10001100100101100000011101111011", "reference": "known_802154_reference.iq", "reference_sha256": "5dba57fbcf929719d4aaffffc7529046af8c7d929299faeee799794e7aa8b53d", "data_frame_9byte_psdu": "DOES_NOT_FIT", "loader_max": 16128, "samples_per_chip": 20, "frame_us": 352.0}
+flash
+esptool read-mac
+esptool write-flash --flash-mode keep --flash-freq keep --flash-size keep 0x10000 /home/martin/projects/esp-iq/lab/nco_iq_tx_idf/build/nco_iq_tx.bin
+tune ch4 OK
+w off 2427 #0 rms 52.18578392585517 peak -6700854.700854701 art False line False crc True
+w on_ch4 2427 #1 rms 62.0492655501365 peak 437606.8376068376 art False line False crc True
+w on_ch4 2427 #2 rms 58.17661732533788 peak 435653.2356532357 art False line False crc True
+w on_ch4_at_2425 2425 #3 rms None peak None art None line None crc False
+w shift_at_2425 2425 #4 rms None peak None art None line None crc False
+tune freq OK freq=2425 ch=4
+w freq2425 2425 #5 rms 46.85725081139474 peak 5064713.064713065 art False line False crc True
+tune ch4 OK
+corr on_ch4 {'good': 291275.2401504449, 'reversed': 91407.40572335878, 'ratio': 3.1865606276145604}
+corr on_ch4 {'good': 79760.71379059888, 'reversed': 47454.38350761048, 'ratio': 1.6807870610690219}
+corr freq2425 {'good': 3123.091440241954, 'reversed': 2697.7695055871786, 'ratio': 1.1576568842423038}
+w off2 2427 #6 rms None peak None art None line None crc False
+w invalid_phy 2427 #7 rms None peak None art None line None crc False
+w invalid_fcs 2427 #8 rms None peak None art None line None crc False
+w amp100 2427 #9 rms 43.78337798793268 peak 437606.8376068376 art False line False crc True
+w amp20 2427 #10 rms 42.02448701837429 peak 241269.84126984127 art False line False crc True
+corr amp100 {'good': 158742.23706038846, 'reversed': 50212.00366059377, 'ratio': 3.161440004135284}
+corr amp20 {'good': 114956.31087658179, 'reversed': 40331.52491315439, 'ratio': 2.8502842658222436}
+zigbee off for inter-pan
+hold valid HOLD 200 nco=1 play=80083800
+hold valid HOLD 200 nco=1 play=80083800
+hold invalid_fcs HOLD 200 nco=1 play=80083800
+esptool read-mac
+esptool write-flash --flash-mode keep --flash-freq keep --flash-size keep 0x10000 /home/martin/projects/esp-iq/iq.0.3.8.esp32s3.bin
+zigbee restored {'before': False, 'requested': True, 'utc': '20261206T004324.589256Z'}
+done RUN

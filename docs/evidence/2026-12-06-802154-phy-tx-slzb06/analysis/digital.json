@@ -1,0 +1,22 @@
+{
+  "psdu": "02007e412f",
+  "ppdu": "00000000a70502007e412f",
+  "ppdu_bytes": 11,
+  "symbols": 22,
+  "chips": 704,
+  "samples": 14336,
+  "amp": 400,
+  "shift_hz": 0.0,
+  "i_peak": 400,
+  "q_peak": 400,
+  "sha256": "9534abacb30058ab1af73b72af8519990970caa0c56351c5158940fbd2e28871",
+  "fcs": "2f41",
+  "symbol0": "11011001110000110101001000101110",
+  "symbol8": "10001100100101100000011101111011",
+  "reference": "known_802154_reference.iq",
+  "reference_sha256": "5dba57fbcf929719d4aaffffc7529046af8c7d929299faeee799794e7aa8b53d",
+  "data_frame_9byte_psdu": "DOES_NOT_FIT",
+  "loader_max": 16128,
+  "samples_per_chip": 20,
+  "frame_us": 352.0
+}
